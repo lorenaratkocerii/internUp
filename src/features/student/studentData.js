@@ -61,7 +61,22 @@ export function readStudentProfile(user) {
       documents: { cv: '', coverLetter: '', certificates: '', transcript: '' },
       preferences: { field: '', workType: '', startDate: '', duration: '' },
     };
-    return { ...profile, ...(user?.profile ?? {}), ...(stored ?? {}) };
+    const accountProfile = user?.profile ?? {};
+    const storedProfile = stored ?? {};
+    return {
+      ...profile,
+      ...accountProfile,
+      ...storedProfile,
+      firstName: accountProfile.firstName ?? storedProfile.firstName ?? profile.firstName,
+      lastName: accountProfile.lastName ?? storedProfile.lastName ?? profile.lastName,
+      email: user?.email ?? accountProfile.email ?? storedProfile.email ?? profile.email,
+      phone: accountProfile.phone ?? storedProfile.phone ?? profile.phone,
+      city: accountProfile.city ?? storedProfile.city ?? profile.city,
+      country: accountProfile.country ?? storedProfile.country ?? profile.country,
+      university: accountProfile.university ?? storedProfile.university ?? profile.university,
+      faculty: accountProfile.faculty ?? storedProfile.faculty ?? profile.faculty,
+      major: accountProfile.major ?? accountProfile.studyProgram ?? storedProfile.major ?? profile.major,
+    };
   } catch {
     return seedProfile;
   }
