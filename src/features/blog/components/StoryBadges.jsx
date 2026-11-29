@@ -1,5 +1,4 @@
 import { BadgeCheck, Clock3 } from 'lucide-react';
-import { categoryLabel } from '../../../domain/blog/storyTaxonomy';
 
 export function VerifiedBadge({ verified, className = '' }) {
   if (verified) {
@@ -24,12 +23,12 @@ export function VerifiedBadge({ verified, className = '' }) {
   );
 }
 
-export function CategoryBadge({ category, className = '' }) {
+export function CategoryBadge({ category, categoryTitle, className = '' }) {
   return (
     <span
       className={`inline-flex items-center rounded-full bg-terracotta px-2.5 py-1 text-xs font-semibold tracking-wide text-cream ${className}`}
     >
-      {categoryLabel(category)}
+      {categoryTitle || category}
     </span>
   );
 }

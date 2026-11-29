@@ -13,7 +13,9 @@ function saveSession(auth) {
 
 export async function loginWithAccount(role, email, password) {
   const auth = await sendJson('POST', '/api/auth/login', { email, password });
-  if (auth.user.role !== role) throw new Error('Emaili ose fjalëkalimi nuk është i saktë për këtë lloj llogarie.');
+  if (auth.user.role !== role && auth.user.role !== 'admin') {
+    throw new Error('Emaili ose fjalëkalimi nuk është i saktë për këtë lloj llogarie.');
+  }
   return saveSession(auth);
 }
 

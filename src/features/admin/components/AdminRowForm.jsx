@@ -26,14 +26,15 @@ function useFieldOptions(fields, useCases) {
     fields
       .filter((field) => field.optionsFrom)
       .forEach((field) => {
-        const { table, valueKey, labelKey } = field.optionsFrom;
+        const { table, valueKey, labelKey, activeOnly } = field.optionsFrom;
         useCases
           .getTableRows(table)
           .then((rows) => {
             if (!isCurrent) return;
             setOptions((previous) => ({
               ...previous,
-              [field.key]: rows.map((row) => ({ value: row[valueKey], label: `${row[labelKey]} (${row[valueKey]})` })),
+              [field.key]: rows.filter((row) => !activeOnly || row.isActive)
+                .map((row) => ({ value: row[valueKey], label: `${row[labelKey]} (${row[valueKey]})` })),
             }));
           })
           .catch(() => {});
@@ -74,7 +75,7 @@ export function AdminRowForm({ table, row, useCases, onCancel, onSaved }) {
   };
 
   const optionsFor = (field) =>
-    field.options ? field.options.map((option) => ({ value: option, label: option })) : (loadedOptions[field.key] ?? []);
+    field.options ? field.options.map((option) => typeof option === 'string' ? { value: option, label: option } : option) : (loadedOptions[field.key] ?? []);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:items-center">
@@ -127,6 +128,7 @@ export function AdminRowForm({ table, row, useCases, onCancel, onSaved }) {
                     rows={3}
                     value={values[field.key]}
                     maxLength={field.maxLength}
+                    minLength={field.minLength}
                     required={field.required}
                     onChange={(event) => setValue(field.key, event.target.value)}
                     className={inputClass}
@@ -154,6 +156,7 @@ export function AdminRowForm({ table, row, useCases, onCancel, onSaved }) {
                     min={field.min}
                     value={values[field.key]}
                     maxLength={field.maxLength}
+                    minLength={field.minLength}
                     required={field.required && !disabled}
                     disabled={disabled}
                     onChange={(event) => setValue(field.key, event.target.value)}

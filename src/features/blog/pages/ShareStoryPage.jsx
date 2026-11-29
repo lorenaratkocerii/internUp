@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { StoryError } from '../../../application/blogUseCases';
 import { StoryLimits } from '../../../domain/blog/Story';
-import { STORY_CATEGORIES, STORY_FIELDS, StoryWorkMode, WORK_MODE_LABELS } from '../../../domain/blog/storyTaxonomy';
+import { STORY_FIELDS, StoryWorkMode, WORK_MODE_LABELS } from '../../../domain/blog/storyTaxonomy';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { ButtonLink } from '../../home/components/ui/Button';
 import { Container } from '../../home/components/ui/Container';
@@ -112,6 +112,9 @@ export function ShareStoryPage({ useCases }) {
   const loadCompanies = useCallback(() => useCases.listCompanyOptions(), [useCases]);
   const companies = useAsyncData(loadCompanies);
   const companyOptions = companies.data ?? NO_COMPANIES;
+  const loadCategories = useCallback(() => useCases.listCategories(), [useCases]);
+  const categories = useAsyncData(loadCategories);
+  const categoryOptions = categories.data ?? NO_COMPANIES;
 
   if (viewer.role !== 'student') return <StudentOnlyGate viewer={viewer} />;
 
@@ -259,7 +262,7 @@ export function ShareStoryPage({ useCases }) {
               placeholder: 'Një ose dy fjali që e tërheqin lexuesin.',
             })}
             {field('category', 'Kategoria', {
-              choices: STORY_CATEGORIES.map((category) => ({ value: category.id, label: category.label })),
+              choices: categoryOptions.map((category) => ({ value: category.id, label: category.title })),
             })}
             {field('field', 'Fusha', { choices: STORY_FIELDS.map((item) => ({ value: item, label: item })) })}
             {field('content', 'Përvoja jote', {

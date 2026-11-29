@@ -10,6 +10,8 @@ public sealed class InternUpDbContext(DbContextOptions<InternUpDbContext> option
     public DbSet<StudentProfile> StudentProfiles => Set<StudentProfile>();
     public DbSet<UniversityProfile> UniversityProfiles => Set<UniversityProfile>();
     public DbSet<CompanyProfile> CompanyProfiles => Set<CompanyProfile>();
+    public DbSet<BlogStory> BlogStories => Set<BlogStory>();
+    public DbSet<StoryCategory> StoryCategories => Set<StoryCategory>();
     public DbSet<Internship> Internships => Set<Internship>();
     public DbSet<InternshipSkill> InternshipSkills => Set<InternshipSkill>();
     public DbSet<City> Cities => Set<City>();

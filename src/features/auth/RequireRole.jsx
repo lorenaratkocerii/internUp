@@ -48,6 +48,7 @@ export function RequireRole({ role }) {
   const { pathname, search } = useLocation();
 
   if (!actor) {
+    if (role === Role.ADMIN) return <Navigate to="/" replace />;
     const next = encodeURIComponent(`${pathname}${search}`);
     return <Navigate to={`/hyr/${role}?next=${next}`} replace />;
   }

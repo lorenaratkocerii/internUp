@@ -1,4 +1,4 @@
-import { ArrowUpRight, Briefcase } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Eye } from 'lucide-react';
 import { Link } from 'react-router';
 import { Reveal } from '../../home/components/ui/Reveal';
 import { readingTimeLabel } from '../utils/format';
@@ -19,7 +19,7 @@ function LeadStory({ story }) {
 
       <div className="p-6 sm:p-9">
         <div className="flex flex-wrap items-center gap-2">
-          <CategoryBadge category={story.category} />
+          <CategoryBadge category={story.category} categoryTitle={story.categoryTitle} />
           <VerifiedBadge verified={story.verified} className="bg-cream/15 backdrop-blur" />
         </div>
         <h3 className="mt-4 max-w-2xl font-display text-3xl leading-tight font-medium tracking-tight sm:text-4xl">
@@ -30,6 +30,10 @@ function LeadStory({ story }) {
         <p className="mt-3 max-w-xl text-cream/80 sm:text-lg">{story.excerpt}</p>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <StoryMeta story={story} />
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Eye aria-hidden="true" className="size-4" />
+            {story.viewCount} lexime
+          </span>
           <span className="inline-flex items-center gap-2 font-semibold">
             Lexo historinë
             <ArrowUpRight aria-hidden="true" className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -45,7 +49,7 @@ function SideStory({ story }) {
     <article className="group relative grid grid-cols-[7rem_minmax(0,1fr)] gap-4 bg-cream p-3 text-charcoal transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 sm:grid-cols-[9rem_minmax(0,1fr)]">
       <StoryCover story={story} className="aspect-square" imgClassName="group-hover:scale-105" />
       <div className="flex min-w-0 flex-col py-1 pr-1">
-        <CategoryBadge category={story.category} className="self-start" />
+        <CategoryBadge category={story.category} categoryTitle={story.categoryTitle} className="self-start" />
         <h3 className="mt-2 line-clamp-2 font-display text-lg leading-snug font-medium">
           <Link to={`/blog/${story.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {story.title}
@@ -58,6 +62,10 @@ function SideStory({ story }) {
           <span className="inline-flex items-center gap-1">
             <Briefcase aria-hidden="true" className="size-3.5" />
             {readingTimeLabel(story.readingMinutes)}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Eye aria-hidden="true" className="size-3.5" />
+            {story.viewCount} lexime
           </span>
         </div>
       </div>

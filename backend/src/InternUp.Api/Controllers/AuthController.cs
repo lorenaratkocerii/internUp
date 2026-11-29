@@ -17,7 +17,7 @@ public sealed class AuthController(InternUpDbContext db, IConfiguration configur
     private static readonly PasswordHasher<User> PasswordHasher = new();
 
     [HttpPost("register")]
-    public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<AuthResponse>> Register( [FromBody] RegisterRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
         if (request.Password.Length < 8) return BadRequest(new { title = "Fjalëkalimi duhet t’i ketë së paku 8 karaktere." });
@@ -36,7 +36,7 @@ public sealed class AuthController(InternUpDbContext db, IConfiguration configur
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
+    public async Task<ActionResult<AuthResponse>> Login( [FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
         var user = await db.Users.SingleOrDefaultAsync(item => item.Email == email, cancellationToken);

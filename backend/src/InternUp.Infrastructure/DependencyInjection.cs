@@ -31,9 +31,11 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
         services.AddScoped<DatabaseSeeder>();
         services.AddScoped<IUniversityRepository, EfUniversityRepository>();
+        services.AddScoped<IStoryCategoryRepository, EfStoryCategoryRepository>();
         services.AddScoped<UniversitySeeder>();
         services.AddScoped<IVerificationRepository, EfVerificationRepository>();
         services.AddScoped<VerificationSeeder>();
+        services.AddScoped<BlogSeeder>();
 
         return services;
     }
@@ -46,5 +48,6 @@ public static class DependencyInjection
         await scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<UniversitySeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<VerificationSeeder>().SeedAsync(cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<BlogSeeder>().SeedAsync(cancellationToken);
     }
 }

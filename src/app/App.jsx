@@ -66,7 +66,9 @@ export function App({ container }) {
         <Route path="regjistrohu" element={<SignupPage />} />
         <Route path="regjistrohu/:role" element={<SignupRolePage universityUseCases={universityUseCases} universityWorkspaceUseCases={universityWorkspaceUseCases} />} />
         <Route path="hyr" element={<LoginPage />} />
-        <Route path="hyr/:role" element={<LoginRolePage />} />
+        <Route path="hyr/student" element={<LoginRolePage role="student" />} />
+        <Route path="hyr/universitet" element={<LoginRolePage role="universitet" />} />
+        <Route path="hyr/kompani" element={<LoginRolePage role="kompani" />} />
 
         <Route element={<RequireRole role={Role.STUDENT} />}>
           <Route path="profili" element={<StudentProfilePage universityUseCases={universityUseCases} />} />

@@ -15,6 +15,14 @@ export function sortByDate(stories, order = DateOrder.NEWEST) {
 
 export const sortByNewest = (stories) => sortByDate(stories, DateOrder.NEWEST);
 
-export function browseStories(stories, { category = '', order = DateOrder.NEWEST } = {}) {
-  return sortByDate(category ? stories.filter((story) => story.category === category) : stories, order);
+export function browseStories(stories, { category = '', order = DateOrder.NEWEST, query = '' } = {}) {
+  const normalizedQuery = query.trim().toLocaleLowerCase('sq');
+  const matching = stories.filter((story) => {
+    if (category && story.category !== category) return false;
+    if (!normalizedQuery) return true;
+    const searchable = [story.title, story.excerpt, story.field, story.companyName, story.position,
+      story.author?.university, ...(story.skills ?? [])].filter(Boolean).join(' ').toLocaleLowerCase('sq');
+    return searchable.includes(normalizedQuery);
+  });
+  return sortByDate(matching, order);
 }

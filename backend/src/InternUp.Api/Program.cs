@@ -46,6 +46,7 @@ else
 }
 
 app.UseCors(FrontendCorsPolicy);
+app.UseMiddleware<JwtTokenMiddleware>();
 app.MapControllers();
 
 app.Run();

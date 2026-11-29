@@ -13,6 +13,9 @@ export function LoginPage() {
       <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-medium tracking-tight sm:text-6xl">
         Si dëshironi të kyçeni?
       </h1>
+      <p className="mt-4 max-w-2xl text-cream/70">
+        Administratori mund të kyçet nga cilado prej këtyre faqeve me llogarinë e vet.
+      </p>
       <ul className="mt-12 grid gap-5 md:grid-cols-3">
         {loginRoles.map(({ id, title, description, icon: Icon, colorClass }) => (
           <li key={id}>

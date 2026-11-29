@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router';
-import { categoryLabel } from '../../../domain/blog/storyTaxonomy';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { Container } from './ui/Container';
 import { Reveal } from './ui/Reveal';
@@ -42,7 +41,7 @@ export function StudentExperiences({ useCases }) {
                     {story.title}
                   </h3>
                   <p className="mt-3 line-clamp-2 max-w-2xl leading-relaxed text-cream/75">{story.excerpt}</p>
-                  <p className="mt-4 text-sm text-cream/60">{categoryLabel(story.category)}</p>
+                  <p className="mt-4 text-sm text-cream/60">{story.categoryTitle || story.category}</p>
                 </div>
               </Link>
             </Reveal>

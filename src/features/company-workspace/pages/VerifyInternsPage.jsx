@@ -1,7 +1,6 @@
 import { BadgeCheck, CalendarDays, CircleAlert, CircleCheck, ExternalLink, GraduationCap, ShieldCheck, Timer } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { categoryLabel } from '../../../domain/blog/storyTaxonomy';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { useCurrentActor } from '../../auth/useCurrentActor';
 import { CompanyWorkspace } from '../components/CompanyWorkspace';
@@ -96,7 +95,7 @@ export function VerifyInternsPage({ useCases }) {
               <article key={story.id} className="rounded-2xl border border-cream/15 bg-cream p-5 text-charcoal shadow-lg sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold tracking-wide text-terracotta uppercase">{categoryLabel(story.category)}</p>
+                    <p className="text-xs font-semibold tracking-wide text-terracotta uppercase">{story.categoryTitle || story.category}</p>
                     <h3 className="mt-1 font-display text-2xl">{story.title}</h3>
                     <p className="mt-1 text-sm text-charcoal/65">
                       <span className="font-semibold text-charcoal">{story.author.name}</span>

@@ -1,7 +1,13 @@
 import { getJson, sendJson } from './httpClient';
 
-const tablePath = (tableId, rowId) =>
-  rowId === undefined ? `/api/admin/home/${tableId}` : `/api/admin/home/${tableId}/${encodeURIComponent(rowId)}`;
+const BLOG_TABLE_PATHS = {
+  blog_stories: '/api/admin/blog/stories',
+  blog_categories: '/api/admin/blog/categories',
+};
+const tablePath = (tableId, rowId) => {
+  const base = BLOG_TABLE_PATHS[tableId] ?? `/api/admin/home/${tableId}`;
+  return rowId === undefined ? base : `${base}/${encodeURIComponent(rowId)}`;
+};
 
 export function createHttpAdminHomeRepository() {
   return {

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CalendarDays, CircleDashed, FileText, MapPin, Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
 import { CANDIDATE_STATUSES } from '../../../domain/internship/candidateApplication';
@@ -6,7 +6,7 @@ import { CandidateStatusBadge } from '../../applications/components/CandidateSta
 import { useCurrentActor } from '../../auth/useCurrentActor';
 import { formatDay } from '../../company-workspace/utils/format';
 import { useWorkspaceData } from '../../company-workspace/hooks/useWorkspaceData';
-import { getCurrentUser } from '../../login/authSession';
+import { getCurrentUser, setStudentApproval } from '../../login/authSession';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { ApplicationModal } from '../components/ApplicationModal';
 import { StudentWorkspace } from '../components/StudentWorkspace';
@@ -23,6 +23,16 @@ export function StudentDashboardPage({ useCases, verificationUseCases }) {
   useDocumentTitle('Paneli i studentit');
   const user = getCurrentUser();
   const actor = useCurrentActor();
+  useEffect(() => {
+    if (actor?.role !== 'student' || actor.profile?.approved !== false || !verificationUseCases) return undefined;
+    let cancelled = false;
+    verificationUseCases.getMyVerification(actor)
+      .then((verification) => {
+        if (!cancelled && verification?.status === 'verified') setStudentApproval(actor.email, true);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [actor, verificationUseCases]);
   const [profile] = useState(() => readStudentProfile(user));
   const load = useCallback(() => useCases.listMyApplications(actor), [useCases, actor]);
   const { data, reload } = useWorkspaceData(load);

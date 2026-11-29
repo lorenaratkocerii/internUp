@@ -1,6 +1,6 @@
-export function StatusMessage({ className = '', children }) {
+export function StatusMessage({ className = '', role = 'status', children }) {
   return (
-    <p role="status" className={`text-base ${className}`}>
+    <p role={role} className={`text-base ${className}`}>
       {children}
     </p>
   );

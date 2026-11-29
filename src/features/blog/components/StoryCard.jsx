@@ -31,7 +31,7 @@ export function StoryCard({ story }) {
     <article className="group relative flex h-full flex-col overflow-hidden bg-cream text-charcoal shadow-[0_1px_0_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/30 focus-within:-translate-y-1">
       <div className="relative">
         <StoryCover story={story} className="aspect-[16/10]" imgClassName="group-hover:scale-105" />
-        <CategoryBadge category={story.category} className="absolute top-3 left-3" />
+        <CategoryBadge category={story.category} categoryTitle={story.categoryTitle} className="absolute top-3 left-3" />
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">

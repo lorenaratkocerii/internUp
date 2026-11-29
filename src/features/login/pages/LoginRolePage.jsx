@@ -1,20 +1,17 @@
-import { Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { NotFoundMessage } from '../../companies/components/NotFoundMessage';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { Container } from '../../home/components/ui/Container';
 import { loginWithAccount } from '../authSession';
 import { loginRoles } from '../loginRoles';
 
-export function LoginRolePage() {
-  const { role } = useParams();
+export function LoginRolePage({ role }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const nextPath = searchParams.get('next');
-  const selectedRole = role === 'admin'
-    ? { id: 'admin', title: 'Admin', icon: ShieldCheck, colorClass: 'bg-charcoal' }
-    : loginRoles.find((item) => item.id === role);
+  const selectedRole = loginRoles.find((item) => item.id === role);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   useDocumentTitle(selectedRole ? `Hyr si ${selectedRole.title}` : 'Hyr në llogari');

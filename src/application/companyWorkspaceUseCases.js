@@ -277,6 +277,7 @@ export function createCompanyWorkspaceUseCases({
       if (!story) throw new WorkspaceNotFoundError('Kjo histori nuk ekziston më.');
       assertOwnsCompany(actor, story.companyId);
       const updated = withVerification(story, Boolean(verified), now());
+      if (typeof stories.setVerification === 'function') return stories.setVerification(storyId, Boolean(verified));
       await stories.save(updated);
       return updated;
     },

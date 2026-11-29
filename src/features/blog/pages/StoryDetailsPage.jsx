@@ -13,7 +13,7 @@ import {
   UserRound,
   BriefcaseBusiness,
 } from 'lucide-react';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { workModeLabel } from '../../../domain/blog/Story';
 import { NotFoundMessage } from '../../companies/components/NotFoundMessage';
@@ -71,6 +71,13 @@ export function StoryDetailsPage({ useCases, universityUseCases }) {
   const result = useAsyncData(load);
 
   const story = result.data?.story;
+  useEffect(() => {
+    if (!story?.id) return;
+    const key = `internup:blog-view:${story.id}`;
+    if (window.sessionStorage.getItem(key)) return;
+    window.sessionStorage.setItem(key, '1');
+    useCases.recordStoryView(story.id).catch(() => window.sessionStorage.removeItem(key));
+  }, [story?.id, useCases]);
   const { findByName } = useUniversityDirectory(universityUseCases);
   const university = findByName(story?.author.university);
   const universityHref = university ? `/universitetet/${university.id}` : null;
@@ -127,7 +134,7 @@ export function StoryDetailsPage({ useCases, universityUseCases }) {
                   title="Shiko historitë e kësaj kategorie"
                   className="transition-opacity hover:opacity-85"
                 >
-                  <CategoryBadge category={story.category} />
+                  <CategoryBadge category={story.category} categoryTitle={story.categoryTitle} />
                 </Link>
                 <VerifiedBadge verified={story.verified} className={story.verified ? 'bg-cream/15' : ''} />
               </div>

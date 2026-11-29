@@ -40,12 +40,12 @@ export function AdminTableView({ table, useCases }) {
     <section aria-labelledby="tabela-titulli">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">Homepage · {table.id}</p>
+          <p className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">{table.section === 'blog' ? 'Moderimi i blogut' : 'Homepage'} · {table.id}</p>
           <h1 id="tabela-titulli" className="font-display text-3xl font-medium tracking-tight">{table.label}</h1>
         </div>
         <div className="flex items-center gap-3">
           {status === 'success' && <span className="text-sm text-cream/55">{data.length} rreshta</span>}
-          <button
+          {!table.deleteOnly && <button
             type="button"
             onClick={() => {
               setMessage(null);
@@ -55,7 +55,7 @@ export function AdminTableView({ table, useCases }) {
           >
             <Plus aria-hidden="true" className="size-4" />
             Shto rresht
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -107,7 +107,7 @@ export function AdminTableView({ table, useCases }) {
                     </td>
                   ))}
                   <td className="px-4 py-2 text-right whitespace-nowrap">
-                    <button
+                    {!table.deleteOnly && <button
                       type="button"
                       onClick={() => {
                         setMessage(null);
@@ -117,7 +117,7 @@ export function AdminTableView({ table, useCases }) {
                       aria-label={`Ndrysho ${row.id}`}
                     >
                       <Pencil aria-hidden="true" className="size-4" />
-                    </button>
+                    </button>}
                     <button
                       type="button"
                       onClick={() => handleDelete(row)}

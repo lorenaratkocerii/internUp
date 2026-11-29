@@ -3,6 +3,7 @@ using InternUp.Application.Home;
 using InternUp.Application.Ports.Inbound;
 using InternUp.Application.Universities;
 using InternUp.Application.Verifications;
+using InternUp.Application.StoryCategories;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -17,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminHomeUseCases, AdminHomeService>();
         services.AddScoped<IUniversityUseCases, UniversityService>();
         services.AddScoped<IVerificationUseCases, VerificationService>();
+        services.AddScoped<IStoryCategoryUseCases, StoryCategoryService>();
         return services;
     }
 }

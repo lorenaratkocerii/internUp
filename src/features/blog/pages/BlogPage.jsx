@@ -1,7 +1,6 @@
-import { ArrowDownUp, PenLine, X } from 'lucide-react';
+import { ArrowDownUp, PenLine, Search, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { DATE_ORDER_OPTIONS } from '../../../application/blogUseCases';
-import { categoryLabel } from '../../../domain/blog/storyTaxonomy';
 import { Pagination } from '../../companies/components/Pagination';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { usePagination } from '../../companies/hooks/usePagination';
@@ -38,9 +37,14 @@ export function BlogPage({ useCases }) {
   const load = useCallback(() => useCases.listStories(), [useCases]);
   const directory = useAsyncData(load);
   const stories = directory.data ?? NO_STORIES;
-  const { browse, setCategory, setOrder } = useStoryBrowse();
+  const loadCategories = useCallback(() => useCases.listCategories(), [useCases]);
+  const categoryDirectory = useAsyncData(loadCategories);
+  const categories = categoryDirectory.data ?? NO_STORIES;
+  const { browse, setCategory, setOrder, setQuery } = useStoryBrowse();
+  const loadPopular = useCallback(() => useCases.listPopularStories(), [useCases]);
+  const popularDirectory = useAsyncData(loadPopular);
+  const popularStories = popularDirectory.data ?? NO_STORIES;
 
-  const featured = useMemo(() => stories.filter((story) => story.featured).slice(0, 3), [stories]);
   const results = useMemo(() => useCases.browseStories(stories, browse), [useCases, stories, browse]);
   const counts = useMemo(
     () => stories.reduce((acc, story) => ({ ...acc, [story.category]: (acc[story.category] ?? 0) + 1 }), {}),
@@ -77,7 +81,8 @@ export function BlogPage({ useCases }) {
     resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [page]);
 
-  const highlight = stories.find((story) => !featured.some((item) => item.id === story.id)) ?? featured[0] ?? stories[0];
+  const highlight = popularStories[0] ?? stories[0];
+  const activeCategoryTitle = categories.find((category) => category.id === browse.category)?.title ?? browse.category;
 
   const openCategory = (category) => {
     setCategory(category);
@@ -94,7 +99,7 @@ export function BlogPage({ useCases }) {
         </Container>
       )}
 
-      {featured.length > 0 && (
+      {popularStories.length > 0 && (
         <section aria-labelledby="te-vecanta" className="py-16 lg:py-20">
           <Container>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -105,7 +110,7 @@ export function BlogPage({ useCases }) {
                 description="Të zgjedhura nga ekipi i InternUp për sinqeritetin dhe këshillat praktike."
               />
             </div>
-            <FeaturedStories stories={featured} />
+            <FeaturedStories stories={popularStories} />
           </Container>
         </section>
       )}
@@ -117,7 +122,16 @@ export function BlogPage({ useCases }) {
             title="Gjej historinë që të duhet."
             className="mb-10"
           />
-          <CategoryGrid counts={counts} activeCategory={browse.category} onSelect={openCategory} />
+          <label htmlFor="kerko-histori" className="mb-7 flex min-h-12 max-w-2xl items-center gap-3 border border-cream/20 bg-charcoal px-4 text-cream focus-within:border-cream/60">
+            <Search aria-hidden="true" className="size-5 shrink-0 text-cream/60" />
+            <input id="kerko-histori" type="search" value={browse.query} onChange={(event) => setQuery(event.target.value)}
+              placeholder="Kërko sipas titullit, fushës, kompanisë..." className="min-h-12 w-full bg-transparent text-base outline-none placeholder:text-cream/45" />
+          </label>
+          {categoryDirectory.status === 'error' ? (
+            <StatusMessage role="alert">Kategoritë nuk u ngarkuan. Provo përsëri.</StatusMessage>
+          ) : (
+            <CategoryGrid categories={categories} counts={counts} activeCategory={browse.category} onSelect={openCategory} />
+          )}
         </Container>
       </section>
 
@@ -125,7 +139,7 @@ export function BlogPage({ useCases }) {
         <Container>
           <SectionHeading
             id="eksploro-titull"
-            title={browse.category ? categoryLabel(browse.category) : 'Eksploro të gjitha përvojat.'}
+            title={browse.category ? activeCategoryTitle : 'Eksploro të gjitha përvojat.'}
             className="mb-8"
           />
 
@@ -140,7 +154,7 @@ export function BlogPage({ useCases }) {
                   onClick={() => setCategory('')}
                   className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full bg-cream px-3 text-sm font-semibold text-charcoal transition-colors hover:bg-cream/85"
                 >
-                  {categoryLabel(browse.category)}
+                  {activeCategoryTitle}
                   <X aria-hidden="true" className="size-4" />
                   <span className="sr-only">— shfaq të gjitha kategoritë</span>
                 </button>
@@ -174,6 +188,7 @@ export function BlogPage({ useCases }) {
 
           <div ref={resultsRef} tabIndex={-1} className="scroll-mt-24 outline-none">
             {directory.status === 'loading' && !directory.data && <StoryGridSkeleton />}
+            {directory.status === 'error' && <StatusMessage role="alert">Historitë nuk u ngarkuan. Kontrollo lidhjen me backend-in dhe provo përsëri.</StatusMessage>}
 
             {directory.data && (
               <>

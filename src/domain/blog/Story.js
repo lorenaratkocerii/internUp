@@ -1,4 +1,4 @@
-import { isKnownCategory, StoryWorkMode, WORK_MODE_LABELS } from './storyTaxonomy';
+import { StoryWorkMode, WORK_MODE_LABELS } from './storyTaxonomy';
 
 const WORDS_PER_MINUTE = 180;
 export const ANONYMOUS_AUTHOR = 'Student anonim';
@@ -61,6 +61,7 @@ export function createStory({
   excerpt,
   content = [],
   category,
+  categoryTitle = '',
   field,
   coverImage = '',
   coverAlt = '',
@@ -78,11 +79,12 @@ export function createStory({
   skills = [],
   publishedAt,
   featured = false,
+  viewCount = 0,
 }) {
   if (!id || !title || !companyName || !position) {
     throw new StoryError('Një histori duhet të ketë id, titull, kompani dhe pozitë.');
   }
-  if (!isKnownCategory(category)) throw new StoryError(`Kategori e panjohur: ${category}`);
+  if (!category) throw new StoryError('Zgjidh një kategori aktive.');
   if (!Object.values(StoryWorkMode).includes(workMode)) throw new StoryError(`Mënyrë pune e panjohur: ${workMode}`);
   if (Number.isNaN(Date.parse(publishedAt))) throw new StoryError('Data e publikimit nuk është e vlefshme.');
 
@@ -95,6 +97,7 @@ export function createStory({
     excerpt,
     content: paragraphs,
     category,
+    categoryTitle,
     field,
     coverImage,
     coverAlt,
@@ -118,6 +121,7 @@ export function createStory({
     skills: Object.freeze([...skills]),
     publishedAt,
     featured,
+    viewCount: Number(viewCount) || 0,
     readingMinutes: estimateReadingMinutes(paragraphs),
   });
 }
@@ -158,7 +162,6 @@ export function validateStoryDraft(draft) {
   if (!errors.durationMonths && (!Number.isInteger(duration) || duration < StoryLimits.DURATION_MIN || duration > StoryLimits.DURATION_MAX)) {
     errors.durationMonths = `Kohëzgjatja duhet të jetë ${StoryLimits.DURATION_MIN}–${StoryLimits.DURATION_MAX} muaj.`;
   }
-  if (draft.category && !isKnownCategory(draft.category)) errors.category = 'Zgjidh një kategori nga lista.';
   if (!draft.acceptsGuidelines) errors.acceptsGuidelines = 'Konfirmo që historia është e vërtetë dhe respekton rregullat.';
 
   return errors;
