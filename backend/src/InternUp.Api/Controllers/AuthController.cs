@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using InternUp.Domain.Entities;
 using InternUp.Domain.Enums;
 using InternUp.Infrastructure.Persistence;
@@ -88,7 +89,21 @@ public sealed class AuthController(InternUpDbContext db, IConfiguration configur
         {
             case UserRole.Student:
                 var student = await db.StudentProfiles.AsNoTracking().SingleOrDefaultAsync(item => item.UserId == user.Id, cancellationToken);
-                return (student is null ? string.Empty : string.Join(" ", new[] { student.FirstName, student.LastName }.Where(value => value.Length > 0)), student?.DetailsJson ?? "{}");
+                var details = student?.DetailsJson ?? "{}";
+                var latestVerification = await db.Set<StudentVerification>().AsNoTracking()
+                    .Where(verification => verification.StudentEmail == user.Email)
+                    .OrderByDescending(verification => verification.SubmittedAt)
+                    .ThenBy(verification => verification.Id)
+                    .FirstOrDefaultAsync(cancellationToken);
+                if (student is not null && latestVerification is not null)
+                {
+                    JsonObject profileDetails;
+                    try { profileDetails = JsonNode.Parse(details) as JsonObject ?? new JsonObject(); }
+                    catch (JsonException) { profileDetails = new JsonObject(); }
+                    profileDetails["approved"] = latestVerification.Status == VerificationStatus.Verified;
+                    details = profileDetails.ToJsonString(new JsonSerializerOptions(JsonSerializerDefaults.Web));
+                }
+                return (student is null ? string.Empty : string.Join(" ", new[] { student.FirstName, student.LastName }.Where(value => value.Length > 0)), details);
             case UserRole.Company:
                 var company = await db.CompanyProfiles.AsNoTracking().SingleOrDefaultAsync(item => item.UserId == user.Id, cancellationToken);
                 return (company?.CompanyName ?? string.Empty, company?.DetailsJson ?? "{}");

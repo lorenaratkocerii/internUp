@@ -14,17 +14,19 @@ export function createStudentApplicationUseCases({
   internshipRepository,
   companyRepository,
   candidateApplicationRepository,
+  studentApplicationRepository = null,
   studentVerificationRepository = null,
   now = () => new Date(),
 }) {
   const internships = asInternshipRepository(internshipRepository);
   const companies = asCompanyRepository(companyRepository);
   const applications = asCandidateApplicationRepository(candidateApplicationRepository);
+  const studentApplications = studentApplicationRepository ?? applications;
 
   return Object.freeze({
     listMyApplications: async (actor) => {
       assertCan(actor, Permission.VIEW_OWN_APPLICATIONS);
-      return applications.findByStudent(actor.email);
+      return studentApplications.findByStudent(actor.email);
     },
 
     applyToInternship: async (actor, { internshipId, cv, coverLetter, message, student = {} }) => {
@@ -40,7 +42,7 @@ export function createStudentApplicationUseCases({
       if (!acceptsApplications(internship, now())) {
         throw new CandidateApplicationError('Afati i aplikimit për këtë pozitë ka përfunduar.');
       }
-      const mine = await applications.findByStudent(actor.email);
+      const mine = await studentApplications.findByStudent(actor.email);
       if (mine.some((item) => item.internshipId === internshipId && item.status !== CandidateStatus.REJECTED)) {
         throw new CandidateApplicationError('Ke aplikuar tashmë për këtë pozitë.');
       }
@@ -59,8 +61,7 @@ export function createStudentApplicationUseCases({
         message,
         submittedAt,
       });
-      await applications.save(application);
-      return application;
+      return studentApplications.save(application);
     },
   });
 }

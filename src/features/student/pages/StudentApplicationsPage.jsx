@@ -2,19 +2,24 @@ import { useCallback, useMemo, useState } from 'react';
 import { BriefcaseBusiness, CalendarDays, Search, X } from 'lucide-react';
 import { CANDIDATE_STATUS_LABELS, CANDIDATE_STATUSES } from '../../../domain/internship/candidateApplication';
 import { CandidateStatusBadge } from '../../applications/components/CandidateStatusBadge';
-import { useCurrentActor } from '../../auth/useCurrentActor';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { useAsyncData } from '../../home/hooks/useAsyncData';
+import { getCurrentUser } from '../../login/authSession';
+import { syncLegacyStudentApplications } from '../../../adapters/outbound/http/HttpStudentApplicationRepository';
+import { getJson } from '../../../adapters/outbound/http/httpClient';
 import { formatDay } from '../../company-workspace/utils/format';
 import { StudentWorkspace } from '../components/StudentWorkspace';
 
 const ALL = 'Të gjitha statuset';
 const NO_APPLICATIONS = [];
 
-export function StudentApplicationsPage({ useCases }) {
+export function StudentApplicationsPage() {
   useDocumentTitle('Aplikimet e mia');
-  const actor = useCurrentActor();
-  const load = useCallback(() => useCases.listMyApplications(actor), [useCases, actor]);
+  const user = getCurrentUser();
+  const load = useCallback(async () => {
+    await syncLegacyStudentApplications(user?.email);
+    return getJson('/api/student/applications');
+  }, [user?.email]);
   const result = useAsyncData(load);
   const applications = result.data ?? NO_APPLICATIONS;
   const [query, setQuery] = useState('');

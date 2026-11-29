@@ -423,6 +423,92 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.ToTable("StoryCategories", (string)null);
                 });
 
+            modelBuilder.Entity("InternUp.Domain.Entities.StudentApplication", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CoverLetter")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Cv")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("InternshipId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<Guid>("StudentUserId")
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_general_ci");
+
+                    b.Property<DateTimeOffset>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InternshipId", "Status");
+
+                    b.HasIndex("StudentUserId", "InternshipId")
+                        .IsUnique();
+
+                    b.HasIndex("StudentUserId", "SubmittedAt");
+
+                    b.ToTable("StudentApplications", (string)null);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.StudentInternshipProgress", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_general_ci");
+
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<int>("CurrentWeek")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationWeeks")
+                        .HasColumnType("int");
+
+                    b.Property<string>("InternshipTitle")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("StudentInternshipProgress", (string)null);
+                });
+
             modelBuilder.Entity("InternUp.Domain.Entities.StudentProfile", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -829,6 +915,30 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.HasOne("InternUp.Domain.Entities.Internship", null)
                         .WithMany("Skills")
                         .HasForeignKey("InternshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.StudentApplication", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.Internship", null)
+                        .WithMany()
+                        .HasForeignKey("InternshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InternUp.Domain.Entities.StudentProfile", null)
+                        .WithMany()
+                        .HasForeignKey("StudentUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.StudentInternshipProgress", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.StudentProfile", null)
+                        .WithOne()
+                        .HasForeignKey("InternUp.Domain.Entities.StudentInternshipProgress", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

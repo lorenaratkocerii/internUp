@@ -15,6 +15,7 @@ import { ConfirmDialog } from '../components/FormControls';
 import { Flash, WorkspaceError, WorkspaceLoading } from '../components/WorkspaceStatus';
 import { useWorkspaceData } from '../hooks/useWorkspaceData';
 import { formatDay } from '../utils/format';
+import { getJson, sendJson } from '../../../adapters/outbound/http/httpClient';
 
 function UniversityVerifiedBadge({ university }) {
   if (!university) return null;
@@ -74,7 +75,7 @@ export function CompanyApplicationsPage({ useCases }) {
   const load = useCallback(async () => {
     const [company, applications, positions] = await Promise.all([
       useCases.getMyCompany(actor),
-      useCases.listApplications(actor),
+      getJson('/api/company/applications'),
       useCases.listMyInternships(actor),
     ]);
     return { company, applications, positions };
@@ -120,7 +121,7 @@ export function CompanyApplicationsPage({ useCases }) {
   const applyChange = async (application, nextStatus) => {
     setBusyId(application.id);
     try {
-      await useCases.updateApplicationStatus(actor, application.id, nextStatus);
+      await sendJson('PUT', `/api/company/applications/${encodeURIComponent(application.id)}/decision`, { status: nextStatus });
       await reload();
       setFlash({
         message:

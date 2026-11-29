@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FileText, Pencil, Plus, Save, Trash2, Upload, UserRound } from 'lucide-react';
-import { getCurrentUser } from '../../login/authSession';
+import { getCurrentUser, setStudentApproval } from '../../login/authSession';
+import { getJson, sendJson } from '../../../adapters/outbound/http/httpClient';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { useUniversityOptions } from '../../universities/hooks/useUniversityDirectory';
 import { StudentWorkspace } from '../components/StudentWorkspace';
-import { languageOptions, readStudentProfile, saveStudentProfile } from '../studentData';
+import { languageOptions, readStudentProfile } from '../studentData';
 
 const inputClass = 'mt-1.5 min-h-11 w-full rounded-lg border border-charcoal/15 bg-white/70 px-3 py-2 text-sm text-charcoal outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10';
 const IMMUTABLE_STUDENT_FIELDS = new Set(['firstName', 'lastName', 'email', 'phone', 'city', 'country', 'university', 'faculty', 'major']);
@@ -33,14 +34,36 @@ const FALLBACK_UNIVERSITIES = ['Universiteti i Prishtinës', 'Universiteti i Pri
 export function StudentProfilePage({ universityUseCases }) {
   useDocumentTitle('Profili im');
   const user = getCurrentUser();
-  const pendingVerification = user?.profile?.approved === false;
   const [profile, setProfile] = useState(() => readStudentProfile(user));
+  const pendingVerification = profile.approved === false;
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const universityOptions = useUniversityOptions(universityUseCases, FALLBACK_UNIVERSITIES, profile.university);
   const originalProfile = useRef(profile);
   const [isEditing, setIsEditing] = useState(false);
   const [errors, setErrors] = useState({});
   const [saved, setSaved] = useState(false);
   const hasChanges = JSON.stringify(profile) !== JSON.stringify(originalProfile.current);
+
+  useEffect(() => {
+    let active = true;
+    getJson('/api/student/profile')
+      .then((result) => {
+        if (!active) return;
+        setProfile(result);
+        originalProfile.current = result;
+        setIsEditing(false);
+        if (typeof result.approved === 'boolean') setStudentApproval(user.email, result.approved);
+        setLoadError('');
+      })
+      .catch((error) => {
+        if (active) setLoadError(error.message || 'Profili nuk u ngarkua nga databaza.');
+      })
+      .finally(() => { if (active) setIsLoading(false); });
+    return () => { active = false; };
+  }, [user?.email]);
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -66,10 +89,10 @@ export function StudentProfilePage({ universityUseCases }) {
     reader.readAsDataURL(file);
     event.target.value = '';
   };
-  const save = (event) => {
+  const save = async (event) => {
     event.preventDefault();
-    if (!isEditing) return;
-    const required = ['firstName', 'lastName', 'email', 'phone', 'city', 'country', 'university', 'faculty', 'major', 'studyYear', 'graduationYear', 'gpa'];
+    if (!isEditing || isLoading || Boolean(loadError) || isSaving) return;
+    const required = ['studyYear', 'graduationYear', 'gpa'];
     const nextErrors = {};
     for (const field of required) {
       if (!String(profile[field] ?? '').trim()) nextErrors[field] = 'Kjo fushë është e detyrueshme.';
@@ -87,10 +110,30 @@ export function StudentProfilePage({ universityUseCases }) {
       });
       return;
     }
-    saveStudentProfile(user, profile);
-    originalProfile.current = profile;
-    setIsEditing(false);
-    setSaved(true);
+    setIsSaving(true);
+    setSaveError('');
+    try {
+      const updated = await sendJson('PUT', '/api/student/profile', {
+        studyYear: profile.studyYear,
+        graduationYear: profile.graduationYear,
+        gpa: profile.gpa,
+        photo: profile.photo,
+        technicalSkills: profile.technicalSkills,
+        softSkills: profile.softSkills,
+        languages: profile.languages,
+        links: profile.links,
+        documents: profile.documents,
+        preferences: profile.preferences,
+      });
+      setProfile(updated);
+      originalProfile.current = updated;
+      setIsEditing(false);
+      setSaved(true);
+    } catch (error) {
+      setSaveError(error.message || 'Ndryshimet nuk u ruajtën.');
+    } finally {
+      setIsSaving(false);
+    }
   };
   const cancelEdit = () => {
     setProfile(originalProfile.current);
@@ -104,6 +147,9 @@ export function StudentProfilePage({ universityUseCases }) {
     {pendingVerification && <section role="status" className="mb-6 rounded-2xl border border-amber-200/25 bg-amber-200/10 p-5 text-cream"><p className="text-sm font-semibold tracking-wide text-amber-100">Llogaria në pritje të verifikimit</p><p className="mt-2 max-w-2xl text-sm leading-6 text-cream/70">Universiteti duhet të konfirmojë statusin tënd si student. Paneli dhe aplikimet do të hapen pasi të aprovohet llogaria.</p></section>}
     <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold tracking-[0.16em] text-cream/50 uppercase">Të dhënat e tua</p><h2 className="mt-2 font-display text-4xl text-cream">Profili im</h2><p className="mt-2 text-cream/65">Mbaji të përditësuara të dhënat që kompanitë të të njohin më mirë.</p>{saved && <p role="status" className="mt-2 text-sm font-medium text-cream">Ndryshimet u ruajtën me sukses.</p>}</div><div className="flex flex-wrap gap-2">{isEditing && <button type="button" onClick={cancelEdit} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cream/25 px-4 py-2.5 font-semibold text-cream hover:bg-cream/10">Anulo</button>}{isEditing ? hasChanges && <button type="submit" form="student-profile-form" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Save aria-hidden="true" className="size-4" />Ruaj ndryshimet</button> : <button type="button" onClick={() => { setIsEditing(true); setSaved(false); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Pencil aria-hidden="true" className="size-4" />Ndrysho profilin</button>}</div></div>
     <div className="mt-6">
+      {isLoading && <p role="status" className="mb-4 rounded-lg bg-cream/10 p-3 text-sm text-cream">Profili po ngarkohet nga databaza...</p>}
+      {loadError && <p role="alert" className="mb-4 rounded-lg bg-terracotta/15 p-3 text-sm text-cream">{loadError}. Rifresko faqen ose provo sërish.</p>}
+      {saveError && <p role="alert" className="mb-4 rounded-lg bg-terracotta/15 p-3 text-sm text-cream">{saveError}</p>}
       <form id="student-profile-form" onSubmit={save} className="min-w-0 space-y-5">
         <SectionCard id="personal" number="01" title="Të dhënat personale" description="Informacioni bazë që u nevojitet kompanive për të të njohur.">
           <div className="mb-6"><div className="relative size-20"><div className="grid size-full place-items-center overflow-hidden rounded-2xl bg-navy text-cream">{profile.photo ? <img src={profile.photo} alt={`Fotografia e profilit të ${name}`} className="size-full object-cover" /> : <UserRound aria-hidden="true" className="size-8" />}</div>{isEditing && <label title="Ndrysho fotografinë" className="absolute -right-2 -bottom-2 grid size-9 cursor-pointer place-items-center rounded-full border-2 border-cream bg-charcoal text-cream shadow-md transition-colors hover:bg-navy"><Pencil aria-hidden="true" className="size-4" /><span className="sr-only">Ndrysho fotografinë</span><input type="file" accept="image/*" className="sr-only" onChange={updatePhoto} /></label>}</div></div>
