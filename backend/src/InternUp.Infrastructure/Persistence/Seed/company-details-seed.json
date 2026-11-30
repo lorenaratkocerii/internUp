@@ -1,0 +1,700 @@
+{
+  "companies": [
+    {
+      "id": "kodra-labs",
+      "description": "Kodra Labs është një studio softueri që projekton, ndërton dhe mirëmban aplikacione uebi dhe celulare. Ekipet e vogla punojnë drejtpërdrejt me klientët, kështu që edhe praktikantët e shohin nga afër si merren vendimet për produktin.",
+      "history": "Nisi në vitin 2016 si një ekip me tre zhvillues që punonin për biznese lokale. Me kohën u zgjerua me ekipe të dedikuara për produkt, dizajn dhe cilësi.",
+      "foundedYear": 2016,
+      "website": "kodralabs.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Ekipe të vogla, rishikime kodi me respekt dhe kohë e ndarë çdo javë për të mësuar diçka të re.",
+      "coverImage": "/images/companies/kodra-labs.jpg",
+      "coverAlt": "Një ekip duke punuar bashkë para një ekrani me kod.",
+      "coverPosition": "center 35%",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "React Native",
+        "PostgreSQL"
+      ],
+      "benefits": [
+        "Mentor i dedikuar",
+        "Orar fleksibël",
+        "Buxhet për kurse",
+        "Dy ditë në javë nga shtëpia"
+      ]
+    },
+    {
+      "id": "vala-studio",
+      "description": "Vala Studio ndihmon kompanitë të tregojnë kush janë përmes identitetit vizual dhe produkteve të menduara mirë. Puna bëhet në studio, ku dizajnerët, ilustruesit dhe strategët ulen bashkë.",
+      "history": "U themelua në vitin 2018 nga dy dizajnere që donin një studio të përqendruar te hulumtimi. Sot punon me klientë nga arsimi, turizmi dhe teknologjia.",
+      "foundedYear": 2018,
+      "website": "valastudio.com",
+      "size": "1–10 punonjës",
+      "workMode": "On-site",
+      "culture": "Kritikë e hapur çdo të premte, ku çdo ide diskutohet pavarësisht nga kush vjen.",
+      "coverImage": "/images/companies/vala-studio.jpg",
+      "coverAlt": "Të rinj duke punuar në laptopë në një klasë, me ikona dixhitale mbi ta.",
+      "coverPosition": "center 40%",
+      "technologies": [
+        "Figma",
+        "Adobe Illustrator",
+        "Photoshop",
+        "Webflow"
+      ],
+      "benefits": [
+        "Portofol me projekte reale",
+        "Mentor dizajni",
+        "Licenca të softuerit",
+        "Dreka e përbashkët javore"
+      ]
+    },
+    {
+      "id": "rrjeti-media",
+      "description": "Rrjeti Media planifikon dhe realizon fushata për marka nga sektorë të ndryshëm. Çdo projekt nis me një pyetje të thjeshtë: çfarë duhet të ndryshojë për klientin?",
+      "history": "Filloi në vitin 2014 si një agjenci e vogël për rrjete sociale dhe u rrit në një ekip të plotë që mbulon strategjinë, përmbajtjen dhe analizën.",
+      "foundedYear": 2014,
+      "website": "rrjetimedia.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Vendime të bazuara te të dhënat dhe liri për të provuar ide të reja në fushata të vogla.",
+      "coverImage": "/images/companies/rrjeti-media.jpg",
+      "coverAlt": "Pamje nga lart e një ekipi rreth një tavoline druri me laptopë dhe tabletë.",
+      "coverPosition": "center 22%",
+      "technologies": [
+        "Google Analytics",
+        "Meta Ads",
+        "Semrush",
+        "HubSpot"
+      ],
+      "benefits": [
+        "Certifikime të paguara",
+        "Orar fleksibël",
+        "Punë me klientë realë",
+        "Takime javore me mentor"
+      ]
+    },
+    {
+      "id": "datara",
+      "description": "Datara ndërton panele, procese të dhënash dhe modele për kompani që duan t’i kuptojnë më mirë operacionet e tyre. Ekipi punon plotësisht në distancë dhe komunikon kryesisht me shkrim.",
+      "history": "U krijua në vitin 2019 nga një grup analistësh dhe që nga fillimi ka punuar në distancë, me anëtarë nëpër disa qytete.",
+      "foundedYear": 2019,
+      "website": "datara.com",
+      "size": "11–50 punonjës",
+      "workMode": "Remote",
+      "culture": "Autonomi, dokumentim i kujdesshëm dhe takime vetëm kur janë vërtet të nevojshme.",
+      "coverImage": "/images/companies/datara.jpg",
+      "coverAlt": "Një grua duke prezantuar një panel me të dhëna para kolegeve në një sallë mbledhjesh.",
+      "coverPosition": "center 30%",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "dbt",
+        "scikit-learn"
+      ],
+      "benefits": [
+        "Punë plotësisht në distancë",
+        "Pajisje pune",
+        "Buxhet për mësim",
+        "Mentor analist"
+      ]
+    },
+    {
+      "id": "ura-systems",
+      "description": "Ura Systems zhvillon dhe mirëmban sisteme të brendshme, integrime dhe infrastrukturë për organizata të mëdha. Cilësia dhe qëndrueshmëria janë në qendër të çdo projekti.",
+      "history": "Që nga viti 2011, kompania është rritur nga një ekip integrimi në një organizatë me disa ekipe inxhinierike.",
+      "foundedYear": 2011,
+      "website": "urasystems.com",
+      "size": "51–200 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Procese të qarta, mentorim i strukturuar dhe kujdes për punën afatgjatë.",
+      "coverImage": "/images/companies/ura-systems.jpg",
+      "coverAlt": "Dy kolege me laptop duke kontrolluar pajisje në një laborator teknologjik.",
+      "coverPosition": "center 20%",
+      "technologies": [
+        "Node.js",
+        "PostgreSQL",
+        "Docker",
+        "Linux",
+        "GitHub Actions"
+      ],
+      "benefits": [
+        "Program mentorimi",
+        "Mundësi punësimi pas praktikës",
+        "Sigurim shëndetësor",
+        "Trajnime të brendshme"
+      ]
+    },
+    {
+      "id": "malesia-cloud",
+      "description": "Malësia Cloud ofron hosting, kopje rezervë dhe mbështetje teknike në gjuhën shqipe për biznese që nuk kanë ekip të vetin të IT-së.",
+      "history": "Nisi në Pejë në vitin 2017 me pak klientë lokalë. Sot i shërben bizneseve në disa qytete dhe punon kryesisht në distancë.",
+      "foundedYear": 2017,
+      "website": "malesiacloud.com",
+      "size": "11–50 punonjës",
+      "workMode": "Remote",
+      "culture": "Klienti merr përgjigje të qartë, ndërsa ekipi ndan hapur çdo gjë që mëson nga problemet.",
+      "coverImage": "/images/companies/malesia-cloud.jpg",
+      "coverAlt": "Siluetat e një ekipi para ekraneve të mëdha me grafikë, në një zyrë me pamje nga qyteti.",
+      "coverPosition": "center",
+      "technologies": [
+        "AWS",
+        "Linux",
+        "Terraform",
+        "Cypress",
+        "Jira"
+      ],
+      "benefits": [
+        "Punë në distancë",
+        "Certifikime cloud",
+        "Orar fleksibël",
+        "Mentor teknik"
+      ]
+    },
+    {
+      "id": "dardan-pay",
+      "description": "Dardan Pay ndërton mjete që u mundësojnë bizneseve të vogla të pranojnë pagesa digjitale. Ekipi e sheh sigurinë dhe thjeshtësinë si dy anët e të njëjtit produkt.",
+      "history": "U themelua në vitin 2020, kur shumë biznese po kalonin për herë të parë te shitja në internet.",
+      "foundedYear": 2020,
+      "website": "dardanpay.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Pronësi e qartë mbi punën, siguri që në fillim dhe kureshtje për përdoruesit.",
+      "coverImage": "/images/companies/dardan-pay.jpg",
+      "coverAlt": "Një ekip duke analizuar të dhëna në një ekran transparent, para një laptopi.",
+      "coverPosition": "center 40%",
+      "technologies": [
+        "Kotlin",
+        "PostgreSQL",
+        "Kubernetes",
+        "Metabase"
+      ],
+      "benefits": [
+        "Bursë mujore",
+        "Mentor produkti",
+        "Trajnim sigurie",
+        "Orar fleksibël"
+      ]
+    },
+    {
+      "id": "gjelber-energy",
+      "description": "Gjelbër Energy projekton dhe mirëmban sisteme me panele diellore. Praktikantët punojnë si në zyrë, ashtu edhe në terren, afër projekteve reale.",
+      "history": "Që nga viti 2015 ka realizuar projekte për biznese dhe institucione, duke u rritur bashkë me interesin për energji më të pastër.",
+      "foundedYear": 2015,
+      "website": "gjelberenergy.com",
+      "size": "51–200 punonjës",
+      "workMode": "On-site",
+      "culture": "Bashkëpunim mes zyrës dhe terrenit, me theks te siguria dhe puna e kujdesshme.",
+      "coverImage": "/images/companies/gjelber-energy.jpg",
+      "coverAlt": "Një zyrë e hapur me bimë të gjelbra, ku punonjësit punojnë në kompjuterë.",
+      "coverPosition": "center",
+      "technologies": [
+        "Python",
+        "Excel",
+        "AutoCAD",
+        "PVsyst"
+      ],
+      "benefits": [
+        "Vizita në terren",
+        "Transport i siguruar",
+        "Sigurim shëndetësor",
+        "Mentor inxhinier"
+      ]
+    },
+    {
+      "id": "qarku-tech",
+      "description": "Qarku Tech zhvillon pajisje të lidhura për fabrika, ndërtesa dhe bujqësi, nga skema elektronike deri te softueri që i drejton. Praktikantët kalojnë shumicën e kohës në laborator, me pajisje të vërteta në duar.",
+      "history": "U themelua në vitin 2013 nga dy inxhinierë elektronike në Gjilan. Nisi me sensorë për ngrohje dhe sot prodhon sisteme monitorimi për klientë në gjithë rajonin.",
+      "foundedYear": 2013,
+      "website": "qarkutech.com",
+      "size": "11–50 punonjës",
+      "workMode": "On-site",
+      "culture": "Mësohet duke provuar: çdo prototip që nuk funksionon shihet si informacion, jo si dështim.",
+      "coverImage": "/images/companies/qarku-tech.jpg",
+      "coverAlt": "Një ekip inxhinierësh duke punuar me pllaka elektronike dhe kod në një laborator të ndritshëm.",
+      "coverPosition": "center 55%",
+      "technologies": [
+        "C/C++",
+        "STM32",
+        "KiCad",
+        "MQTT",
+        "Python"
+      ],
+      "benefits": [
+        "Laborator i pajisur",
+        "Mentor inxhinier",
+        "Mundësi punësimi pas praktikës",
+        "Transport i siguruar"
+      ]
+    },
+    {
+      "id": "dija-soft",
+      "description": "Dija Soft ndërton mjete që e lehtësojnë mësimin dhe komunikimin mes shkollës dhe familjes. Ekipi teston çdo funksion të ri drejtpërdrejt me mësues, para se ai të arrijë te të gjithë.",
+      "history": "Nisi në vitin 2018 nga një ish-mësues dhe një zhvillues në Mitrovicë. Sot platforma përdoret nga shkolla në disa komuna.",
+      "foundedYear": 2018,
+      "website": "dijasoft.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Çdo vendim nis nga pyetja nëse i ndihmon vërtet mësuesit dhe nxënësit.",
+      "coverImage": "/images/companies/dija-soft.jpg",
+      "coverAlt": "Një zhvillues duke punuar në një tavolinë me disa monitorë, pranë një dritareje të madhe.",
+      "coverPosition": "center 40%",
+      "technologies": [
+        "Vue.js",
+        "Laravel",
+        "MySQL",
+        "Docker"
+      ],
+      "benefits": [
+        "Mentor i dedikuar",
+        "Orar sipas provimeve",
+        "Projekte me ndikim real",
+        "Buxhet për kurse"
+      ]
+    },
+    {
+      "id": "mendja-ai",
+      "description": "Mendja AI ndërton zgjidhje që kuptojnë dhe përpunojnë tekstin në shqip, si kërkimi në dokumente dhe asistentët për shërbim ndaj klientit. Ekipi i vogël u jep praktikantëve përgjegjësi që në javët e para.",
+      "history": "U krijua në vitin 2021 nga studentë të shkencave kompjuterike që vunë re se mjetet e gjuhës rrallë e mbështesnin shqipen.",
+      "foundedYear": 2021,
+      "website": "mendja-ai.com",
+      "size": "1–10 punonjës",
+      "workMode": "Remote",
+      "culture": "Lexim i përbashkët i punimeve shkencore, eksperimente të shpeshta dhe sinqeritet për rezultatet.",
+      "coverImage": "/images/blog/pune-ne-laptop.jpg",
+      "coverAlt": "Katër kolegë duke punuar bashkë në një laptop, para një ekrani me grafikë.",
+      "coverPosition": "center 35%",
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Hugging Face"
+      ],
+      "benefits": [
+        "Punë në distancë",
+        "Qasje në GPU",
+        "Mentor kërkimor",
+        "Bursë mujore"
+      ]
+    },
+    {
+      "id": "mburoja-security",
+      "description": "Mburoja Security monitoron sistemet e klientëve, teston aplikacionet për dobësi dhe trajnon ekipet që të reagojnë shpejt. Praktikantët punojnë në qendrën e operacioneve, krah analistëve me përvojë.",
+      "history": "Që nga viti 2017 është rritur nga një ekip i vogël testuesish në një qendër operacionesh që shërben banka, institucione dhe kompani teknologjike.",
+      "foundedYear": 2017,
+      "website": "mburojasecurity.com",
+      "size": "11–50 punonjës",
+      "workMode": "On-site",
+      "culture": "Etikë para së gjithash, disiplinë në procedura dhe analizë pa faj pas çdo incidenti.",
+      "coverImage": "/images/companies/mburoja-security.jpg",
+      "coverAlt": "Një analist me syze duke punuar para një muri me ekrane të ndriçuara.",
+      "coverPosition": "center 30%",
+      "technologies": [
+        "Splunk",
+        "Burp Suite",
+        "Linux",
+        "Wireshark"
+      ],
+      "benefits": [
+        "Certifikime të paguara",
+        "Mentor sigurie",
+        "Laborator praktik",
+        "Sigurim shëndetësor"
+      ]
+    },
+    {
+      "id": "hena-code",
+      "description": "Hëna Code krijon dhe mirëmban sisteme për kompani europiane nga logjistika, shëndetësia dhe financat. Ekipet punojnë në distancë dhe praktikantët bëhen pjesë e një projekti real që në muajin e parë.",
+      "history": "Filloi në Gjakovë në vitin 2015 me një klient të vetëm nga Gjermania. Sot ka mbi njëqind inxhinierë që punojnë nga qytete të ndryshme.",
+      "foundedYear": 2015,
+      "website": "henacode.com",
+      "size": "51–200 punonjës",
+      "workMode": "Remote",
+      "culture": "Punë e dokumentuar mirë, komunikim i qartë në anglisht dhe respekt për kohën e secilit.",
+      "coverImage": "/images/blog/festim-ekipi.jpg",
+      "coverAlt": "Kolegë që duartrokasin një kolege me një çmim në duar.",
+      "coverPosition": "center 30%",
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Oracle",
+        "Azure"
+      ],
+      "benefits": [
+        "Punë në distancë",
+        "Pajisje pune",
+        "Kurse anglishteje",
+        "Mundësi punësimi pas praktikës"
+      ]
+    },
+    {
+      "id": "shporta-commerce",
+      "description": "Shporta Commerce ndërton dhe menaxhon dyqane online për biznese të vogla dhe të mesme. Rezultatet duken shpejt, ndaj praktikantët e shohin menjëherë ndikimin e punës së tyre.",
+      "history": "U themelua në Pejë në vitin 2019 për të ndihmuar një dyqan familjar të shiste në internet. Sot punon me dhjetëra marka nga Kosova dhe Shqipëria.",
+      "foundedYear": 2019,
+      "website": "shportacommerce.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Afër klientit, me ide që provohen shpejt dhe vendime që mbështeten te shifrat e shitjeve.",
+      "coverImage": "/images/companies/shporta-commerce.jpg",
+      "coverAlt": "Një zhvillues duke shkruar kod në laptop, para dy monitorëve në një zyrë me bimë.",
+      "coverPosition": "center 45%",
+      "technologies": [
+        "Shopify",
+        "JavaScript",
+        "WooCommerce",
+        "Google Analytics"
+      ],
+      "benefits": [
+        "Orar fleksibël",
+        "Punë me klientë realë",
+        "Mentor produkti",
+        "Bonus për projekte"
+      ]
+    },
+    {
+      "id": "busulla-consulting",
+      "description": "Busulla Consulting u ndihmon kompanive të kuptojnë të dhënat e tyre, të rregullojnë proceset dhe të planifikojnë hapat e ardhshëm. Praktikantët marrin pjesë në takime me klientë dhe në përgatitjen e rekomandimeve.",
+      "history": "Që nga viti 2012 ka këshilluar kompani dhe organizata në Kosovë dhe në rajon, duke kaluar nga projekte të vogla financiare te transformime të plota.",
+      "foundedYear": 2012,
+      "website": "busullaconsulting.com",
+      "size": "51–200 punonjës",
+      "workMode": "On-site",
+      "culture": "Pyetje të mira para përgjigjeve, punë në ekip dhe përgatitje e kujdesshme për çdo takim.",
+      "coverImage": "/images/companies/busulla-consulting.jpg",
+      "coverAlt": "Një ekip në një sallë mbledhjesh duke diskutuar grafikë në ekrane të mëdha.",
+      "coverPosition": "center 40%",
+      "technologies": [
+        "Power BI",
+        "Excel",
+        "Tableau",
+        "SQL"
+      ],
+      "benefits": [
+        "Bursë mujore",
+        "Trajnime për prezantim",
+        "Mentor konsulent",
+        "Takime me klientë"
+      ]
+    },
+    {
+      "id": "rruga-logistics",
+      "description": "Rruga Logistics organizon dërgesa për biznese dhe zhvillon sistemin e vet për planifikimin e rrugëve. Ekipet e operacioneve dhe të teknologjisë ulen bashkë, ndaj problemet zgjidhen shpejt.",
+      "history": "Nisi në Ferizaj në vitin 2016 me pak automjete. Kur tabelat nuk mjaftonin më, ekipi ndërtoi softuerin e vet, i cili sot është zemra e kompanisë.",
+      "foundedYear": 2016,
+      "website": "rrugalogistics.com",
+      "size": "11–50 punonjës",
+      "workMode": "Hybrid",
+      "culture": "Vendime praktike, komunikim i drejtpërdrejtë dhe kuriozitet për mënyrën si funksionon puna në terren.",
+      "coverImage": "/images/companies/rruga-logistics.jpg",
+      "coverAlt": "Një ekip rreth një tavoline me monitorë, duke diskutuar diagrame të një sistemi mbrëmjeve në zyrë.",
+      "coverPosition": "center 55%",
+      "technologies": [
+        "Node.js",
+        "PostgreSQL",
+        "Google Maps API",
+        "Jira"
+      ],
+      "benefits": [
+        "Mentor i dedikuar",
+        "Rotacion mes ekipeve",
+        "Orar fleksibël",
+        "Dreka të subvencionuara"
+      ]
+    }
+  ],
+  "internships": [
+    {
+      "id": "frontend-developer",
+      "responsibilities": [
+        "Ndërto komponentë të ripërdorshëm në React.",
+        "Përkthe dizajnet nga Figma në ndërfaqe të qasshme.",
+        "Merr pjesë në rishikimet e kodit dhe në planifikimin javor."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "mobile-developer",
+      "responsibilities": [
+        "Zhvillo ekrane të reja në React Native.",
+        "Testo aplikacionin në pajisje të ndryshme.",
+        "Dokumento ndryshimet që dorëzon."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "ui-ux-designer",
+      "responsibilities": [
+        "Përgatit wireframe dhe prototipe në Figma.",
+        "Ndihmo në intervista me përdorues.",
+        "Prezanto zgjidhjet para ekipit."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "graphic-designer",
+      "responsibilities": [
+        "Përgatit materiale për rrjete sociale dhe print.",
+        "Përshtat identitetet vizuale për formate të ndryshme.",
+        "Organizo dosjet e projektit për dorëzim."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "digital-marketing",
+      "responsibilities": [
+        "Ndihmo në planifikimin e fushatave në rrjete sociale.",
+        "Përgatit raporte javore të performancës.",
+        "Propozo ide për përmbajtje."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "content-marketing",
+      "responsibilities": [
+        "Shkruaj artikuj dhe tekste për uebfaqe.",
+        "Hulumto fjalë kyçe për tema të reja.",
+        "Analizo cilat përmbajtje performojnë më mirë."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "data-analyst",
+      "responsibilities": [
+        "Shkruaj pyetje SQL për raporte të rregullta.",
+        "Ndërto panele në Power BI.",
+        "Kontrollo cilësinë e të dhënave."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "machine-learning-intern",
+      "responsibilities": [
+        "Pastro dhe përgatit grupe të dhënash.",
+        "Trajno dhe krahaso modele të thjeshta.",
+        "Dokumento rezultatet e eksperimenteve."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "backend-developer",
+      "responsibilities": [
+        "Zhvillo pika fundore të reja REST.",
+        "Shkruaj teste për logjikën e biznesit.",
+        "Optimizo pyetjet në bazën e të dhënave."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "devops-intern",
+      "responsibilities": [
+        "Ndihmo në mirëmbajtjen e proceseve CI/CD.",
+        "Përgatit kontejnerë me Docker.",
+        "Ndiq alarmet dhe dokumento incidentet."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "qa-tester",
+      "responsibilities": [
+        "Shkruaj dhe ekzekuto raste testimi.",
+        "Raporto gabimet në Jira.",
+        "Ndihmo në automatizimin e testeve me Cypress."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "cloud-support",
+      "responsibilities": [
+        "Përgjigju kërkesave të para të klientëve.",
+        "Shkruaj udhëzues për problemet e shpeshta.",
+        "Ndihmo në monitorimin e shërbimeve."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "product-analyst",
+      "responsibilities": [
+        "Analizo sjelljen e përdoruesve në aplikacion.",
+        "Përgatit përmbledhje për ekipin e produktit.",
+        "Ndihmo në testimin e funksioneve të reja."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "security-intern",
+      "responsibilities": [
+        "Ndihmo në rishikimin e konfigurimeve.",
+        "Ndiq njoftimet për dobësi të reja.",
+        "Përgatit dokumentacion për kontrollet e sigurisë."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "energy-data",
+      "responsibilities": [
+        "Mblidh dhe kontrollo të dhënat e prodhimit.",
+        "Përgatit raporte mujore.",
+        "Merr pjesë në vizita në terren."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "hr-intern",
+      "responsibilities": [
+        "Ndihmo në publikimin e konkurseve.",
+        "Organizo intervistat me kandidatët.",
+        "Përditëso dosjet e punonjësve."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "embedded-intern",
+      "responsibilities": [
+        "Shkruaj firmware në C për mikrokontrollues.",
+        "Lidh dhe testo sensorë në pllaka prototipi.",
+        "Dokumento rezultatet e matjeve në laborator."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "hardware-testing-intern",
+      "responsibilities": [
+        "Kryej matje me multimetër dhe oshiloskop.",
+        "Ndiq procedurat e testimit për çdo seri prodhimi.",
+        "Regjistro defektet dhe shkaqet e tyre."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "fullstack-intern",
+      "responsibilities": [
+        "Zhvillo ekrane të reja për mësuesit dhe nxënësit.",
+        "Shto pika fundore të vogla në backend.",
+        "Testo ndryshimet bashkë me mentorin."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "technical-writer-intern",
+      "responsibilities": [
+        "Përgatit udhëzues hap pas hapi në shqip.",
+        "Krijo pamje ekrani dhe video të shkurtra.",
+        "Mblidh pyetjet e shpeshta nga shkollat."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "ai-engineer-intern",
+      "responsibilities": [
+        "Përgatit dhe pastro grupe tekstesh.",
+        "Krahaso cilësinë e modeleve të ndryshme.",
+        "Ndërto demo të vogla për ekipin."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "data-labeling-intern",
+      "responsibilities": [
+        "Etiketo tekste sipas udhëzimeve të ekipit.",
+        "Kontrollo punën e etiketuar nga të tjerët.",
+        "Propozo përmirësime në udhëzime."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "soc-analyst-intern",
+      "responsibilities": [
+        "Shqyrto alarmet në platformën SIEM.",
+        "Përshkruaj incidentet në raporte të shkurtra.",
+        "Ndihmo në përditësimin e procedurave."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "penetration-testing-intern",
+      "responsibilities": [
+        "Ndihmo në testimin e aplikacioneve të uebit.",
+        "Verifiko dobësitë e gjetura.",
+        "Shkruaj rekomandime për rregullim."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "java-developer-intern",
+      "responsibilities": [
+        "Rregullo gabime në shërbime ekzistuese.",
+        "Shkruaj teste të automatizuara.",
+        "Merr pjesë në takimet ditore të ekipit."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "database-intern",
+      "responsibilities": [
+        "Analizo pyetjet e ngadalta në bazën e të dhënave.",
+        "Ndihmo në përgatitjen e migrimeve.",
+        "Kontrollo kopjet rezervë."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "ecommerce-developer-intern",
+      "responsibilities": [
+        "Përshtat tema dhe faqe produktesh.",
+        "Lidh metodat e pagesës dhe të dërgesës.",
+        "Përmirëso shpejtësinë e faqeve."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "ecommerce-specialist-intern",
+      "responsibilities": [
+        "Shto dhe përditëso produkte në dyqane.",
+        "Ndiq porositë dhe kthimet e produkteve.",
+        "Përgatit raporte të thjeshta shitjesh."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "business-analyst-intern",
+      "responsibilities": [
+        "Mblidh dhe analizo të dhëna nga klientët.",
+        "Përgatit prezantime për takime.",
+        "Merr shënime nga intervistat me menaxherët."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "financial-analyst-intern",
+      "responsibilities": [
+        "Përditëso modele financiare në Excel.",
+        "Krahaso rezultatet me buxhetin.",
+        "Përgatit përmbledhje mujore."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "logistics-operations-intern",
+      "responsibilities": [
+        "Ndiq statusin e dërgesave në sistem.",
+        "Komuniko me shoferët dhe klientët.",
+        "Identifiko vonesat që përsëriten."
+      ],
+      "requirements": []
+    },
+    {
+      "id": "systems-analyst-intern",
+      "responsibilities": [
+        "Përshkruaj proceset me diagrame.",
+        "Shkruaj kërkesa për funksione të reja.",
+        "Ndihmo në testimin e versioneve të reja."
+      ],
+      "requirements": []
+    }
+  ]
+}

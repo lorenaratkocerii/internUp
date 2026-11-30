@@ -25,6 +25,9 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IInternshipRepository, EfInternshipRepository>();
         services.AddScoped<ICompanyRepository, EfCompanyRepository>();
+        services.AddScoped<ICompanyAccountRepository, EfCompanyAccountRepository>();
+        services.AddScoped<IStudentApplicationRepository, EfStudentApplicationRepository>();
+        services.AddScoped<IInternshipProgressRepository, EfInternshipProgressRepository>();
         services.AddScoped<ICityRepository, EfCityRepository>();
         services.AddScoped<IPlatformStatRepository, EfPlatformStatRepository>();
         services.AddScoped<IInternshipSkillRepository, EfInternshipSkillRepository>();
@@ -36,6 +39,7 @@ public static class DependencyInjection
         services.AddScoped<IVerificationRepository, EfVerificationRepository>();
         services.AddScoped<VerificationSeeder>();
         services.AddScoped<BlogSeeder>();
+        services.AddScoped<CompanyDetailsSeeder>();
 
         return services;
     }
@@ -46,6 +50,7 @@ public static class DependencyInjection
         var context = scope.ServiceProvider.GetRequiredService<InternUpDbContext>();
         await context.Database.MigrateAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().SeedAsync(cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<CompanyDetailsSeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<UniversitySeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<VerificationSeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<BlogSeeder>().SeedAsync(cancellationToken);

@@ -14,6 +14,7 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetails)
             DomainException => StatusCodes.Status400BadRequest,
             NotFoundException => StatusCodes.Status404NotFound,
             ConflictException => StatusCodes.Status409Conflict,
+            ForbiddenException => StatusCodes.Status403Forbidden,
             _ => 0,
         };
         if (status == 0)

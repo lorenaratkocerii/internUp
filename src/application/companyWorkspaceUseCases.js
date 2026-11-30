@@ -84,6 +84,7 @@ export function createCompanyWorkspaceUseCases({
 
   const ensureCompany = async (actor) => {
     assertCan(actor, Permission.MANAGE_COMPANY_PROFILE);
+    if (typeof companies.findMine === 'function') return companies.findMine();
     const existing = await companies.findById(actor.companyId);
     if (existing) return existing;
 

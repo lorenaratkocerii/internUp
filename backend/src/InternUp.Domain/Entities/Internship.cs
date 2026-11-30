@@ -8,6 +8,8 @@ public sealed class Internship
     public const int ClosingSoonDays = 7;
 
     private readonly List<InternshipSkill> _skills = [];
+    private readonly List<InternshipResponsibility> _responsibilities = [];
+    private readonly List<InternshipRequirement> _requirements = [];
 
     private Internship() { }
 
@@ -28,6 +30,8 @@ public sealed class Internship
     public bool Featured { get; private set; }
     public int DisplayOrder { get; private set; }
     public IReadOnlyCollection<InternshipSkill> Skills => _skills.AsReadOnly();
+    public IReadOnlyCollection<InternshipResponsibility> Responsibilities => _responsibilities.AsReadOnly();
+    public IReadOnlyCollection<InternshipRequirement> Requirements => _requirements.AsReadOnly();
 
     public static Internship Create(
         string id,
@@ -127,6 +131,16 @@ public sealed class Internship
         DisplayOrder = displayOrder;
     }
 
+    public void ReplaceDetails(IEnumerable<string> skills, IEnumerable<string> responsibilities, IEnumerable<string> requirements)
+    {
+        _skills.Clear();
+        _skills.AddRange(Distinct(skills).Select(skill => new InternshipSkill(skill)));
+        _responsibilities.Clear();
+        _responsibilities.AddRange(Distinct(responsibilities).Select(item => new InternshipResponsibility(item)));
+        _requirements.Clear();
+        _requirements.AddRange(Distinct(requirements).Select(item => new InternshipRequirement(item)));
+    }
+
     public ApplicationStatus GetStatus(DateOnly today)
     {
         if (today < OpensAt || today > ClosesAt || Seats == 0)
@@ -137,4 +151,7 @@ public sealed class Internship
         var daysLeft = ClosesAt.DayNumber - today.DayNumber;
         return daysLeft <= ClosingSoonDays ? ApplicationStatus.ClosingSoon : ApplicationStatus.Open;
     }
+
+    private static IEnumerable<string> Distinct(IEnumerable<string> values) =>
+        values.Select(value => value.Trim()).Where(value => value.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase);
 }

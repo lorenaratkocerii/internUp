@@ -1,5 +1,8 @@
 import { createHttpAdminHomeRepository } from '../adapters/outbound/http/HttpAdminHomeRepository';
+import { createHttpCandidateApplicationRepository } from '../adapters/outbound/http/HttpCandidateApplicationRepository';
+import { createHttpCompanyRepository } from '../adapters/outbound/http/HttpCompanyRepository';
 import { createHttpHomeRepository } from '../adapters/outbound/http/HttpHomeRepository';
+import { createHttpInternshipRepository } from '../adapters/outbound/http/HttpInternshipRepository';
 import { createHttpStudentVerificationRepository } from '../adapters/outbound/http/HttpStudentVerificationRepository';
 import { createHttpStoryRepository } from '../adapters/outbound/http/HttpStoryRepository';
 import { createHttpStudentApplicationRepository } from '../adapters/outbound/http/HttpStudentApplicationRepository';
@@ -7,8 +10,6 @@ import { createHttpUniversityRepository } from '../adapters/outbound/http/HttpUn
 import { createMockApplicationRepository } from '../adapters/outbound/mock/MockApplicationRepository';
 import { createMockCandidateApplicationRepository } from '../adapters/outbound/mock/MockCandidateApplicationRepository';
 import { createMockCompanyRegistrationRepository } from '../adapters/outbound/mock/MockCompanyRegistrationRepository';
-import { createMockCompanyRepository } from '../adapters/outbound/mock/MockCompanyRepository';
-import { createMockInternshipRepository } from '../adapters/outbound/mock/MockInternshipRepository';
 import { createAdminHomeUseCases } from '../application/adminHomeUseCases';
 import { createBlogUseCases } from '../application/blogUseCases';
 import { createCareerPathUseCases } from '../application/careerPathUseCases';
@@ -20,8 +21,8 @@ import { createUniversityUseCases } from '../application/universityUseCases';
 import { createUniversityWorkspaceUseCases } from '../application/universityWorkspaceUseCases';
 
 export function createContainer() {
-  const internshipRepository = createMockInternshipRepository();
-  const companyRepository = createMockCompanyRepository();
+  const internshipRepository = createHttpInternshipRepository();
+  const companyRepository = createHttpCompanyRepository();
   const candidateApplicationRepository = createMockCandidateApplicationRepository();
   const storyRepository = createHttpStoryRepository();
   const universityRepository = createHttpUniversityRepository();
@@ -52,7 +53,7 @@ export function createContainer() {
     companyWorkspaceUseCases: createCompanyWorkspaceUseCases({
       companyRepository,
       internshipRepository,
-      candidateApplicationRepository,
+      candidateApplicationRepository: createHttpCandidateApplicationRepository(),
       storyRepository,
       studentVerificationRepository,
       universityRepository,

@@ -182,8 +182,38 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<string>("CoverAlt")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("CoverImage")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("CoverPosition")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Culture")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("DisplayOrder")
                         .HasColumnType("int");
+
+                    b.Property<int>("FoundedYear")
+                        .HasColumnType("int");
+
+                    b.Property<string>("History")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Industry")
                         .IsRequired()
@@ -198,21 +228,75 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<string>("Logo")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)");
+
+                    b.Property<Guid?>("OwnerUserId")
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_general_ci");
 
                     b.Property<string>("ShortDescription")
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
 
+                    b.Property<string>("Size")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Website")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("WorkMode")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
+                        .HasDefaultValue("Hybrid");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("OwnerUserId")
+                        .IsUnique();
 
                     b.HasIndex("IsPartner", "DisplayOrder");
 
                     b.ToTable("kompanite", (string)null);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.CompanyBenefit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CompanyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("perfitimet_kompanive", (string)null);
                 });
 
             modelBuilder.Entity("InternUp.Domain.Entities.CompanyProfile", b =>
@@ -263,6 +347,32 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("CompanyProfiles", (string)null);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.CompanyTechnology", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CompanyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("teknologjite_kompanive", (string)null);
                 });
 
             modelBuilder.Entity("InternUp.Domain.Entities.Internship", b =>
@@ -334,6 +444,56 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.HasIndex("Featured", "DisplayOrder");
 
                     b.ToTable("praktikat", (string)null);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.InternshipRequirement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("InternshipId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InternshipId");
+
+                    b.ToTable("kerkesat_praktikave", (string)null);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.InternshipResponsibility", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("InternshipId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InternshipId");
+
+                    b.ToTable("pergjegjesite_praktikave", (string)null);
                 });
 
             modelBuilder.Entity("InternUp.Domain.Entities.InternshipSkill", b =>
@@ -890,11 +1050,37 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("InternUp.Domain.Entities.Company", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.CompanyBenefit", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.Company", null)
+                        .WithMany("Benefits")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("InternUp.Domain.Entities.CompanyProfile", b =>
                 {
                     b.HasOne("InternUp.Domain.Entities.User", null)
                         .WithOne()
                         .HasForeignKey("InternUp.Domain.Entities.CompanyProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.CompanyTechnology", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.Company", null)
+                        .WithMany("Technologies")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -908,6 +1094,24 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.InternshipRequirement", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.Internship", null)
+                        .WithMany("Requirements")
+                        .HasForeignKey("InternshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InternUp.Domain.Entities.InternshipResponsibility", b =>
+                {
+                    b.HasOne("InternUp.Domain.Entities.Internship", null)
+                        .WithMany("Responsibilities")
+                        .HasForeignKey("InternshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("InternUp.Domain.Entities.InternshipSkill", b =>
@@ -993,8 +1197,19 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("InternUp.Domain.Entities.Company", b =>
+                {
+                    b.Navigation("Benefits");
+
+                    b.Navigation("Technologies");
+                });
+
             modelBuilder.Entity("InternUp.Domain.Entities.Internship", b =>
                 {
+                    b.Navigation("Requirements");
+
+                    b.Navigation("Responsibilities");
+
                     b.Navigation("Skills");
                 });
 

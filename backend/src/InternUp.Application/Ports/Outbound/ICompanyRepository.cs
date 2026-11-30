@@ -9,6 +9,7 @@ public interface ICompanyRepository
     Task<int> CountAsync(CancellationToken cancellationToken);
     Task<Company?> FindAsync(string id, CancellationToken cancellationToken);
     Task<bool> ExistsAsync(string id, CancellationToken cancellationToken);
+    Task<Company?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken);
     void Add(Company company);
     void Remove(Company company);
 }

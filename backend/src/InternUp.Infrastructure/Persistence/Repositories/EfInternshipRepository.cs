@@ -6,12 +6,17 @@ namespace InternUp.Infrastructure.Persistence.Repositories;
 
 internal sealed class EfInternshipRepository(InternUpDbContext context) : IInternshipRepository
 {
-    private IQueryable<Internship> Query() =>
+    private IQueryable<Internship> Detailed() =>
         context.Internships
-            .AsNoTracking()
             .Include(internship => internship.Company)
             .Include(internship => internship.Skills.OrderBy(skill => skill.Id))
-            .AsSplitQuery()
+            .Include(internship => internship.Responsibilities.OrderBy(responsibility => responsibility.Id))
+            .Include(internship => internship.Requirements.OrderBy(requirement => requirement.Id))
+            .AsSplitQuery();
+
+    private IQueryable<Internship> Query() =>
+        Detailed()
+            .AsNoTracking()
             .OrderBy(internship => internship.DisplayOrder);
 
     public async Task<IReadOnlyList<Internship>> GetAllAsync(CancellationToken cancellationToken) =>
@@ -31,6 +36,15 @@ internal sealed class EfInternshipRepository(InternUpDbContext context) : IInter
 
     public Task<bool> ExistsAsync(string id, CancellationToken cancellationToken) =>
         context.Internships.AnyAsync(internship => internship.Id == id, cancellationToken);
+
+    public async Task<IReadOnlyList<Internship>> GetByCompanyAsync(string companyId, CancellationToken cancellationToken) =>
+        await Query().Where(internship => internship.CompanyId == companyId).ToListAsync(cancellationToken);
+
+    public Task<Internship?> FindDetailedAsync(string id, CancellationToken cancellationToken) =>
+        Detailed().FirstOrDefaultAsync(internship => internship.Id == id, cancellationToken);
+
+    public async Task<int> GetFirstDisplayOrderAsync(CancellationToken cancellationToken) =>
+        await context.Internships.MinAsync(internship => (int?)internship.DisplayOrder, cancellationToken) ?? 1;
 
     public void Add(Internship internship) => context.Internships.Add(internship);
 

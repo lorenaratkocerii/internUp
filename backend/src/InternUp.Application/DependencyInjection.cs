@@ -1,4 +1,5 @@
 using InternUp.Application.Admin;
+using InternUp.Application.Companies;
 using InternUp.Application.Home;
 using InternUp.Application.Ports.Inbound;
 using InternUp.Application.Universities;
@@ -19,6 +20,8 @@ public static class DependencyInjection
         services.AddScoped<IUniversityUseCases, UniversityService>();
         services.AddScoped<IVerificationUseCases, VerificationService>();
         services.AddScoped<IStoryCategoryUseCases, StoryCategoryService>();
+        services.AddScoped<ICompanyUseCases, CompanyService>();
+        services.AddScoped<ICompanyWorkspaceUseCases, CompanyWorkspaceService>();
         return services;
     }
 }

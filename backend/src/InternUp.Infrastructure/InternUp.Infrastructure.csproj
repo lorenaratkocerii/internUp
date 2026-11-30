@@ -16,6 +16,7 @@
     <EmbeddedResource Include="Persistence\Seed\university-seed.json" />
     <EmbeddedResource Include="Persistence\Seed\verification-seed.json" />
     <EmbeddedResource Include="Persistence\Seed\blog-seed.json" />
+    <EmbeddedResource Include="Persistence\Seed\company-details-seed.json" />
   </ItemGroup>
 
   <PropertyGroup>

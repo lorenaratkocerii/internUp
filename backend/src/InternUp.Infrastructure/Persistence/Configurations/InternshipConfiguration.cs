@@ -35,6 +35,18 @@ internal sealed class InternshipConfiguration : IEntityTypeConfiguration<Interns
             .OnDelete(DeleteBehavior.Cascade);
         builder.Navigation(internship => internship.Skills).UsePropertyAccessMode(PropertyAccessMode.Field);
 
+        builder.HasMany(internship => internship.Responsibilities)
+            .WithOne()
+            .HasForeignKey(responsibility => responsibility.InternshipId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(internship => internship.Responsibilities).UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.HasMany(internship => internship.Requirements)
+            .WithOne()
+            .HasForeignKey(requirement => requirement.InternshipId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Navigation(internship => internship.Requirements).UsePropertyAccessMode(PropertyAccessMode.Field);
+
         builder.HasIndex(internship => new { internship.Featured, internship.DisplayOrder });
         builder.HasIndex(internship => internship.Title);
     }

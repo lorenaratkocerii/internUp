@@ -6,8 +6,14 @@ namespace InternUp.Infrastructure.Persistence.Repositories;
 
 internal sealed class EfCompanyRepository(InternUpDbContext context) : ICompanyRepository
 {
+    private IQueryable<Company> Detailed() =>
+        context.Companies
+            .Include(company => company.Technologies.OrderBy(technology => technology.Id))
+            .Include(company => company.Benefits.OrderBy(benefit => benefit.Id))
+            .AsSplitQuery();
+
     public async Task<IReadOnlyList<Company>> GetAllAsync(CancellationToken cancellationToken) =>
-        await context.Companies
+        await Detailed()
             .AsNoTracking()
             .OrderBy(company => company.DisplayOrder)
             .ToListAsync(cancellationToken);
@@ -23,10 +29,13 @@ internal sealed class EfCompanyRepository(InternUpDbContext context) : ICompanyR
         context.Companies.CountAsync(cancellationToken);
 
     public Task<Company?> FindAsync(string id, CancellationToken cancellationToken) =>
-        context.Companies.FirstOrDefaultAsync(company => company.Id == id, cancellationToken);
+        Detailed().FirstOrDefaultAsync(company => company.Id == id, cancellationToken);
 
     public Task<bool> ExistsAsync(string id, CancellationToken cancellationToken) =>
         context.Companies.AnyAsync(company => company.Id == id, cancellationToken);
+
+    public Task<Company?> FindByOwnerAsync(Guid ownerUserId, CancellationToken cancellationToken) =>
+        Detailed().FirstOrDefaultAsync(company => company.OwnerUserId == ownerUserId, cancellationToken);
 
     public void Add(Company company) => context.Companies.Add(company);
 
