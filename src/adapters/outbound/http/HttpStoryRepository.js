@@ -19,7 +19,7 @@ export function createHttpStoryRepository() {
     },
     findById: async (id) => {
       const url = `${(import.meta.env.VITE_API_URL ?? 'http://localhost:5084').replace(/\/$/, '')}${BASE_PATH}/${encodeURIComponent(id)}`;
-      const token = window.localStorage.getItem('internup:jwt');
+      const token = window.sessionStorage.getItem('internup:jwt');
       const response = await fetch(url, { headers: { Accept: 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
       if (response.status === 404) return null;
       if (!response.ok) throw new Error(`Historia nuk u ngarkua (HTTP ${response.status}).`);

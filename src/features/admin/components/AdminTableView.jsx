@@ -40,7 +40,7 @@ export function AdminTableView({ table, useCases }) {
     <section aria-labelledby="tabela-titulli">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">{table.section === 'blog' ? 'Moderimi i blogut' : 'Homepage'} · {table.id}</p>
+          <p className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">{table.section === 'blog' ? 'Moderimi i blogut' : table.section === 'company' ? 'Kompanitë' : 'Homepage'} · {table.id}</p>
           <h1 id="tabela-titulli" className="font-display text-3xl font-medium tracking-tight">{table.label}</h1>
         </div>
         <div className="flex items-center gap-3">

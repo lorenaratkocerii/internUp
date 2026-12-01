@@ -7,7 +7,16 @@ public sealed record AdminCompanyDto(
     string Location,
     string ShortDescription,
     bool IsPartner,
-    int DisplayOrder);
+    int DisplayOrder,
+    string Description,
+    string History,
+    string Culture,
+    int FoundedYear,
+    string Website,
+    string Size,
+    string WorkMode,
+    string CoverImage,
+    string CoverAlt);
 
 public sealed record AdminInternshipDto(
     string Id,
@@ -39,7 +48,16 @@ public sealed record SaveCompanyRequest(
     string Location,
     string? ShortDescription,
     bool IsPartner,
-    int DisplayOrder);
+    int DisplayOrder,
+    string? Description,
+    string? History,
+    string? Culture,
+    int FoundedYear,
+    string? Website,
+    string? Size,
+    string? WorkMode,
+    string? CoverImage,
+    string? CoverAlt);
 
 public sealed record SaveInternshipRequest(
     string? Id,

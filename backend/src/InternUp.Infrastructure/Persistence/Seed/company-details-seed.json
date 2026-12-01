@@ -415,7 +415,11 @@
         "Përkthe dizajnet nga Figma në ndërfaqe të qasshme.",
         "Merr pjesë në rishikimet e kodit dhe në planifikimin javor."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të mira të HTML-së, CSS-së dhe JavaScript-it.",
+        "Përvojë me React në të paktën një projekt.",
+        "Përdorim i Git-it dhe gatishmëri për të marrë komente në rishikime kodi."
+      ]
     },
     {
       "id": "mobile-developer",
@@ -424,7 +428,11 @@
         "Testo aplikacionin në pajisje të ndryshme.",
         "Dokumento ndryshimet që dorëzon."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të Kotlin-it, Swift-it ose React Native.",
+        "Të paktën një aplikacion mobil personal ose nga fakulteti.",
+        "Kuptim i bazave të ndërfaqeve të qasshme në celular."
+      ]
     },
     {
       "id": "ui-ux-designer",
@@ -433,7 +441,11 @@
         "Ndihmo në intervista me përdorues.",
         "Prezanto zgjidhjet para ekipit."
       ],
-      "requirements": []
+      "requirements": [
+        "Portofol me të paktën dy projekte dizajni.",
+        "Njohuri të mira të Figma-s.",
+        "Kuptim i parimeve të qasshmërisë dhe të hulumtimit me përdorues."
+      ]
     },
     {
       "id": "graphic-designer",
@@ -442,7 +454,11 @@
         "Përshtat identitetet vizuale për formate të ndryshme.",
         "Organizo dosjet e projektit për dorëzim."
       ],
-      "requirements": []
+      "requirements": [
+        "Portofol me punë grafike.",
+        "Njohuri të Illustrator-it dhe Photoshop-it.",
+        "Ndjeshmëri për tipografinë dhe për ngjyrat."
+      ]
     },
     {
       "id": "digital-marketing",
@@ -451,7 +467,11 @@
         "Përgatit raporte javore të performancës.",
         "Propozo ide për përmbajtje."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të platformave Meta, Instagram dhe LinkedIn.",
+        "Interes për analitikë dhe për matjen e fushatave.",
+        "Kreativitet dhe aftësi për të punuar me afate."
+      ]
     },
     {
       "id": "content-marketing",
@@ -460,7 +480,11 @@
         "Hulumto fjalë kyçe për tema të reja.",
         "Analizo cilat përmbajtje performojnë më mirë."
       ],
-      "requirements": []
+      "requirements": [
+        "Shkrim kreativ dhe i qartë në shqip.",
+        "Interes për rrjetet sociale dhe për krijimin e përmbajtjes.",
+        "Njohuri bazë të Canva-s ose të veglave të ngjashme."
+      ]
     },
     {
       "id": "data-analyst",
@@ -469,7 +493,11 @@
         "Ndërto panele në Power BI.",
         "Kontrollo cilësinë e të dhënave."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të SQL-it për pyetje me JOIN dhe agregime.",
+        "Përvojë me Python (Pandas) ose me Excel të avancuar.",
+        "Aftësi për t'i paraqitur rezultatet me grafikë të kuptueshëm."
+      ]
     },
     {
       "id": "machine-learning-intern",
@@ -478,7 +506,11 @@
         "Trajno dhe krahaso modele të thjeshta.",
         "Dokumento rezultatet e eksperimenteve."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të Python-it dhe të librarive NumPy dhe Pandas.",
+        "Bazat e statistikës dhe të algebrës lineare.",
+        "Të paktën një projekt me scikit-learn, PyTorch ose TensorFlow."
+      ]
     },
     {
       "id": "backend-developer",
@@ -487,7 +519,11 @@
         "Shkruaj teste për logjikën e biznesit.",
         "Optimizo pyetjet në bazën e të dhënave."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të një gjuhe backend (C#, Java, Node.js ose Python).",
+        "Përvojë me REST API dhe me baza të dhënash relacionale.",
+        "Përdorim i Git-it dhe kuptim i bazave të testimit."
+      ]
     },
     {
       "id": "devops-intern",
@@ -496,7 +532,11 @@
         "Përgatit kontejnerë me Docker.",
         "Ndiq alarmet dhe dokumento incidentet."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të Linux-it dhe të skriptimit me Bash.",
+        "Përvojë bazë me Docker.",
+        "Interes për CI/CD dhe për infrastrukturën në cloud."
+      ]
     },
     {
       "id": "qa-tester",
@@ -505,7 +545,11 @@
         "Raporto gabimet në Jira.",
         "Ndihmo në automatizimin e testeve me Cypress."
       ],
-      "requirements": []
+      "requirements": [
+        "Vëmendje e madhe ndaj detajeve.",
+        "Njohuri bazë të testimit manual dhe të raportimit të gabimeve.",
+        "Interes për automatizimin e testeve (Cypress, Playwright ose Selenium)."
+      ]
     },
     {
       "id": "cloud-support",
@@ -514,7 +558,11 @@
         "Shkruaj udhëzues për problemet e shpeshta.",
         "Ndihmo në monitorimin e shërbimeve."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri bazë të Linux-it dhe të rrjeteve.",
+        "Interes për AWS, Azure ose Google Cloud.",
+        "Aftësi për t'u ndihmuar klientëve me durim dhe qartësi."
+      ]
     },
     {
       "id": "product-analyst",
@@ -523,7 +571,11 @@
         "Përgatit përmbledhje për ekipin e produktit.",
         "Ndihmo në testimin e funksioneve të reja."
       ],
-      "requirements": []
+      "requirements": [
+        "Interes për produktet digjitale dhe për përvojën e përdoruesit.",
+        "Njohuri bazë të SQL-it për të nxjerrë të dhëna.",
+        "Aftësi për ta shpjeguar një problem me të dhëna dhe shembuj."
+      ]
     },
     {
       "id": "security-intern",
@@ -532,7 +584,11 @@
         "Ndiq njoftimet për dobësi të reja.",
         "Përgatit dokumentacion për kontrollet e sigurisë."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri bazë të rrjeteve kompjuterike (TCP/IP, DNS, HTTP).",
+        "Përvojë me Linux nga rreshti i komandave.",
+        "Kuriozitet për sigurinë dhe qasje etike ndaj testimit."
+      ]
     },
     {
       "id": "energy-data",
@@ -541,7 +597,11 @@
         "Përgatit raporte mujore.",
         "Merr pjesë në vizita në terren."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Inxhinieri Energjetike, Informatikë ose Statistikë.",
+        "Njohuri të Excel-it ose Python-it për analizë të dhënash.",
+        "Interes për energjinë e ripërtëritshme."
+      ]
     },
     {
       "id": "hr-intern",
@@ -550,7 +610,11 @@
         "Organizo intervistat me kandidatët.",
         "Përditëso dosjet e punonjësve."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Menaxhment, Psikologji ose fusha të ngjashme.",
+        "Aftësi të mira komunikimi dhe organizimi.",
+        "Diskrecion në trajtimin e të dhënave personale."
+      ]
     },
     {
       "id": "embedded-intern",
@@ -559,7 +623,11 @@
         "Lidh dhe testo sensorë në pllaka prototipi.",
         "Dokumento rezultatet e matjeve në laborator."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të C-së ose C++-it.",
+        "Përvojë me Arduino, ESP32 ose mikrokontrollues të ngjashëm.",
+        "Bazat e elektronikës dhe leximi i skemave."
+      ]
     },
     {
       "id": "hardware-testing-intern",
@@ -568,7 +636,11 @@
         "Ndiq procedurat e testimit për çdo seri prodhimi.",
         "Regjistro defektet dhe shkaqet e tyre."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Inxhinieri Elektrike, Elektronike ose Mekatronikë.",
+        "Njohuri të përdorimit të multimetrit dhe të veglave matëse.",
+        "Kujdes dhe saktësi gjatë dokumentimit të testeve."
+      ]
     },
     {
       "id": "fullstack-intern",
@@ -577,7 +649,11 @@
         "Shto pika fundore të vogla në backend.",
         "Testo ndryshimet bashkë me mentorin."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të JavaScript-it dhe të një framework-u frontend (React ose Vue).",
+        "Përvojë bazë me një API backend dhe me një bazë të dhënash.",
+        "Përdorim i Git-it për punë në ekip."
+      ]
     },
     {
       "id": "technical-writer-intern",
@@ -586,7 +662,11 @@
         "Krijo pamje ekrani dhe video të shkurtra.",
         "Mblidh pyetjet e shpeshta nga shkollat."
       ],
-      "requirements": []
+      "requirements": [
+        "Shkrim i qartë dhe pa gabime në shqip dhe anglisht.",
+        "Interes për teknologjinë dhe aftësi për të shpjeguar koncepte teknike.",
+        "Njohuri bazë të Markdown-it është përparësi."
+      ]
     },
     {
       "id": "ai-engineer-intern",
@@ -595,7 +675,11 @@
         "Krahaso cilësinë e modeleve të ndryshme.",
         "Ndërto demo të vogla për ekipin."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të mira të Python-it.",
+        "Përvojë me modele gjuhësore ose me mësim makinerik në projekte.",
+        "Aftësi për të lexuar dokumentacion teknik në anglisht."
+      ]
     },
     {
       "id": "data-labeling-intern",
@@ -604,7 +688,11 @@
         "Kontrollo punën e etiketuar nga të tjerët.",
         "Propozo përmirësime në udhëzime."
       ],
-      "requirements": []
+      "requirements": [
+        "Vëmendje ndaj detajeve dhe qëndrueshmëri në punë.",
+        "Njohuri shumë të mira të shqipes dhe njohuri të mira të anglishtes.",
+        "Përdorim i sigurt i kompjuterit dhe i veglave online."
+      ]
     },
     {
       "id": "soc-analyst-intern",
@@ -613,7 +701,11 @@
         "Përshkruaj incidentet në raporte të shkurtra.",
         "Ndihmo në përditësimin e procedurave."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri bazë të rrjeteve dhe të protokolleve kryesore.",
+        "Interes për monitorimin e incidenteve dhe për analizën e log-eve.",
+        "Gatishmëri për të punuar me procedura të qarta sigurie."
+      ]
     },
     {
       "id": "penetration-testing-intern",
@@ -622,7 +714,11 @@
         "Verifiko dobësitë e gjetura.",
         "Shkruaj rekomandime për rregullim."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të Linux-it dhe të veglave si Nmap ose Burp Suite.",
+        "Kuptim i dobësive të zakonshme web (OWASP Top 10).",
+        "Qasje etike dhe respektim i fushëveprimit të testimit."
+      ]
     },
     {
       "id": "java-developer-intern",
@@ -631,7 +727,11 @@
         "Shkruaj teste të automatizuara.",
         "Merr pjesë në takimet ditore të ekipit."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të mira të Java-s dhe të programimit të orientuar në objekte.",
+        "Përvojë bazë me Spring Boot është përparësi.",
+        "Përdorim i Git-it dhe gatishmëri për rishikime kodi."
+      ]
     },
     {
       "id": "database-intern",
@@ -640,7 +740,11 @@
         "Ndihmo në përgatitjen e migrimeve.",
         "Kontrollo kopjet rezervë."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të SQL-it dhe të modelimit relacional.",
+        "Përvojë me MySQL, PostgreSQL ose SQL Server.",
+        "Kujdes për detajet dhe për integritetin e të dhënave."
+      ]
     },
     {
       "id": "ecommerce-developer-intern",
@@ -649,7 +753,11 @@
         "Lidh metodat e pagesës dhe të dërgesës.",
         "Përmirëso shpejtësinë e faqeve."
       ],
-      "requirements": []
+      "requirements": [
+        "Njohuri të JavaScript-it dhe të një framework-u web.",
+        "Interes për dyqanet online dhe për pagesat digjitale.",
+        "Përdorim i Git-it në projekte ekipore."
+      ]
     },
     {
       "id": "ecommerce-specialist-intern",
@@ -658,7 +766,11 @@
         "Ndiq porositë dhe kthimet e produkteve.",
         "Përgatit raporte të thjeshta shitjesh."
       ],
-      "requirements": []
+      "requirements": [
+        "Interes për shitjen online dhe për sjelljen e klientëve.",
+        "Njohuri bazë të Excel-it dhe të analitikës web.",
+        "Aftësi për të shkruar përshkrime produktesh."
+      ]
     },
     {
       "id": "business-analyst-intern",
@@ -667,7 +779,11 @@
         "Përgatit prezantime për takime.",
         "Merr shënime nga intervistat me menaxherët."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Ekonomi, Menaxhment ose Informatikë.",
+        "Njohuri të mira të Excel-it dhe të tabelave pivot.",
+        "Aftësi për të shkruar raporte të qarta në shqip dhe anglisht."
+      ]
     },
     {
       "id": "financial-analyst-intern",
@@ -676,7 +792,11 @@
         "Krahaso rezultatet me buxhetin.",
         "Përgatit përmbledhje mujore."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Financa, Banka ose Kontabilitet.",
+        "Njohuri bazë të pasqyrave financiare.",
+        "Përdorim i sigurt i Excel-it për llogaritje dhe grafikë."
+      ]
     },
     {
       "id": "logistics-operations-intern",
@@ -685,7 +805,11 @@
         "Komuniko me shoferët dhe klientët.",
         "Identifiko vonesat që përsëriten."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Menaxhment, Logjistikë ose Ekonomi.",
+        "Njohuri të Excel-it për ndjekjen e porosive dhe stoqeve.",
+        "Aftësi organizative dhe komunikim i mirë."
+      ]
     },
     {
       "id": "systems-analyst-intern",
@@ -694,7 +818,11 @@
         "Shkruaj kërkesa për funksione të reja.",
         "Ndihmo në testimin e versioneve të reja."
       ],
-      "requirements": []
+      "requirements": [
+        "Student/e në Informatikë ose Sisteme Informative.",
+        "Aftësi për të përshkruar procese me diagrame.",
+        "Njohuri bazë të SQL-it."
+      ]
     }
   ]
 }

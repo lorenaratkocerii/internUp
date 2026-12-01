@@ -1,14 +1,29 @@
 using InternUp.Application.Admin.Dtos;
 using InternUp.Application.Ports.Inbound;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace InternUp.Api.Controllers;
 
 [ApiController]
 [Route("api/admin/home")]
 [Produces("application/json")]
-public sealed class AdminHomeController(IAdminHomeUseCases admin) : ControllerBase
+public sealed class AdminHomeController(IAdminHomeUseCases admin) : ControllerBase, IActionFilter
 {
+    [NonAction]
+    public void OnActionExecuting(ActionExecutingContext context)
+    {
+        if (!User.IsInRole("admin"))
+        {
+            context.Result = StatusCode(StatusCodes.Status403Forbidden, new { title = "Vetëm administratori ka qasje." });
+        }
+    }
+
+    [NonAction]
+    public void OnActionExecuted(ActionExecutedContext context)
+    {
+    }
+
     [HttpGet("kompanite")]
     public async Task<ActionResult<IReadOnlyList<AdminCompanyDto>>> GetCompanies(CancellationToken cancellationToken) =>
         Ok(await admin.GetCompaniesAsync(cancellationToken));

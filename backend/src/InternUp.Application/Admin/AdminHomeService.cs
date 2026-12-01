@@ -14,6 +14,7 @@ public sealed class AdminHomeService(
     IInternshipSkillRepository skills,
     ICityRepository cities,
     IPlatformStatRepository stats,
+    TimeProvider timeProvider,
     IUnitOfWork unitOfWork) : IAdminHomeUseCases
 {
     public async Task<IReadOnlyList<AdminCompanyDto>> GetCompaniesAsync(CancellationToken cancellationToken) =>
@@ -35,6 +36,7 @@ public sealed class AdminHomeService(
             request.ShortDescription,
             request.IsPartner,
             request.DisplayOrder);
+        ApplyAbout(company, request);
         companies.Add(company);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ToDto(company);
@@ -45,6 +47,7 @@ public sealed class AdminHomeService(
         var company = await companies.FindAsync(id, cancellationToken)
             ?? throw new NotFoundException($"Kompania \"{id}\" nuk u gjet.");
         company.Update(request.Name, request.Industry, request.Location, request.ShortDescription, request.IsPartner, request.DisplayOrder);
+        ApplyAbout(company, request);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ToDto(company);
     }
@@ -232,6 +235,33 @@ public sealed class AdminHomeService(
         }
     }
 
+    private void ApplyAbout(Company company, SaveCompanyRequest request)
+    {
+        var currentYear = timeProvider.GetUtcNow().Year;
+        if (request.FoundedYear != 0 && (request.FoundedYear < Company.FirstFoundedYear || request.FoundedYear > currentYear))
+        {
+            throw new DomainException($"Viti i themelimit duhet të jetë nga {Company.FirstFoundedYear} deri në {currentYear}.");
+        }
+
+        var size = Company.NormalizeSize(request.Size);
+        if (size is not null && !Company.Sizes.Contains(size))
+        {
+            throw new DomainException("Zgjidh madhësinë nga lista.");
+        }
+
+        company.UpdateAbout(
+            request.Description,
+            request.History,
+            request.FoundedYear,
+            request.Website,
+            size,
+            string.IsNullOrWhiteSpace(request.WorkMode) ? WorkMode.Hybrid : WorkModeExtensions.Parse(request.WorkMode),
+            request.Culture,
+            request.CoverImage,
+            request.CoverAlt,
+            company.CoverPosition);
+    }
+
     private static string RequireId(string? id) =>
         string.IsNullOrWhiteSpace(id) ? throw new DomainException("ID është e detyrueshme.") : id.Trim();
 
@@ -242,7 +272,16 @@ public sealed class AdminHomeService(
         company.Location,
         company.ShortDescription,
         company.IsPartner,
-        company.DisplayOrder);
+        company.DisplayOrder,
+        company.Description,
+        company.History,
+        company.Culture,
+        company.FoundedYear,
+        company.Website,
+        company.Size,
+        company.WorkMode.ToDisplay(),
+        company.CoverImage,
+        company.CoverAlt);
 
     private static AdminInternshipDto ToDto(Internship internship) => new(
         internship.Id,

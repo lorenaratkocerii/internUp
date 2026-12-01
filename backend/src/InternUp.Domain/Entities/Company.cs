@@ -169,6 +169,25 @@ public sealed partial class Company
         IEnumerable<string> technologies,
         IEnumerable<string> benefits)
     {
+        UpdateAbout(description, history, foundedYear, website, size, workMode, culture, coverImage, coverAlt, coverPosition);
+        _technologies.Clear();
+        _technologies.AddRange(Distinct(technologies).Select(item => new CompanyTechnology(item)));
+        _benefits.Clear();
+        _benefits.AddRange(Distinct(benefits).Select(item => new CompanyBenefit(item)));
+    }
+
+    public void UpdateAbout(
+        string? description,
+        string? history,
+        int foundedYear,
+        string? website,
+        string? size,
+        WorkMode workMode,
+        string? culture,
+        string? coverImage,
+        string? coverAlt,
+        string? coverPosition)
+    {
         Description = description?.Trim() ?? string.Empty;
         History = history?.Trim() ?? string.Empty;
         FoundedYear = foundedYear;
@@ -179,10 +198,6 @@ public sealed partial class Company
         CoverImage = string.IsNullOrWhiteSpace(coverImage) ? DefaultCoverImage : coverImage.Trim();
         CoverAlt = coverAlt?.Trim() ?? string.Empty;
         CoverPosition = string.IsNullOrWhiteSpace(coverPosition) ? "center" : coverPosition.Trim();
-        _technologies.Clear();
-        _technologies.AddRange(Distinct(technologies).Select(item => new CompanyTechnology(item)));
-        _benefits.Clear();
-        _benefits.AddRange(Distinct(benefits).Select(item => new CompanyBenefit(item)));
     }
 
     public bool IsOwnedBy(Guid userId) => OwnerUserId == userId;

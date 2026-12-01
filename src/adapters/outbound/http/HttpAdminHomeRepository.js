@@ -1,11 +1,16 @@
 import { getJson, sendJson } from './httpClient';
 
-const BLOG_TABLE_PATHS = {
+const TABLE_PATHS = {
   blog_stories: '/api/admin/blog/stories',
   blog_categories: '/api/admin/blog/categories',
+  teknologjite_kompanive: '/api/admin/company/technologies',
+  perfitimet_kompanive: '/api/admin/company/benefits',
+  kerkesat_praktikave: '/api/admin/company/requirements',
+  pergjegjesite_praktikave: '/api/admin/company/responsibilities',
+  aplikimet: '/api/admin/company/applications',
 };
 const tablePath = (tableId, rowId) => {
-  const base = BLOG_TABLE_PATHS[tableId] ?? `/api/admin/home/${tableId}`;
+  const base = TABLE_PATHS[tableId] ?? `/api/admin/home/${tableId}`;
   return rowId === undefined ? base : `${base}/${encodeURIComponent(rowId)}`;
 };
 
