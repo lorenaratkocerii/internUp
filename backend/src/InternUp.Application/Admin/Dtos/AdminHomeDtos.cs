@@ -33,9 +33,10 @@ public sealed record AdminInternshipDto(
     DateOnly ClosesAt,
     int Seats,
     bool Featured,
-    int DisplayOrder);
+    int DisplayOrder,
+    string CompanyName);
 
-public sealed record AdminInternshipSkillDto(int Id, string InternshipId, string Name);
+public sealed record AdminInternshipSkillDto(int Id, string InternshipId, string InternshipTitle, string Name);
 
 public sealed record AdminCityDto(int Id, string Name);
 

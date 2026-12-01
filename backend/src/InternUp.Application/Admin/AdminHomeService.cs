@@ -60,8 +60,13 @@ public sealed class AdminHomeService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<AdminInternshipDto>> GetInternshipsAsync(CancellationToken cancellationToken) =>
-        (await internships.GetAllAsync(cancellationToken)).Select(ToDto).ToList();
+    public async Task<IReadOnlyList<AdminInternshipDto>> GetInternshipsAsync(CancellationToken cancellationToken)
+    {
+        var names = (await companies.GetAllAsync(cancellationToken)).ToDictionary(company => company.Id, company => company.Name);
+        return (await internships.GetAllAsync(cancellationToken))
+            .Select(internship => ToDto(internship, names.GetValueOrDefault(internship.CompanyId, internship.CompanyId)))
+            .ToList();
+    }
 
     public async Task<AdminInternshipDto> CreateInternshipAsync(SaveInternshipRequest request, CancellationToken cancellationToken)
     {
@@ -91,7 +96,7 @@ public sealed class AdminHomeService(
             request.DisplayOrder);
         internships.Add(internship);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ToDto(internship);
+        return ToDto(internship, await CompanyNameAsync(internship.CompanyId, cancellationToken));
     }
 
     public async Task<AdminInternshipDto> UpdateInternshipAsync(string id, SaveInternshipRequest request, CancellationToken cancellationToken)
@@ -116,7 +121,7 @@ public sealed class AdminHomeService(
             request.Featured,
             request.DisplayOrder);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ToDto(internship);
+        return ToDto(internship, await CompanyNameAsync(internship.CompanyId, cancellationToken));
     }
 
     public async Task DeleteInternshipAsync(string id, CancellationToken cancellationToken)
@@ -127,8 +132,13 @@ public sealed class AdminHomeService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<AdminInternshipSkillDto>> GetInternshipSkillsAsync(CancellationToken cancellationToken) =>
-        (await skills.GetAllAsync(cancellationToken)).Select(ToDto).ToList();
+    public async Task<IReadOnlyList<AdminInternshipSkillDto>> GetInternshipSkillsAsync(CancellationToken cancellationToken)
+    {
+        var titles = (await internships.GetAllAsync(cancellationToken)).ToDictionary(internship => internship.Id, internship => internship.Title);
+        return (await skills.GetAllAsync(cancellationToken))
+            .Select(skill => ToDto(skill, titles.GetValueOrDefault(skill.InternshipId, skill.InternshipId)))
+            .ToList();
+    }
 
     public async Task<AdminInternshipSkillDto> CreateInternshipSkillAsync(SaveInternshipSkillRequest request, CancellationToken cancellationToken)
     {
@@ -136,7 +146,7 @@ public sealed class AdminHomeService(
         var skill = InternshipSkill.Create(request.InternshipId, request.Name);
         skills.Add(skill);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ToDto(skill);
+        return ToDto(skill, await InternshipTitleAsync(skill.InternshipId, cancellationToken));
     }
 
     public async Task<AdminInternshipSkillDto> UpdateInternshipSkillAsync(int id, SaveInternshipSkillRequest request, CancellationToken cancellationToken)
@@ -146,7 +156,7 @@ public sealed class AdminHomeService(
         await EnsureInternshipExistsAsync(request.InternshipId, cancellationToken);
         skill.Update(request.InternshipId, request.Name);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        return ToDto(skill);
+        return ToDto(skill, await InternshipTitleAsync(skill.InternshipId, cancellationToken));
     }
 
     public async Task DeleteInternshipSkillAsync(int id, CancellationToken cancellationToken)
@@ -283,7 +293,13 @@ public sealed class AdminHomeService(
         company.CoverImage,
         company.CoverAlt);
 
-    private static AdminInternshipDto ToDto(Internship internship) => new(
+    private async Task<string> CompanyNameAsync(string companyId, CancellationToken cancellationToken) =>
+        (await companies.FindAsync(companyId, cancellationToken))?.Name ?? companyId;
+
+    private async Task<string> InternshipTitleAsync(string internshipId, CancellationToken cancellationToken) =>
+        (await internships.FindAsync(internshipId, cancellationToken))?.Title ?? internshipId;
+
+    private static AdminInternshipDto ToDto(Internship internship, string companyName) => new(
         internship.Id,
         internship.Title,
         internship.CompanyId,
@@ -298,9 +314,11 @@ public sealed class AdminHomeService(
         internship.ClosesAt,
         internship.Seats,
         internship.Featured,
-        internship.DisplayOrder);
+        internship.DisplayOrder,
+        companyName);
 
-    private static AdminInternshipSkillDto ToDto(InternshipSkill skill) => new(skill.Id, skill.InternshipId, skill.Name);
+    private static AdminInternshipSkillDto ToDto(InternshipSkill skill, string internshipTitle) =>
+        new(skill.Id, skill.InternshipId, internshipTitle, skill.Name);
 
     private static AdminCityDto ToDto(City city) => new(city.Id, city.Name);
 

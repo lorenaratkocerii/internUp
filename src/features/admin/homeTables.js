@@ -133,7 +133,7 @@ export const homeTables = [
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'title', label: 'Titulli' },
-      { key: 'companyId', label: 'Kompania' },
+      { key: 'companyName', label: 'Kompania' },
       { key: 'location', label: 'Lokacioni' },
       { key: 'workMode', label: 'Mënyra' },
       { key: 'durationMonths', label: 'Muaj' },
@@ -176,7 +176,7 @@ export const homeTables = [
     label: 'Aftësitë e praktikave',
     columns: [
       { key: 'id', label: 'ID' },
-      { key: 'internshipId', label: 'Praktika' },
+      { key: 'internshipTitle', label: 'Praktika' },
       { key: 'name', label: 'Aftësia' },
     ],
     fields: [
