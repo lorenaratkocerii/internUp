@@ -18,6 +18,7 @@ public sealed class InternUpDbContext(DbContextOptions<InternUpDbContext> option
     public DbSet<InternshipSkill> InternshipSkills => Set<InternshipSkill>();
     public DbSet<City> Cities => Set<City>();
     public DbSet<PlatformStat> PlatformStats => Set<PlatformStat>();
+    public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

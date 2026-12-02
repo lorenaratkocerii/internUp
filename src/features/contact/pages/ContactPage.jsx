@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { contact } from '../../home/content';
 import { Container } from '../../home/components/ui/Container';
-import { MESSAGE_MAX, audiences, emptyContactForm, officeHours, validateContactForm } from '../content';
+import {
+  EMAIL_MAX,
+  MESSAGE_MAX,
+  NAME_MAX,
+  SUBJECT_MAX,
+  audiences,
+  emptyContactForm,
+  officeHours,
+  validateContactForm,
+} from '../content';
 
 const controlClasses =
   'mt-1.5 min-h-12 w-full border border-charcoal/20 bg-white px-3 text-base text-charcoal outline-none transition-colors placeholder:text-charcoal/45 focus:border-burgundy focus:ring-2 focus:ring-burgundy/15 aria-invalid:border-2 aria-invalid:border-burgundy';
@@ -29,11 +38,13 @@ function InfoBlock({ title, children }) {
   );
 }
 
-export function ContactPage() {
+export function ContactPage({ useCases }) {
   useDocumentTitle('Kontakti');
   const [values, setValues] = useState(emptyContactForm);
   const [errors, setErrors] = useState({});
   const [isSent, setIsSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [formError, setFormError] = useState('');
 
   const setValue = (name, value) => {
     setValues((current) => ({ ...current, [name]: value }));
@@ -49,8 +60,9 @@ export function ContactPage() {
     'aria-describedby': errors[name] ? `kontakt-${name}-gabim` : undefined,
   });
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setFormError('');
     const nextErrors = validateContactForm(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -58,12 +70,22 @@ export function ContactPage() {
       requestAnimationFrame(() => form.querySelector('[aria-invalid="true"]')?.focus());
       return;
     }
-    setIsSent(true);
+
+    setIsSending(true);
+    try {
+      await useCases.sendMessage(values);
+      setIsSent(true);
+    } catch (error) {
+      setFormError(error.message || 'Mesazhi nuk u dërgua. Provo përsëri.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const reset = () => {
     setValues(emptyContactForm);
     setErrors({});
+    setFormError('');
     setIsSent(false);
   };
 
@@ -118,7 +140,7 @@ export function ContactPage() {
               <label htmlFor="kontakt-name" className={labelClasses}>
                 Emri dhe mbiemri
               </label>
-              <input {...inputProps('name')} type="text" autoComplete="name" className={controlClasses} />
+              <input {...inputProps('name')} type="text" autoComplete="name" maxLength={NAME_MAX} className={controlClasses} />
               <FieldError id="kontakt-name-gabim" message={errors.name} />
             </div>
 
@@ -126,7 +148,7 @@ export function ContactPage() {
               <label htmlFor="kontakt-email" className={labelClasses}>
                 Email
               </label>
-              <input {...inputProps('email')} type="email" autoComplete="email" className={controlClasses} />
+              <input {...inputProps('email')} type="email" autoComplete="email" maxLength={EMAIL_MAX} className={controlClasses} />
               <FieldError id="kontakt-email-gabim" message={errors.email} />
             </div>
 
@@ -147,7 +169,7 @@ export function ContactPage() {
               <label htmlFor="kontakt-subject" className={labelClasses}>
                 Tema
               </label>
-              <input {...inputProps('subject')} type="text" className={controlClasses} />
+              <input {...inputProps('subject')} type="text" maxLength={SUBJECT_MAX} className={controlClasses} />
               <FieldError id="kontakt-subject-gabim" message={errors.subject} />
             </div>
 
@@ -167,11 +189,17 @@ export function ContactPage() {
             </div>
 
             <div className="md:col-span-2">
+              {formError && (
+                <p role="alert" className="mb-5 border-l-2 border-burgundy bg-burgundy/5 px-4 py-3 font-semibold text-burgundy">
+                  {formError}
+                </p>
+              )}
               <button
                 type="submit"
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center bg-charcoal px-6 py-3 font-semibold text-cream transition-colors hover:bg-navy"
+                disabled={isSending}
+                className="inline-flex min-h-12 cursor-pointer items-center justify-center bg-charcoal px-6 py-3 font-semibold text-cream transition-colors hover:bg-navy disabled:cursor-wait disabled:opacity-70"
               >
-                Dërgo mesazhin
+                {isSending ? 'Po dërgohet…' : 'Dërgo mesazhin'}
               </button>
             </div>
           </form>

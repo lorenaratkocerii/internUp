@@ -11,6 +11,7 @@ LayoutDashboard,
   MapPin,
   Menu,Send,Sparkles,Tags,X,
 } from 'lucide-react';
+import { Inbox } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
@@ -19,6 +20,7 @@ import { Logo } from '../../home/components/ui/Logo';
 import { logoutUser } from '../../login/authSession';
 import { AdminTableView } from '../components/AdminTableView';
 import { findHomeTable } from '../homeTables';
+import { CONTACT_ADMIN_VIEW, ContactMessagesPanel } from '../../contact/admin/ContactMessagesPanel';
 
 const tableIcons = {
   kompanite: Building2,
@@ -76,16 +78,17 @@ function useTableCounts(useCases, enabled) {
   return counts;
 }
 
-export function AdminDashboardPage({ useCases }) {
+export function AdminDashboardPage({ useCases, contactUseCases }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTable = findHomeTable(searchParams.get('tabela'));
+  const isContactView = searchParams.get('tabela') === CONTACT_ADMIN_VIEW;
   const activeSection = sections.find((section) => section.tableIds.includes(activeTable?.id));
   useDocumentTitle(activeTable ? `${activeTable.label} · Admin` : 'Paneli i adminit');
   const actor = useCurrentActor();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSections, setOpenSections] = useState(() => new Set(sections.map((section) => section.id)));
-  const counts = useTableCounts(useCases, !activeTable);
+  const counts = useTableCounts(useCases, !activeTable && !isContactView);
 
   const toggleSection = (sectionId) =>
     setOpenSections((current) => {
@@ -120,10 +123,21 @@ export function AdminDashboardPage({ useCases }) {
         </button>
       </div>
       <nav aria-label="Navigimi i adminit" className="flex-1 space-y-4 overflow-y-auto p-3">
-        <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable)}>
-          <LayoutDashboard aria-hidden="true" className="size-4" />
-          Përmbledhja
-        </button>
+        <div className="space-y-0.5">
+          <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable && !isContactView)}>
+            <LayoutDashboard aria-hidden="true" className="size-4" />
+            Përmbledhja
+          </button>
+          <button
+            type="button"
+            onClick={() => selectTable(CONTACT_ADMIN_VIEW)}
+            aria-current={isContactView ? 'page' : undefined}
+            className={navItemClass(isContactView)}
+          >
+            <Inbox aria-hidden="true" className="size-4" />
+            Mesazhet e kontaktit
+          </button>
+        </div>
         {sections.map(({ id, label, tables }) => {
           const isOpen = openSections.has(id);
           return (
@@ -192,9 +206,15 @@ export function AdminDashboardPage({ useCases }) {
             <Menu aria-hidden="true" className="size-5" />
           </button>
           <nav aria-label="Vendndodhja" className="flex min-w-0 items-center gap-1.5 text-sm">
-            <button type="button" onClick={() => selectTable(null)} className={activeTable ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
+            <button type="button" onClick={() => selectTable(null)} className={activeTable || isContactView ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
               Paneli
             </button>
+            {isContactView && (
+              <>
+                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" />
+                <span className="truncate font-semibold">Mesazhet e kontaktit</span>
+              </>
+            )}
             {activeTable && (
               <>
                 <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" />
@@ -213,6 +233,8 @@ export function AdminDashboardPage({ useCases }) {
         <main id="permbajtja" className="mx-auto max-w-[90rem] px-4 py-6 sm:px-6 lg:py-8">
           {activeTable ? (
             <AdminTableView key={activeTable.id} table={activeTable} useCases={useCases} />
+          ) : isContactView ? (
+            <ContactMessagesPanel useCases={contactUseCases} />
           ) : (
             <>
               <p className="text-xs font-semibold tracking-[0.14em] text-cream/45 uppercase">Paneli i adminit</p>

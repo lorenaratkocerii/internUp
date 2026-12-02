@@ -42,6 +42,7 @@ export function App({ container }) {
     blogUseCases,
     careerPathUseCases,
     companyWorkspaceUseCases,
+    contactUseCases,
     studentApplicationUseCases,
     universityUseCases,
     universityWorkspaceUseCases,
@@ -64,7 +65,7 @@ export function App({ container }) {
         <Route path="fushat" element={<CareerFieldsPage useCases={careerPathUseCases} />} />
         <Route path="fushat/:fieldId" element={<CareerFieldPage useCases={careerPathUseCases} />} />
         <Route path="blog/:storyId"element={<StoryDetailsPage useCases={blogUseCases} universityUseCases={universityUseCases} />} />
-        <Route path="kontakti" element={<ContactPage />} />
+        <Route path="kontakti" element={<ContactPage useCases={contactUseCases} />} />
         <Route path="regjistrohu" element={<SignupPage />} />
         <Route path="regjistrohu/:role" element={<SignupRolePage universityUseCases={universityUseCases} universityWorkspaceUseCases={universityWorkspaceUseCases} />} />
         <Route path="hyr" element={<LoginPage />} />
@@ -112,7 +113,7 @@ export function App({ container }) {
       </Route>
 
       <Route element={<RequireRole role={Role.ADMIN} />}>
-        <Route path="admin" element={<AdminDashboardPage useCases={adminHomeUseCases} />} />
+        <Route path="admin" element={<AdminDashboardPage useCases={adminHomeUseCases} contactUseCases={contactUseCases} />} />
       </Route>
     </Routes>
   );

@@ -1,6 +1,7 @@
 import { createHttpAdminHomeRepository } from '../adapters/outbound/http/HttpAdminHomeRepository';
 import { createHttpCandidateApplicationRepository } from '../adapters/outbound/http/HttpCandidateApplicationRepository';
 import { createHttpCompanyRepository } from '../adapters/outbound/http/HttpCompanyRepository';
+import { createHttpContactRepository } from '../adapters/outbound/http/HttpContactRepository';
 import { createHttpHomeRepository } from '../adapters/outbound/http/HttpHomeRepository';
 import { createHttpInternshipRepository } from '../adapters/outbound/http/HttpInternshipRepository';
 import { createHttpStudentVerificationRepository } from '../adapters/outbound/http/HttpStudentVerificationRepository';
@@ -15,6 +16,7 @@ import { createBlogUseCases } from '../application/blogUseCases';
 import { createCareerPathUseCases } from '../application/careerPathUseCases';
 import { createCompanyUseCases } from '../application/companyUseCases';
 import { createCompanyWorkspaceUseCases } from '../application/companyWorkspaceUseCases';
+import { createContactUseCases } from '../application/contactUseCases';
 import { createHomeUseCases } from '../application/homeUseCases';
 import { createStudentApplicationUseCases } from '../application/studentApplicationUseCases';
 import { createUniversityUseCases } from '../application/universityUseCases';
@@ -69,6 +71,9 @@ export function createContainer() {
       universityRepository,
       studentVerificationRepository,
       storyRepository,
+    }),
+    contactUseCases: createContactUseCases({
+      contactRepository: createHttpContactRepository(),
     }),
     universityWorkspaceUseCases: createUniversityWorkspaceUseCases({
       universityRepository,

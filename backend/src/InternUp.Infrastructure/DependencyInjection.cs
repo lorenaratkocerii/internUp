@@ -40,6 +40,7 @@ public static class DependencyInjection
         services.AddScoped<VerificationSeeder>();
         services.AddScoped<BlogSeeder>();
         services.AddScoped<CompanyDetailsSeeder>();
+        services.AddScoped<IContactMessageRepository, EfContactMessageRepository>();
 
         return services;
     }
