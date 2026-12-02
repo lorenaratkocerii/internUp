@@ -8,6 +8,7 @@ import { PositionPage } from '../features/companies/pages/PositionPage';
 import { BlogPage } from '../features/blog/pages/BlogPage';
 import { CareerFieldPage } from '../features/career-paths/pages/CareerFieldPage';
 import { CareerFieldsPage } from '../features/career-paths/pages/CareerFieldsPage';
+import { ContactPage } from '../features/contact/pages/ContactPage';
 import { ShareStoryPage } from '../features/blog/pages/ShareStoryPage';
 import { StoryDetailsPage } from '../features/blog/pages/StoryDetailsPage';
 import { CompanyAccountProfilePage } from '../features/company-workspace/pages/CompanyAccountProfilePage';
@@ -63,6 +64,7 @@ export function App({ container }) {
         <Route path="fushat" element={<CareerFieldsPage useCases={careerPathUseCases} />} />
         <Route path="fushat/:fieldId" element={<CareerFieldPage useCases={careerPathUseCases} />} />
         <Route path="blog/:storyId"element={<StoryDetailsPage useCases={blogUseCases} universityUseCases={universityUseCases} />} />
+        <Route path="kontakti" element={<ContactPage />} />
         <Route path="regjistrohu" element={<SignupPage />} />
         <Route path="regjistrohu/:role" element={<SignupRolePage universityUseCases={universityUseCases} universityWorkspaceUseCases={universityWorkspaceUseCases} />} />
         <Route path="hyr" element={<LoginPage />} />

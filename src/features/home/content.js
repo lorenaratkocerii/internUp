@@ -9,6 +9,7 @@ export const navLinks = [
   { label: 'Universitetet', href: '/universitetet' },
   { label: 'Blogu i Studentëve', href: '/blog' },
   { label: 'Fushat', href: '/fushat' },
+  { label: 'Kontakti', href: '/kontakti' },
 ];
 
 export const contact = {
