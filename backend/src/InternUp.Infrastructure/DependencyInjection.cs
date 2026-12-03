@@ -41,6 +41,8 @@ public static class DependencyInjection
         services.AddScoped<BlogSeeder>();
         services.AddScoped<CompanyDetailsSeeder>();
         services.AddScoped<IContactMessageRepository, EfContactMessageRepository>();
+        services.AddScoped<ICareerFieldRepository, EfCareerFieldRepository>();
+        services.AddScoped<CareerFieldSeeder>();
 
         return services;
     }
@@ -55,5 +57,6 @@ public static class DependencyInjection
         await scope.ServiceProvider.GetRequiredService<UniversitySeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<VerificationSeeder>().SeedAsync(cancellationToken);
         await scope.ServiceProvider.GetRequiredService<BlogSeeder>().SeedAsync(cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<CareerFieldSeeder>().SeedAsync(cancellationToken);
     }
 }

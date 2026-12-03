@@ -1,4 +1,5 @@
 using InternUp.Application.Admin;
+using InternUp.Application.CareerFields;
 using InternUp.Application.Companies;
 using InternUp.Application.Contact;
 using InternUp.Application.Home;
@@ -24,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<ICompanyUseCases, CompanyService>();
         services.AddScoped<ICompanyWorkspaceUseCases, CompanyWorkspaceService>();
         services.AddScoped<IContactUseCases, ContactService>();
+        services.AddScoped<ICareerFieldUseCases, CareerFieldService>();
         return services;
     }
 }
