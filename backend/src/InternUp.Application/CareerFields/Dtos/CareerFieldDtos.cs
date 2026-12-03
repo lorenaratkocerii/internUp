@@ -47,6 +47,33 @@ public sealed record FieldStoryDto(
     bool Featured,
     int ViewCount);
 
+public sealed record AdminCareerFieldDto(
+    string Id,
+    string Name,
+    string Tagline,
+    string Description,
+    string Image,
+    string Industries,
+    string Roles,
+    string Skills,
+    string Roadmap,
+    int DisplayOrder,
+    bool IsActive,
+    DateTimeOffset CreatedAt);
+
+public sealed record SaveCareerFieldRequest(
+    string? Id,
+    string? Name,
+    string? Tagline,
+    string? Description,
+    string? Image,
+    string? Industries,
+    string? Roles,
+    string? Skills,
+    string? Roadmap,
+    int? DisplayOrder,
+    bool IsActive = true);
+
 public sealed record CareerFieldDetailDto(
     CareerFieldDto Field,
     IReadOnlyList<CompanyDto> Companies,
