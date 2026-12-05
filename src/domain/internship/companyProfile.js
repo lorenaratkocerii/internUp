@@ -1,3 +1,5 @@
+import { WorkMode } from './Internship';
+
 export const COMPANY_SIZES = Object.freeze([
   '1–10 punonjës',
   '11–50 punonjës',
@@ -29,7 +31,30 @@ export const COMPANY_INDUSTRIES = Object.freeze([
   'Tjetër',
 ]);
 
+export const COMPANY_WORK_MODES = Object.freeze([
+  { value: WorkMode.REMOTE, label: 'Në distancë' },
+  { value: WorkMode.HYBRID, label: 'Hibrid' },
+  { value: WorkMode.ON_SITE, label: 'Në zyrë' },
+]);
+
 const FIRST_YEAR = 1900;
+const MAX_LIST_ITEMS = 20;
+const MAX_TECHNOLOGY_LENGTH = 60;
+const MAX_BENEFIT_LENGTH = 150;
+const MAX_COVER_ALT_LENGTH = 300;
+
+export function profileListItems(text) {
+  const seen = new Set();
+  return String(text ?? '')
+    .split('\n')
+    .map((item) => item.trim())
+    .filter((item) => {
+      const key = item.toLowerCase();
+      if (!item || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
 
 export function companyProfileDraft(company) {
   return {
@@ -42,6 +67,13 @@ export function companyProfileDraft(company) {
     foundedYear: company.foundedYear ? String(company.foundedYear) : '',
     size: normalizeCompanySize(company.size),
     logo: company.logo ?? '',
+    history: company.history ?? '',
+    culture: company.culture ?? '',
+    workMode: company.workMode ?? '',
+    coverImage: company.coverImage ?? '',
+    coverAlt: company.coverAlt ?? '',
+    technologies: (company.technologies ?? []).join('\n'),
+    benefits: (company.benefits ?? []).join('\n'),
   };
 }
 
@@ -73,5 +105,18 @@ export function validateCompanyProfile(draft, now = new Date()) {
     errors.foundedYear = `Shkruaj një vit nga ${FIRST_YEAR} deri në ${now.getFullYear()}.`;
   }
   if (!errors.size && !COMPANY_SIZES.includes(text('size'))) errors.size = 'Zgjidh madhësinë nga lista.';
+  if (!COMPANY_WORK_MODES.some((mode) => mode.value === text('workMode'))) errors.workMode = 'Zgjidh mënyrën e punës.';
+  if (text('coverAlt').length > MAX_COVER_ALT_LENGTH) {
+    errors.coverAlt = `Përshkrimi i kopertinës duhet të ketë deri në ${MAX_COVER_ALT_LENGTH} karaktere.`;
+  }
+  const lists = [
+    ['technologies', 'teknologji', MAX_TECHNOLOGY_LENGTH],
+    ['benefits', 'përfitime', MAX_BENEFIT_LENGTH],
+  ];
+  for (const [name, label, maxLength] of lists) {
+    const items = profileListItems(draft[name]);
+    if (items.length > MAX_LIST_ITEMS) errors[name] = `Shto deri në ${MAX_LIST_ITEMS} ${label}.`;
+    else if (items.some((item) => item.length > maxLength)) errors[name] = `Çdo rresht duhet të ketë deri në ${maxLength} karaktere.`;
+  }
   return errors;
 }

@@ -2,7 +2,7 @@ import { ArrowUpRight, Pencil, Save, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { WorkspaceValidationError } from '../../../application/companyWorkspaceUseCases';
-import { COMPANY_INDUSTRIES, COMPANY_SIZES, companyProfileDraft } from '../../../domain/internship/companyProfile';
+import { COMPANY_INDUSTRIES, COMPANY_SIZES, COMPANY_WORK_MODES, companyProfileDraft } from '../../../domain/internship/companyProfile';
 import { CompanyLogo } from '../../companies/components/CompanyLogo';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { readImageFile, ACCEPTED_IMAGE_TYPES } from '../../blog/utils/imageFile';
@@ -45,6 +45,17 @@ export function CompanyAccountProfilePage({ useCases }) {
       update('logo', await readImageFile(file, { maxDimension: 320, type: 'image/png' }));
     } catch (uploadError) {
       setErrors((current) => ({ ...current, logo: uploadError.message }));
+    }
+  };
+
+  const uploadCover = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      update('coverImage', await readImageFile(file));
+    } catch (uploadError) {
+      setErrors((current) => ({ ...current, coverImage: uploadError.message }));
     }
   };
 
@@ -175,6 +186,18 @@ export function CompanyAccountProfilePage({ useCases }) {
                     {COMPANY_SIZES.map((size) => <option key={size} value={size}>{size}</option>)}
                   </select>
                 </Field>
+                <Field id="kompania-workMode" label="Mënyra e punës" required error={errors.workMode}>
+                  <select {...control('workMode')}>
+                    <option value="">Zgjidh...</option>
+                    {COMPANY_WORK_MODES.map((mode) => <option key={mode.value} value={mode.value}>{mode.label}</option>)}
+                  </select>
+                </Field>
+                <Field id="kompania-history" label="Historia" wide error={errors.history}>
+                  <textarea {...control('history')} rows={4} className={`${inputClass} py-2.5 leading-relaxed`} />
+                </Field>
+                <Field id="kompania-culture" label="Kultura e punës" wide error={errors.culture}>
+                  <textarea {...control('culture')} rows={4} className={`${inputClass} py-2.5 leading-relaxed`} />
+                </Field>
               </div>
             </SectionCard>
 
@@ -185,6 +208,37 @@ export function CompanyAccountProfilePage({ useCases }) {
                 </Field>
                 <Field id="kompania-website" label="Website" error={errors.website}>
                   <input {...control('website')} type="url" placeholder="https://kompania.com" />
+                </Field>
+              </div>
+            </SectionCard>
+
+            <SectionCard id="teknologjite" number="04" title="Teknologjitë dhe përfitimet" description="Me çfarë punoni dhe çfarë u ofroni praktikantëve.">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field id="kompania-technologies" label="Teknologjitë" error={errors.technologies} hint="Një teknologji për rresht.">
+                  <textarea {...control('technologies', { hint: true })} rows={6} placeholder={'React\n.NET\nFigma'} className={`${inputClass} py-2.5 leading-relaxed`} />
+                </Field>
+                <Field id="kompania-benefits" label="Përfitimet" error={errors.benefits} hint="Një përfitim për rresht.">
+                  <textarea {...control('benefits', { hint: true })} rows={6} placeholder={'Mentorim javor\nOrar fleksibël'} className={`${inputClass} py-2.5 leading-relaxed`} />
+                </Field>
+              </div>
+            </SectionCard>
+
+            <SectionCard id="kopertina" number="05" title="Kopertina" description="Fotografia e madhe në krye të profilit publik.">
+              <div className="overflow-hidden rounded-xl bg-charcoal/10">
+                {values.coverImage && (
+                  <img src={values.coverImage} alt={values.coverAlt} className="aspect-[3/1] w-full object-cover" style={{ objectPosition: company.coverPosition }} />
+                )}
+              </div>
+              {isEditing && (
+                <label className="mt-4 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-charcoal/15 px-3 text-sm font-semibold hover:bg-white/60">
+                  <Pencil aria-hidden="true" className="size-4" /> Ndrysho kopertinën
+                  <input type="file" accept={ACCEPTED_IMAGE_TYPES} onChange={uploadCover} className="sr-only" />
+                </label>
+              )}
+              {errors.coverImage && <p role="alert" className="mt-2 text-xs font-semibold text-terracotta">{errors.coverImage}</p>}
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <Field id="kompania-coverAlt" label="Përshkrimi i fotografisë" wide error={errors.coverAlt} hint="Për lexuesit e ekranit, p.sh. “Ekipi në zyrën e Prishtinës”.">
+                  <input {...control('coverAlt', { hint: true })} maxLength={300} />
                 </Field>
               </div>
             </SectionCard>

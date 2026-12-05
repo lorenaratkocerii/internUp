@@ -52,7 +52,14 @@ public sealed record UpdateCompanyProfileRequest(
     string? Industry,
     int? FoundedYear,
     string? Size,
-    string? Logo);
+    string? Logo,
+    string? History,
+    string? Culture,
+    string? WorkMode,
+    string? CoverImage,
+    string? CoverAlt,
+    IReadOnlyList<string>? Technologies,
+    IReadOnlyList<string>? Benefits);
 
 public sealed record SaveInternshipRequest(
     string? Title,

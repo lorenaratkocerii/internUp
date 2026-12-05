@@ -29,7 +29,7 @@ internal sealed class CompanyConfiguration : IEntityTypeConfiguration<Company>
             .HasSentinel((WorkMode)(-1))
             .IsRequired();
         builder.Property(company => company.Culture).HasColumnType("text").IsRequired();
-        builder.Property(company => company.CoverImage).HasMaxLength(300).IsRequired();
+        builder.Property(company => company.CoverImage).HasColumnType("longtext").IsRequired();
         builder.Property(company => company.CoverAlt).HasMaxLength(300).IsRequired();
         builder.Property(company => company.CoverPosition).HasMaxLength(50).IsRequired();
         builder.Property(company => company.Logo).HasColumnType("longtext").IsRequired();

@@ -5,7 +5,7 @@ import {
   withCandidateStatus,
 } from '../domain/internship/candidateApplication';
 import { createCompany } from '../domain/internship/Company';
-import { normalizeCompanySize, validateCompanyProfile } from '../domain/internship/companyProfile';
+import { normalizeCompanySize, profileListItems, validateCompanyProfile } from '../domain/internship/companyProfile';
 import { createInternship } from '../domain/internship/Internship';
 import { internshipFieldsFromDraft, validateInternshipDraft } from '../domain/internship/internshipDraft';
 import { ApplicationStatus, withApplicationStatus } from '../domain/internship/applicationStatus';
@@ -155,6 +155,13 @@ export function createCompanyWorkspaceUseCases({
         foundedYear: Number(draft.foundedYear),
         size: draft.size,
         logo: draft.logo || '',
+        history: String(draft.history ?? '').trim(),
+        culture: String(draft.culture ?? '').trim(),
+        workMode: draft.workMode,
+        coverImage: draft.coverImage || current.coverImage,
+        coverAlt: String(draft.coverAlt ?? '').trim(),
+        technologies: profileListItems(draft.technologies),
+        benefits: profileListItems(draft.benefits),
       });
       await companies.save(company);
 

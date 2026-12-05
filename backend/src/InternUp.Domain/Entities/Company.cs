@@ -8,6 +8,7 @@ public sealed partial class Company
 {
     public const int FirstFoundedYear = 1900;
     public const string DefaultCoverImage = "/images/companies/kreu-kompanite.jpg";
+    public const int MaxProfileItems = 20;
 
     public static readonly IReadOnlyList<string> Sizes =
     [
@@ -124,13 +125,23 @@ public sealed partial class Company
         int? foundedYear,
         string? size,
         string? logo,
+        string? history,
+        string? culture,
+        string? workMode,
+        string? coverImage,
+        string? coverAlt,
+        IEnumerable<string> technologies,
+        IEnumerable<string> benefits,
         int currentYear)
     {
         var trimmedName = name?.Trim() ?? string.Empty;
         var trimmedShort = shortDescription?.Trim() ?? string.Empty;
         var trimmedDescription = description?.Trim() ?? string.Empty;
         var trimmedWebsite = website?.Trim() ?? string.Empty;
+        var trimmedCoverAlt = coverAlt?.Trim() ?? string.Empty;
         var normalizedSize = NormalizeSize(size);
+        var technologyNames = Distinct(technologies).ToList();
+        var benefitNames = Distinct(benefits).ToList();
 
         if (trimmedName.Length < 2) throw new DomainException("Emri duhet të ketë të paktën 2 karaktere.");
         if (trimmedShort.Length == 0) throw new DomainException("Plotëso fushën \"Përshkrimi i shkurtër\".");
@@ -143,6 +154,15 @@ public sealed partial class Company
         if (foundedYear is not { } year || year < FirstFoundedYear || year > currentYear)
             throw new DomainException($"Shkruaj një vit themelimi nga {FirstFoundedYear} deri në {currentYear}.");
         if (normalizedSize is null || !Sizes.Contains(normalizedSize)) throw new DomainException("Zgjidh madhësinë nga lista.");
+        if (string.IsNullOrWhiteSpace(workMode)) throw new DomainException("Zgjidh mënyrën e punës.");
+        var parsedWorkMode = WorkModeExtensions.Parse(workMode.Trim());
+        if (trimmedCoverAlt.Length > 300) throw new DomainException("Përshkrimi i kopertinës duhet të ketë deri në 300 karaktere.");
+        if (technologyNames.Count > MaxProfileItems || benefitNames.Count > MaxProfileItems)
+            throw new DomainException($"Shto deri në {MaxProfileItems} teknologji dhe {MaxProfileItems} përfitime.");
+        if (technologyNames.Any(item => item.Length > CompanyTechnology.MaxLength))
+            throw new DomainException($"Çdo teknologji duhet të ketë deri në {CompanyTechnology.MaxLength} karaktere.");
+        if (benefitNames.Any(item => item.Length > CompanyBenefit.MaxLength))
+            throw new DomainException($"Çdo përfitim duhet të ketë deri në {CompanyBenefit.MaxLength} karaktere.");
 
         Name = trimmedName;
         ShortDescription = trimmedShort;
@@ -153,6 +173,15 @@ public sealed partial class Company
         FoundedYear = year;
         Size = normalizedSize;
         Logo = logo?.Trim() ?? string.Empty;
+        History = history?.Trim() ?? string.Empty;
+        Culture = culture?.Trim() ?? string.Empty;
+        WorkMode = parsedWorkMode;
+        CoverImage = string.IsNullOrWhiteSpace(coverImage) ? DefaultCoverImage : coverImage.Trim();
+        CoverAlt = trimmedCoverAlt.Length > 0 ? trimmedCoverAlt : $"Kompania {trimmedName}";
+        _technologies.Clear();
+        _technologies.AddRange(technologyNames.Select(item => new CompanyTechnology(item)));
+        _benefits.Clear();
+        _benefits.AddRange(benefitNames.Select(item => new CompanyBenefit(item)));
     }
 
     public void UpdateDetails(

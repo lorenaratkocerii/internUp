@@ -42,6 +42,13 @@ public sealed class CompanyWorkspaceService(
             request.FoundedYear,
             request.Size,
             request.Logo,
+            request.History,
+            request.Culture,
+            request.WorkMode,
+            request.CoverImage,
+            request.CoverAlt,
+            request.Technologies ?? [],
+            request.Benefits ?? [],
             timeProvider.GetLocalNow().Year);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return await ToDtoAsync(company, cancellationToken);

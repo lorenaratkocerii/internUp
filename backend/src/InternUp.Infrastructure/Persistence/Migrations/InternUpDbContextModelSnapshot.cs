@@ -252,8 +252,7 @@ namespace InternUp.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("CoverImage")
                         .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("varchar(300)");
+                        .HasColumnType("longtext");
 
                     b.Property<string>("CoverPosition")
                         .IsRequired()

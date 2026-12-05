@@ -35,6 +35,13 @@ export function createHttpCompanyRepository() {
           foundedYear: company.foundedYear,
           size: company.size,
           logo: company.logo,
+          history: company.history,
+          culture: company.culture,
+          workMode: company.workMode,
+          coverImage: company.coverImage,
+          coverAlt: company.coverAlt,
+          technologies: company.technologies,
+          benefits: company.benefits,
         }),
       ),
   };
