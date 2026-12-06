@@ -2,6 +2,7 @@ import {BookOpen,BriefcaseBusiness,Building2,
   ChartColumn,
   ChevronDown,
   ChevronRight,
+  CircleHelp,
   Compass,
   Cpu,
   ExternalLink,
@@ -35,6 +36,7 @@ const tableIcons = {
   blog_stories: BookOpen,
   blog_categories: Tags,
   fushat: Compass,
+  faq: CircleHelp,
   qytetet: MapPin,
   statistikat: ChartColumn,
 };
@@ -48,6 +50,7 @@ const sections = [
   },
   { id: 'blog', label: 'Blogu', tableIds: ['blog_stories', 'blog_categories'] },
   { id: 'fields', label: 'Fushat', tableIds: ['fushat'] },
+  { id: 'faq', label: 'FAQ', tableIds: ['faq'] },
   { id: 'home', label: 'Homepage', tableIds: ['statistikat', 'qytetet'] },
 ].map((section) => ({ ...section, tables: section.tableIds.map(findHomeTable).filter(Boolean) }));
 

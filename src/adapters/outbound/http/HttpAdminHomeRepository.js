@@ -9,6 +9,7 @@ const TABLE_PATHS = {
   pergjegjesite_praktikave: '/api/admin/company/responsibilities',
   aplikimet: '/api/admin/company/applications',
   fushat: '/api/admin/fields',
+  faq: '/api/admin/faq',
 };
 const tablePath = (tableId, rowId) => {
   const base = TABLE_PATHS[tableId] ?? `/api/admin/home/${tableId}`;

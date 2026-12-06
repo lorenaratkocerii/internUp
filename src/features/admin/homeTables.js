@@ -91,6 +91,26 @@ export const homeTables = [
     ],
   },
   {
+    id: 'faq',
+    section: 'faq',
+    label: 'Pyetjet e shpeshta',
+    deleteWarning: 'Pyetja çaktivizohet dhe nuk shfaqet më te pyetjet e shpeshta; të dhënat ruhen.',
+    columns: [
+      { key: 'id', label: 'ID' },
+      { key: 'question', label: 'Pyetja' },
+      { key: 'answer', label: 'Përgjigjja' },
+      { key: 'displayOrder', label: 'Renditja' },
+      { key: 'isActive', label: 'Aktive' },
+    ],
+    fields: [
+      { key: 'id', label: 'ID / slug', type: 'text', required: true, maxLength: 100, createOnly: true },
+      { key: 'question', label: 'Pyetja', type: 'text', required: true, maxLength: 300 },
+      { key: 'answer', label: 'Përgjigjja', type: 'textarea', required: true, maxLength: 2000 },
+      { key: 'displayOrder', label: 'Renditja', type: 'number', required: true, min: 0, defaultValue: 1 },
+      { key: 'isActive', label: 'Pyetja aktive', type: 'checkbox', defaultValue: true },
+    ],
+  },
+  {
     id: 'kompanite',
     section: 'company',
     label: 'Kompanitë',
