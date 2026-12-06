@@ -43,6 +43,7 @@ export function App({ container }) {
     careerPathUseCases,
     companyWorkspaceUseCases,
     contactUseCases,
+    faqUseCases,
     studentApplicationUseCases,
     universityUseCases,
     universityWorkspaceUseCases,
@@ -50,7 +51,7 @@ export function App({ container }) {
 
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<AppLayout faqUseCases={faqUseCases} />}>
         <Route index element={<HomePage useCases={homeUseCases} universityUseCases={universityUseCases} blogUseCases={blogUseCases} />} />
         <Route path="kompanite" element={<CompaniesPage useCases={companyUseCases} />} />
         <Route path="kompanite/:companyId" element={<CompanyProfilePage useCases={companyUseCases} />} />

@@ -20,6 +20,7 @@ public sealed class InternUpDbContext(DbContextOptions<InternUpDbContext> option
     public DbSet<PlatformStat> PlatformStats => Set<PlatformStat>();
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
     public DbSet<CareerField> CareerFields => Set<CareerField>();
+    public DbSet<FaqItem> FaqItems => Set<FaqItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

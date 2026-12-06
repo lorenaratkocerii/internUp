@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, CircleHelp, Mail, Search, X } from 'lucide-react';
 import { contact } from '../../home/content';
-import { faqItems } from '../content';
+import { useAsyncData } from '../../home/hooks/useAsyncData';
 
 const normalize = (text) => text.toLowerCase().replace(/ë/g, 'e').replace(/ç/g, 'c');
 
-export function FaqPanel() {
+export function FaqPanel({ useCases }) {
+  const load = useCallback(() => useCases.listQuestions(), [useCases]);
+  const { status, data } = useAsyncData(load);
+  const faqItems = data ?? [];
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [openIndex, setOpenIndex] = useState(null);
@@ -106,13 +109,19 @@ export function FaqPanel() {
             </header>
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-2">
-              {visibleItems.length > 0 ? (
+              {status === 'loading' ? (
+                <p className="py-10 text-center text-sm text-cream/60">Duke u ngarkuar…</p>
+              ) : status === 'error' ? (
+                <p role="alert" className="py-10 text-center text-sm text-cream/60">
+                  Pyetjet nuk u ngarkuan. Provo përsëri më vonë.
+                </p>
+              ) : visibleItems.length > 0 ? (
                 <ul aria-live="polite">
                   {visibleItems.map((item, index) => {
                     const expanded = openIndex === index;
                     const answerId = `faq-pergjigja-${index}`;
                     return (
-                      <li key={item.question} className="border-b border-cream/10 last:border-b-0">
+                      <li key={item.id}className="border-b border-cream/10 last:border-b-0">
                         <button
                           type="button"
                           onClick={() => setOpenIndex(expanded ? null : index)}

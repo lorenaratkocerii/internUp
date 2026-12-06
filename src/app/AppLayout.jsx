@@ -42,7 +42,7 @@ function useRouteScroll(mainRef) {
   }, [key, hash, navigationType]);
 }
 
-export function AppLayout() {
+export function AppLayout({ faqUseCases }) {
   const mainRef = useRef(null);
   useRouteScroll(mainRef);
 
@@ -59,7 +59,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <Footer />
-      <FaqPanel />
+      <FaqPanel useCases={faqUseCases} />
     </>
   );
 }
