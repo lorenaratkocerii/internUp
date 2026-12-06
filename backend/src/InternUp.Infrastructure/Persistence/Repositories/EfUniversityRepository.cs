@@ -44,6 +44,16 @@ internal sealed class EfUniversityRepository(InternUpDbContext context) : IUnive
     public Task<int> CountAsync(UniversitySearchCriteria criteria, CancellationToken cancellationToken) =>
         Filter(criteria).CountAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<University>> GetAllAsync(CancellationToken cancellationToken) =>
+        await context.Set<University>()
+            .AsNoTracking()
+            .OrderBy(university => university.DisplayOrder)
+            .ThenBy(university => university.Name)
+            .Include(university => university.EmailDomains.OrderBy(domain => domain.Id))
+            .Include(university => university.Aliases.OrderBy(alias => alias.Id))
+            .AsSplitQuery()
+            .ToListAsync(cancellationToken);
+
     public Task<University?> FindAsync(string id, CancellationToken cancellationToken) =>
         context.Set<University>()
             .Include(university => university.EmailDomains)

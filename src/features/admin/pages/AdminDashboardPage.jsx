@@ -7,6 +7,7 @@ import {BookOpen,BriefcaseBusiness,Building2,
   Cpu,
   ExternalLink,
   FileText,Gift,
+  GraduationCap,
 LayoutDashboard,
   ListChecks,
   LogOut,
@@ -37,6 +38,7 @@ const tableIcons = {
   blog_categories: Tags,
   fushat: Compass,
   faq: CircleHelp,
+  universitetet: GraduationCap,
   qytetet: MapPin,
   statistikat: ChartColumn,
 };
@@ -51,6 +53,7 @@ const sections = [
   { id: 'blog', label: 'Blogu', tableIds: ['blog_stories', 'blog_categories'] },
   { id: 'fields', label: 'Fushat', tableIds: ['fushat'] },
   { id: 'faq', label: 'FAQ', tableIds: ['faq'] },
+  { id: 'universities', label: 'Universitetet', tableIds: ['universitetet'] },
   { id: 'home', label: 'Homepage', tableIds: ['statistikat', 'qytetet'] },
 ].map((section) => ({ ...section, tables: section.tableIds.map(findHomeTable).filter(Boolean) }));
 

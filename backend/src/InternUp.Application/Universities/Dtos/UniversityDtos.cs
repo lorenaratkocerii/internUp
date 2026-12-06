@@ -33,3 +33,31 @@ public sealed record SaveUniversityRequest(
     IReadOnlyList<string>? Aliases,
     UniversityRepresentativeDto? Representative,
     int? DisplayOrder);
+
+public sealed record AdminUniversityDto(
+    string Id,
+    string Name,
+    string ShortName,
+    string Type,
+    string City,
+    string Logo,
+    string Photo,
+    string Website,
+    string Description,
+    string EmailDomains,
+    string Aliases,
+    int DisplayOrder);
+
+public sealed record SaveAdminUniversityRequest(
+    string? Id,
+    string? Name,
+    string? ShortName,
+    string? Type,
+    string? City,
+    string? Logo,
+    string? Photo,
+    string? Website,
+    string? Description,
+    string? EmailDomains,
+    string? Aliases,
+    int? DisplayOrder);

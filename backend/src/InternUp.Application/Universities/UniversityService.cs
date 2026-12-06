@@ -9,7 +9,10 @@ using InternUp.Domain.Search;
 
 namespace InternUp.Application.Universities;
 
-public sealed class UniversityService(IUniversityRepository universities, IUnitOfWork unitOfWork) : IUniversityUseCases
+public sealed class UniversityService(
+    IUniversityRepository universities,
+    IVerificationRepository verifications,
+    IUnitOfWork unitOfWork) : IUniversityUseCases
 {
     public async Task<UniversityListDto> SearchAsync(
         string? query,
@@ -93,6 +96,87 @@ public sealed class UniversityService(IUniversityRepository universities, IUnitO
         universities.Remove(university);
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<IReadOnlyList<AdminUniversityDto>> GetAllForAdminAsync(CancellationToken cancellationToken) =>
+        (await universities.GetAllAsync(cancellationToken)).Select(ToDto).Select(ToAdminDto).ToList();
+
+    public async Task<AdminUniversityDto> CreateForAdminAsync(SaveAdminUniversityRequest request, CancellationToken cancellationToken)
+    {
+        var university = await CreateAsync(
+            new SaveUniversityRequest(
+                request.Id,
+                request.Name ?? "",
+                request.ShortName,
+                request.Type ?? "",
+                request.City ?? "",
+                request.Logo,
+                request.Photo,
+                request.Website,
+                Lines(request.EmailDomains),
+                request.Description,
+                Lines(request.Aliases),
+                null,
+                request.DisplayOrder > 0 ? request.DisplayOrder : null),
+            cancellationToken);
+        return ToAdminDto(university);
+    }
+
+    public async Task<AdminUniversityDto> UpdateForAdminAsync(string id, SaveAdminUniversityRequest request, CancellationToken cancellationToken)
+    {
+        var current = await FindOrThrowAsync(id, cancellationToken);
+        var university = await UpdateAsync(
+            id,
+            new SaveUniversityRequest(
+                request.Id,
+                request.Name ?? "",
+                request.ShortName,
+                request.Type ?? "",
+                request.City ?? "",
+                request.Logo,
+                request.Photo,
+                request.Website,
+                Lines(request.EmailDomains),
+                request.Description,
+                Lines(request.Aliases),
+                new UniversityRepresentativeDto(current.RepresentativeName, current.RepresentativeTitle, current.RepresentativeEmail),
+                request.DisplayOrder > 0 ? request.DisplayOrder : current.DisplayOrder),
+            cancellationToken);
+        return ToAdminDto(university);
+    }
+
+    public async Task DeleteForAdminAsync(string id, CancellationToken cancellationToken)
+    {
+        var university = await FindOrThrowAsync(id, cancellationToken);
+        var criteria = VerificationSearchCriteria.Create(university.Id, null, null, null, null);
+        if (await verifications.CountAsync(criteria, cancellationToken) > 0)
+        {
+            throw new ConflictException("Ky universitet ka kërkesa për verifikim të studentëve, prandaj nuk mund të fshihet.");
+        }
+
+        universities.Remove(university);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
+    private static List<string> Lines(string? value) =>
+        (value ?? "")
+            .Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .ToList();
+
+    private static AdminUniversityDto ToAdminDto(UniversityDto university) => new(
+        university.Id,
+        university.Name,
+        university.ShortName,
+        university.Type,
+        university.City,
+        university.Logo,
+        university.Photo,
+        university.Website,
+        university.Description,
+        string.Join("\n", university.EmailDomains),
+        string.Join("\n", university.Aliases),
+        university.DisplayOrder);
 
     private async Task<University> FindOrThrowAsync(string id, CancellationToken cancellationToken) =>
         await universities.FindAsync(id.Trim().ToLowerInvariant(), cancellationToken)

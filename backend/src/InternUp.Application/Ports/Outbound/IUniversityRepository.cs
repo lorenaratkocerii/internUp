@@ -7,6 +7,7 @@ public interface IUniversityRepository
 {
     Task<IReadOnlyList<University>> SearchAsync(UniversitySearchCriteria criteria, CancellationToken cancellationToken);
     Task<int> CountAsync(UniversitySearchCriteria criteria, CancellationToken cancellationToken);
+    Task<IReadOnlyList<University>> GetAllAsync(CancellationToken cancellationToken);
     Task<University?> FindAsync(string id, CancellationToken cancellationToken);
     Task<bool> ExistsAsync(string id, CancellationToken cancellationToken);
     Task<bool> NameExistsAsync(string name, string? exceptId, CancellationToken cancellationToken);

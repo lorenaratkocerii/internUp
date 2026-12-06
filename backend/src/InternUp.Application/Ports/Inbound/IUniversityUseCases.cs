@@ -15,4 +15,8 @@ public interface IUniversityUseCases
     Task<UniversityDto> CreateAsync(SaveUniversityRequest request, CancellationToken cancellationToken);
     Task<UniversityDto> UpdateAsync(string id, SaveUniversityRequest request, CancellationToken cancellationToken);
     Task DeleteAsync(string id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<AdminUniversityDto>> GetAllForAdminAsync(CancellationToken cancellationToken);
+    Task<AdminUniversityDto> CreateForAdminAsync(SaveAdminUniversityRequest request, CancellationToken cancellationToken);
+    Task<AdminUniversityDto> UpdateForAdminAsync(string id, SaveAdminUniversityRequest request, CancellationToken cancellationToken);
+    Task DeleteForAdminAsync(string id, CancellationToken cancellationToken);
 }
