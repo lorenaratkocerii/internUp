@@ -14,4 +14,10 @@ public interface IVerificationUseCases
     Task<VerificationDto> GetByIdAsync(string id, CancellationToken cancellationToken);
     Task<VerificationDto> SubmitAsync(SubmitVerificationRequest request, CancellationToken cancellationToken);
     Task<VerificationDto> DecideAsync(string id, DecideVerificationRequest request, CancellationToken cancellationToken);
+    Task<IReadOnlyList<AdminVerificationDto>> GetAllForAdminAsync(CancellationToken cancellationToken);
+    Task<AdminVerificationDto> DecideForAdminAsync(
+        string id,
+        AdminDecideVerificationRequest request,
+        string adminEmail,
+        CancellationToken cancellationToken);
 }

@@ -65,5 +65,19 @@ internal sealed class EfVerificationRepository(InternUpDbContext context) : IVer
                 verification.Status == VerificationStatus.Verified)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<StudentVerification>> GetAllAsync(CancellationToken cancellationToken) =>
+        await context.Set<StudentVerification>()
+            .AsNoTracking()
+            .OrderByDescending(verification => verification.SubmittedAt)
+            .ThenBy(verification => verification.Id)
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyDictionary<string, int>> CountByUniversityAsync(VerificationStatus status, CancellationToken cancellationToken) =>
+        await context.Set<StudentVerification>()
+            .Where(verification => verification.Status == status)
+            .GroupBy(verification => verification.UniversityId)
+            .Select(group => new { UniversityId = group.Key, Count = group.Count() })
+            .ToDictionaryAsync(item => item.UniversityId, item => item.Count, cancellationToken);
+
     public void Add(StudentVerification verification) => context.Set<StudentVerification>().Add(verification);
 }

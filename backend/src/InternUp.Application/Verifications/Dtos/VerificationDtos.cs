@@ -30,3 +30,23 @@ public sealed record SubmitVerificationRequest(
     string StudyYear);
 
 public sealed record DecideVerificationRequest(string Status, string? Note, string? DecidedBy);
+
+public sealed record AdminVerificationDto(
+    string Id,
+    string StudentEmail,
+    string StudentName,
+    string UniversityId,
+    string UniversityName,
+    string StudentNumber,
+    string UniversityEmail,
+    string Faculty,
+    string Program,
+    string StudyYear,
+    string Status,
+    string StatusLabel,
+    string Note,
+    string DecidedBy,
+    DateTimeOffset SubmittedAt,
+    DateTimeOffset? DecidedAt);
+
+public sealed record AdminDecideVerificationRequest(string? Status, string? Note);

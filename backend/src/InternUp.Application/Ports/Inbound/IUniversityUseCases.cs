@@ -19,4 +19,5 @@ public interface IUniversityUseCases
     Task<AdminUniversityDto> CreateForAdminAsync(SaveAdminUniversityRequest request, CancellationToken cancellationToken);
     Task<AdminUniversityDto> UpdateForAdminAsync(string id, SaveAdminUniversityRequest request, CancellationToken cancellationToken);
     Task DeleteForAdminAsync(string id, CancellationToken cancellationToken);
+    Task<bool> CanRepresentativeManageAsync(string? universityId, Guid userId, string email, CancellationToken cancellationToken);
 }

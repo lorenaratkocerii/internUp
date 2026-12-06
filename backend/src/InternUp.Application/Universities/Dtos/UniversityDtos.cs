@@ -46,7 +46,13 @@ public sealed record AdminUniversityDto(
     string Description,
     string EmailDomains,
     string Aliases,
-    int DisplayOrder);
+    string RepresentativeName,
+    string RepresentativeTitle,
+    string RepresentativeEmail,
+    int DisplayOrder,
+    bool IsActive,
+    int VerifiedCount,
+    int PendingCount);
 
 public sealed record SaveAdminUniversityRequest(
     string? Id,
@@ -60,4 +66,8 @@ public sealed record SaveAdminUniversityRequest(
     string? Description,
     string? EmailDomains,
     string? Aliases,
-    int? DisplayOrder);
+    string? RepresentativeName,
+    string? RepresentativeTitle,
+    string? RepresentativeEmail,
+    int? DisplayOrder,
+    bool? IsActive);

@@ -53,9 +53,11 @@ public sealed class VerificationService(
             request.StudyYear,
             timeProvider.GetUtcNow());
 
-        if (!await universities.ExistsAsync(verification.UniversityId, cancellationToken))
+        var university = await universities.FindAsync(verification.UniversityId, cancellationToken)
+            ?? throw new NotFoundException("Ky universitet nuk ekziston.");
+        if (!university.IsActive)
         {
-            throw new NotFoundException("Ky universitet nuk ekziston.");
+            throw new ConflictException("Ky universitet nuk pranon më kërkesa për verifikim.");
         }
 
         var latest = await verifications.FindLatestForStudentAsync(verification.StudentEmail, cancellationToken);
@@ -105,6 +107,51 @@ public sealed class VerificationService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ToDto(verification);
     }
+
+    public async Task<IReadOnlyList<AdminVerificationDto>> GetAllForAdminAsync(CancellationToken cancellationToken)
+    {
+        var names = (await universities.GetAllAsync(cancellationToken))
+            .ToDictionary(university => university.Id, university => university.Name);
+        return (await verifications.GetAllAsync(cancellationToken))
+            .Select(verification => ToAdminDto(verification, names.GetValueOrDefault(verification.UniversityId, verification.UniversityId)))
+            .ToList();
+    }
+
+    public async Task<AdminVerificationDto> DecideForAdminAsync(
+        string id,
+        AdminDecideVerificationRequest request,
+        string adminEmail,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.Status))
+        {
+            throw new DomainException("Zgjidh statusin e ri të kërkesës.");
+        }
+
+        var note = request.Status.Trim() == "verified" ? null : request.Note;
+        await DecideAsync(id, new DecideVerificationRequest(request.Status.Trim(), note, adminEmail), cancellationToken);
+        var verification = await FindOrThrowAsync(id, cancellationToken);
+        var university = await universities.FindAsync(verification.UniversityId, cancellationToken);
+        return ToAdminDto(verification, university?.Name ?? verification.UniversityId);
+    }
+
+    private static AdminVerificationDto ToAdminDto(StudentVerification verification, string universityName) => new(
+        verification.Id,
+        verification.StudentEmail,
+        verification.StudentName,
+        verification.UniversityId,
+        universityName,
+        verification.StudentNumber,
+        verification.UniversityEmail,
+        verification.Faculty,
+        verification.Program,
+        verification.StudyYear,
+        verification.Status.ToDisplay(),
+        verification.Status.ToLabel(),
+        verification.Note,
+        verification.DecidedBy,
+        verification.SubmittedAt,
+        verification.DecidedAt);
 
     private async Task<StudentVerification> FindOrThrowAsync(string id, CancellationToken cancellationToken) =>
         await verifications.FindAsync(id.Trim(), cancellationToken)

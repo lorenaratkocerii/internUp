@@ -998,6 +998,9 @@ namespace InternUp.Infrastructure.Persistence.Migrations
                     b.Property<int>("DisplayOrder")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Logo")
                         .IsRequired()
                         .HasMaxLength(300)

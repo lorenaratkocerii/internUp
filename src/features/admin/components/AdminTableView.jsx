@@ -1,6 +1,7 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useAsyncData } from '../../home/hooks/useAsyncData';
+import { AdminRowDetails } from './AdminRowDetails';
 import { AdminRowForm } from './AdminRowForm';
 
 const formatCell = (value) => {
@@ -15,6 +16,16 @@ export function AdminTableView({ table, useCases }) {
   const { status, data } = useAsyncData(load);
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState(null);
+  const [viewing, setViewing] = useState(null);
+
+  const openDetails = (event, row) => {
+    if (!table.details || event.target.closest('button')) return;
+    if (event.type === 'keydown') {
+      if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+    }
+    setViewing(row);
+  };
 
   const reload = () => setVersion((current) => current + 1);
 
@@ -45,7 +56,7 @@ export function AdminTableView({ table, useCases }) {
         </div>
         <div className="flex items-center gap-3">
           {status === 'success' && <span className="text-sm text-cream/55">{data.length} rreshta</span>}
-          {!table.deleteOnly && <button
+          {!table.deleteOnly && !table.editOnly && <button
             type="button"
             onClick={() => {
               setMessage(null);
@@ -100,12 +111,22 @@ export function AdminTableView({ table, useCases }) {
                 </tr>
               )}
               {data.map((row) => (
-                <tr key={row.id} className="hover:bg-cream/[0.03]">
-                  {table.columns.map((column) => (
-                    <td key={column.key} className="max-w-xs truncate px-4 py-3 text-cream/85" title={formatCell(row[column.key])}>
-                      {formatCell(row[column.key])}
-                    </td>
-                  ))}
+                <tr
+                  key={row.id}
+                  onClick={table.details ? (event) => openDetails(event, row) : undefined}
+                  onKeyDown={table.details ? (event) => openDetails(event, row) : undefined}
+                  tabIndex={table.details ? 0 : undefined}
+                  aria-label={table.details ? `Shiko detajet: ${row[table.details.titleKey ?? 'id']}` : undefined}
+                  className={`hover:bg-cream/[0.03] ${table.details ? 'cursor-pointer focus:bg-cream/[0.05] focus:outline-none' : ''}`}
+                >
+                  {table.columns.map((column) => {
+                    const text = formatCell(column.format ? column.format(row[column.key]) : row[column.key]);
+                    return (
+                      <td key={column.key} className="max-w-xs truncate px-4 py-3 text-cream/85" title={text}>
+                        {text}
+                      </td>
+                    );
+                  })}
                   <td className="px-4 py-2 text-right whitespace-nowrap">
                     {!table.deleteOnly && <button
                       type="button"
@@ -118,20 +139,33 @@ export function AdminTableView({ table, useCases }) {
                     >
                       <Pencil aria-hidden="true" className="size-4" />
                     </button>}
-                    <button
+                    {!table.editOnly && <button
                       type="button"
                       onClick={() => handleDelete(row)}
                       className="inline-grid size-9 place-items-center rounded-[10px] text-cream/70 hover:bg-terracotta/20 hover:text-cream"
                       aria-label={`Fshi ${row.id}`}
                     >
                       <Trash2 aria-hidden="true" className="size-4" />
-                    </button>
+                    </button>}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      )}
+
+      {viewing && (
+        <AdminRowDetails
+          table={table}
+          row={viewing}
+          onClose={() => setViewing(null)}
+          onEdit={() => {
+            setViewing(null);
+            setMessage(null);
+            setEditing({ row: viewing });
+          }}
+        />
       )}
 
       {editing && (

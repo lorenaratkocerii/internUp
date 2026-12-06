@@ -24,6 +24,7 @@ public sealed class University
     public string RepresentativeTitle { get; private set; } = string.Empty;
     public string RepresentativeEmail { get; private set; } = string.Empty;
     public int DisplayOrder { get; private set; }
+    public bool IsActive { get; private set; } = true;
     public IReadOnlyCollection<UniversityEmailDomain> EmailDomains => _emailDomains.AsReadOnly();
     public IReadOnlyCollection<UniversityAlias> Aliases => _aliases.AsReadOnly();
 
@@ -76,6 +77,8 @@ public sealed class University
             displayOrder);
         return university;
     }
+
+    public void SetActive(bool isActive) => IsActive = isActive;
 
     public void Update(
         string name,

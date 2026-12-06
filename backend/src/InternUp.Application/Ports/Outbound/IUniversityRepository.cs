@@ -12,6 +12,7 @@ public interface IUniversityRepository
     Task<bool> ExistsAsync(string id, CancellationToken cancellationToken);
     Task<bool> NameExistsAsync(string name, string? exceptId, CancellationToken cancellationToken);
     Task<int> GetNextDisplayOrderAsync(CancellationToken cancellationToken);
+    Task<UniversityProfile?> FindAccountAsync(Guid userId, CancellationToken cancellationToken);
     void Add(University university);
     void Remove(University university);
 }

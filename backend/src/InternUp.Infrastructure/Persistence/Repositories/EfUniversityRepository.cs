@@ -9,7 +9,7 @@ internal sealed class EfUniversityRepository(InternUpDbContext context) : IUnive
 {
     private IQueryable<University> Filter(UniversitySearchCriteria criteria)
     {
-        var query = context.Set<University>().AsNoTracking();
+        var query = context.Set<University>().AsNoTracking().Where(university => university.IsActive);
 
         if (criteria.Type != null)
         {
@@ -80,6 +80,11 @@ internal sealed class EfUniversityRepository(InternUpDbContext context) : IUnive
         }
         return await context.Set<University>().MaxAsync(university => university.DisplayOrder, cancellationToken) + 1;
     }
+
+    public Task<UniversityProfile?> FindAccountAsync(Guid userId, CancellationToken cancellationToken) =>
+        context.Set<UniversityProfile>()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(profile => profile.UserId == userId, cancellationToken);
 
     public void Add(University university) => context.Set<University>().Add(university);
 

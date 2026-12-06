@@ -1,3 +1,7 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 using InternUp.Application.Exceptions;
 using InternUp.Application.Ports.Inbound;
 using InternUp.Application.Ports.Outbound;
@@ -93,12 +97,29 @@ public sealed class UniversityService(
     public async Task DeleteAsync(string id, CancellationToken cancellationToken)
     {
         var university = await FindOrThrowAsync(id, cancellationToken);
+        var criteria = VerificationSearchCriteria.Create(university.Id, null, null, null, null);
+        if (await verifications.CountAsync(criteria, cancellationToken) > 0)
+        {
+            throw new ConflictException("Ky universitet ka kërkesa për verifikim të studentëve, prandaj nuk mund të fshihet. Mund ta çaktivizosh në vend të fshirjes.");
+        }
+
         universities.Remove(university);
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<AdminUniversityDto>> GetAllForAdminAsync(CancellationToken cancellationToken) =>
-        (await universities.GetAllAsync(cancellationToken)).Select(ToDto).Select(ToAdminDto).ToList();
+    public async Task<IReadOnlyList<AdminUniversityDto>> GetAllForAdminAsync(CancellationToken cancellationToken)
+    {
+        var all = await universities.GetAllAsync(cancellationToken);
+        var verified = await verifications.CountByUniversityAsync(VerificationStatus.Verified, cancellationToken);
+        var pending = await verifications.CountByUniversityAsync(VerificationStatus.Pending, cancellationToken);
+        return all
+            .Select(university => ToAdminDto(
+                ToDto(university),
+                university.IsActive,
+                verified.GetValueOrDefault(university.Id),
+                pending.GetValueOrDefault(university.Id)))
+            .ToList();
+    }
 
     public async Task<AdminUniversityDto> CreateForAdminAsync(SaveAdminUniversityRequest request, CancellationToken cancellationToken)
     {
@@ -115,15 +136,25 @@ public sealed class UniversityService(
                 Lines(request.EmailDomains),
                 request.Description,
                 Lines(request.Aliases),
-                null,
+                Representative(request),
                 request.DisplayOrder > 0 ? request.DisplayOrder : null),
             cancellationToken);
-        return ToAdminDto(university);
+        if (request.IsActive == false)
+        {
+            var created = await FindOrThrowAsync(university.Id, cancellationToken);
+            created.SetActive(false);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        return ToAdminDto(university, request.IsActive ?? true, 0, 0);
     }
 
     public async Task<AdminUniversityDto> UpdateForAdminAsync(string id, SaveAdminUniversityRequest request, CancellationToken cancellationToken)
     {
         var current = await FindOrThrowAsync(id, cancellationToken);
+        if (request.IsActive is bool isActive)
+        {
+            current.SetActive(isActive);
+        }
         var university = await UpdateAsync(
             id,
             new SaveUniversityRequest(
@@ -138,23 +169,61 @@ public sealed class UniversityService(
                 Lines(request.EmailDomains),
                 request.Description,
                 Lines(request.Aliases),
-                new UniversityRepresentativeDto(current.RepresentativeName, current.RepresentativeTitle, current.RepresentativeEmail),
+                request.RepresentativeName == null && request.RepresentativeTitle == null && request.RepresentativeEmail == null
+                    ? new UniversityRepresentativeDto(current.RepresentativeName, current.RepresentativeTitle, current.RepresentativeEmail)
+                    : Representative(request),
                 request.DisplayOrder > 0 ? request.DisplayOrder : current.DisplayOrder),
             cancellationToken);
-        return ToAdminDto(university);
+        return ToAdminDto(
+            university,
+            current.IsActive,
+            await CountVerificationsAsync(university.Id, "verified", cancellationToken),
+            await CountVerificationsAsync(university.Id, "pending", cancellationToken));
     }
 
-    public async Task DeleteForAdminAsync(string id, CancellationToken cancellationToken)
+    public Task DeleteForAdminAsync(string id, CancellationToken cancellationToken) =>
+        DeleteAsync(id, cancellationToken);
+
+    public async Task<bool> CanRepresentativeManageAsync(string? universityId, Guid userId, string email, CancellationToken cancellationToken)
     {
-        var university = await FindOrThrowAsync(id, cancellationToken);
-        var criteria = VerificationSearchCriteria.Create(university.Id, null, null, null, null);
-        if (await verifications.CountAsync(criteria, cancellationToken) > 0)
+        if (string.IsNullOrWhiteSpace(universityId))
         {
-            throw new ConflictException("Ky universitet ka kërkesa për verifikim të studentëve, prandaj nuk mund të fshihet.");
+            return false;
         }
 
-        universities.Remove(university);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        var account = await universities.FindAccountAsync(userId, cancellationToken);
+        if (account == null || IsWaitingForApproval(account.DetailsJson))
+        {
+            return false;
+        }
+
+        var ownId = string.IsNullOrWhiteSpace(account.UniversityId)
+            ? $"universitet-{Slug(email)}"
+            : account.UniversityId.Trim().ToLowerInvariant();
+        return ownId == universityId.Trim().ToLowerInvariant();
+    }
+
+    private static bool IsWaitingForApproval(string detailsJson)
+    {
+        try
+        {
+            using var details = JsonDocument.Parse(string.IsNullOrWhiteSpace(detailsJson) ? "{}" : detailsJson);
+            return details.RootElement.ValueKind == JsonValueKind.Object
+                && details.RootElement.TryGetProperty("approved", out var approved)
+                && approved.ValueKind == JsonValueKind.False;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static string Slug(string value)
+    {
+        var withoutAccents = new string(value.Normalize(NormalizationForm.FormD)
+            .Where(character => CharUnicodeInfo.GetUnicodeCategory(character) != UnicodeCategory.NonSpacingMark)
+            .ToArray());
+        return Regex.Replace(withoutAccents.ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
     }
 
     private static List<string> Lines(string? value) =>
@@ -164,7 +233,13 @@ public sealed class UniversityService(
             .Where(line => line.Length > 0)
             .ToList();
 
-    private static AdminUniversityDto ToAdminDto(UniversityDto university) => new(
+    private static UniversityRepresentativeDto Representative(SaveAdminUniversityRequest request) =>
+        new(request.RepresentativeName, request.RepresentativeTitle, request.RepresentativeEmail);
+
+    private Task<int> CountVerificationsAsync(string universityId, string status, CancellationToken cancellationToken) =>
+        verifications.CountAsync(VerificationSearchCriteria.Create(universityId, null, status, null, null), cancellationToken);
+
+    private static AdminUniversityDto ToAdminDto(UniversityDto university, bool isActive, int verifiedCount, int pendingCount) => new(
         university.Id,
         university.Name,
         university.ShortName,
@@ -176,7 +251,13 @@ public sealed class UniversityService(
         university.Description,
         string.Join("\n", university.EmailDomains),
         string.Join("\n", university.Aliases),
-        university.DisplayOrder);
+        university.Representative?.Name ?? "",
+        university.Representative?.Title ?? "",
+        university.Representative?.Email ?? "",
+        university.DisplayOrder,
+        isActive,
+        verifiedCount,
+        pendingCount);
 
     private async Task<University> FindOrThrowAsync(string id, CancellationToken cancellationToken) =>
         await universities.FindAsync(id.Trim().ToLowerInvariant(), cancellationToken)

@@ -1,4 +1,5 @@
 using InternUp.Domain.Entities;
+using InternUp.Domain.Enums;
 using InternUp.Domain.Search;
 
 namespace InternUp.Application.Ports.Outbound;
@@ -14,5 +15,7 @@ public interface IVerificationRepository
         string universityId,
         string studentNumber,
         CancellationToken cancellationToken);
+    Task<IReadOnlyList<StudentVerification>> GetAllAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyDictionary<string, int>> CountByUniversityAsync(VerificationStatus status, CancellationToken cancellationToken);
     void Add(StudentVerification verification);
 }

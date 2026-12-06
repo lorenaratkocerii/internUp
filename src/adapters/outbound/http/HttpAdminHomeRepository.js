@@ -11,6 +11,7 @@ const TABLE_PATHS = {
   fushat: '/api/admin/fields',
   faq: '/api/admin/faq',
   universitetet: '/api/admin/universities',
+  verifikimet: '/api/admin/verifications',
 };
 const tablePath = (tableId, rowId) => {
   const base = TABLE_PATHS[tableId] ?? `/api/admin/home/${tableId}`;

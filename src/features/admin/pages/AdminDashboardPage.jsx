@@ -1,4 +1,4 @@
-import {BookOpen,BriefcaseBusiness,Building2,
+import {BadgeCheck,BookOpen,BriefcaseBusiness,Building2,
   ChartColumn,
   ChevronDown,
   ChevronRight,
@@ -39,6 +39,7 @@ const tableIcons = {
   fushat: Compass,
   faq: CircleHelp,
   universitetet: GraduationCap,
+  verifikimet: BadgeCheck,
   qytetet: MapPin,
   statistikat: ChartColumn,
 };
@@ -53,7 +54,7 @@ const sections = [
   { id: 'blog', label: 'Blogu', tableIds: ['blog_stories', 'blog_categories'] },
   { id: 'fields', label: 'Fushat', tableIds: ['fushat'] },
   { id: 'faq', label: 'FAQ', tableIds: ['faq'] },
-  { id: 'universities', label: 'Universitetet', tableIds: ['universitetet'] },
+  { id: 'universities', label: 'Universitetet', tableIds: ['universitetet', 'verifikimet'] },
   { id: 'home', label: 'Homepage', tableIds: ['statistikat', 'qytetet'] },
 ].map((section) => ({ ...section, tables: section.tableIds.map(findHomeTable).filter(Boolean) }));
 

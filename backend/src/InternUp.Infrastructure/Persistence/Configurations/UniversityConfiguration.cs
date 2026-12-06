@@ -27,6 +27,7 @@ internal sealed class UniversityConfiguration : IEntityTypeConfiguration<Univers
         builder.Property(university => university.RepresentativeName).HasMaxLength(150).IsRequired();
         builder.Property(university => university.RepresentativeTitle).HasMaxLength(150).IsRequired();
         builder.Property(university => university.RepresentativeEmail).HasMaxLength(150).IsRequired();
+        builder.Property(university => university.IsActive).IsRequired();
 
         builder.HasMany(university => university.EmailDomains)
             .WithOne()
