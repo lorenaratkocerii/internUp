@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<ICompanyAccountRepository, EfCompanyAccountRepository>();
         services.AddScoped<IStudentApplicationRepository, EfStudentApplicationRepository>();
         services.AddScoped<IStudentProgressRepository, EfStudentProgressRepository>();
+        services.AddScoped<IStudentProfileCompletionRepository, EfStudentProfileCompletionRepository>();
         services.AddScoped<IInternshipProgressRepository, EfInternshipProgressRepository>();
         services.AddScoped<ICityRepository, EfCityRepository>();
         services.AddScoped<IPlatformStatRepository, EfPlatformStatRepository>();

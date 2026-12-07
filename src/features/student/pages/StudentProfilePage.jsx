@@ -5,6 +5,7 @@ import { getJson, sendJson } from '../../../adapters/outbound/http/httpClient';
 import { useDocumentTitle } from '../../companies/hooks/useDocumentTitle';
 import { useUniversityOptions } from '../../universities/hooks/useUniversityDirectory';
 import { StudentWorkspace } from '../components/StudentWorkspace';
+import { StudentProfileCompletionCard } from '../components/StudentProfileCompletionCard';
 import { languageOptions, readStudentProfile } from '../studentData';
 
 const inputClass = 'mt-1.5 min-h-11 w-full rounded-lg border border-charcoal/15 bg-white/70 px-3 py-2 text-sm text-charcoal outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10';
@@ -40,12 +41,26 @@ export function StudentProfilePage({ universityUseCases }) {
   const [isSaving, setIsSaving] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [saveError, setSaveError] = useState('');
+  const [completion, setCompletion] = useState(null);
+  const [completionError, setCompletionError] = useState('');
+  const [completionLoading, setCompletionLoading] = useState(true);
   const universityOptions = useUniversityOptions(universityUseCases, FALLBACK_UNIVERSITIES, profile.university);
   const originalProfile = useRef(profile);
   const [isEditing, setIsEditing] = useState(false);
   const [errors, setErrors] = useState({});
-  const [saved, setSaved] = useState(false);
   const hasChanges = JSON.stringify(profile) !== JSON.stringify(originalProfile.current);
+
+  const reloadCompletion = async () => {
+    setCompletionLoading(true);
+    try {
+      setCompletion(await getJson('/api/student/profile-completion'));
+      setCompletionError('');
+    } catch (error) {
+      setCompletionError(error.message || 'Plotësimi i profilit nuk u llogarit.');
+    } finally {
+      setCompletionLoading(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -65,6 +80,8 @@ export function StudentProfilePage({ universityUseCases }) {
     return () => { active = false; };
   }, [user?.email]);
 
+  useEffect(() => { void reloadCompletion(); }, [user?.email]);
+
   const update = (event) => {
     const { name, value } = event.target;
     if (IMMUTABLE_STUDENT_FIELDS.has(name)) return;
@@ -78,7 +95,6 @@ export function StudentProfilePage({ universityUseCases }) {
       setProfile((current) => ({ ...current, [name]: value }));
     }
     setErrors((current) => ({ ...current, [name]: '' }));
-    setSaved(false);
   };
   const updatePhoto = (event) => {
     if (!isEditing) return;
@@ -128,7 +144,7 @@ export function StudentProfilePage({ universityUseCases }) {
       setProfile(updated);
       originalProfile.current = updated;
       setIsEditing(false);
-      setSaved(true);
+      await reloadCompletion();
     } catch (error) {
       setSaveError(error.message || 'Ndryshimet nuk u ruajtën.');
     } finally {
@@ -138,14 +154,14 @@ export function StudentProfilePage({ universityUseCases }) {
   const cancelEdit = () => {
     setProfile(originalProfile.current);
     setErrors({});
-    setSaved(false);
     setIsEditing(false);
   };
   const name = [profile.firstName, profile.lastName].filter(Boolean).join(' ') || 'Profili yt';
 
   return <StudentWorkspace title="Profili im" subtitle="Përditësimi i profilit">
     {pendingVerification && <section role="status" className="mb-6 rounded-2xl border border-amber-200/25 bg-amber-200/10 p-5 text-cream"><p className="text-sm font-semibold tracking-wide text-amber-100">Llogaria në pritje të verifikimit</p><p className="mt-2 max-w-2xl text-sm leading-6 text-cream/70">Universiteti duhet të konfirmojë statusin tënd si student. Paneli dhe aplikimet do të hapen pasi të aprovohet llogaria.</p></section>}
-    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold tracking-[0.16em] text-cream/50 uppercase">Të dhënat e tua</p><h2 className="mt-2 font-display text-4xl text-cream">Profili im</h2><p className="mt-2 text-cream/65">Mbaji të përditësuara të dhënat që kompanitë të të njohin më mirë.</p>{saved && <p role="status" className="mt-2 text-sm font-medium text-cream">Ndryshimet u ruajtën me sukses.</p>}</div><div className="flex flex-wrap gap-2">{isEditing && <button type="button" onClick={cancelEdit} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cream/25 px-4 py-2.5 font-semibold text-cream hover:bg-cream/10">Anulo</button>}{isEditing ? hasChanges && <button type="submit" form="student-profile-form" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Save aria-hidden="true" className="size-4" />Ruaj ndryshimet</button> : <button type="button" onClick={() => { setIsEditing(true); setSaved(false); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Pencil aria-hidden="true" className="size-4" />Ndrysho profilin</button>}</div></div>
+    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold tracking-[0.16em] text-cream/50 uppercase">Të dhënat e tua</p><h2 className="mt-2 font-display text-4xl text-cream">Profili im</h2><p className="mt-2 text-cream/65">Mbaji të përditësuara të dhënat që kompanitë të të njohin më mirë.</p></div><div className="flex flex-wrap gap-2">{isEditing && <button type="button" onClick={cancelEdit} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cream/25 px-4 py-2.5 font-semibold text-cream hover:bg-cream/10">Anulo</button>}{isEditing ? hasChanges && <button type="submit" form="student-profile-form" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Save aria-hidden="true" className="size-4" />Ruaj ndryshimet</button> : <button type="button" onClick={() => setIsEditing(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cream px-4 py-2.5 font-semibold text-charcoal hover:bg-cream/90"><Pencil aria-hidden="true" className="size-4" />Ndrysho profilin</button>}</div></div>
+    <div className="mt-6"><StudentProfileCompletionCard data={completion} isLoading={completionLoading} error={completionError} /></div>
     <div className="mt-6">
       {isLoading && <p role="status" className="mb-4 rounded-lg bg-cream/10 p-3 text-sm text-cream">Profili po ngarkohet nga databaza...</p>}
       {loadError && <p role="alert" className="mb-4 rounded-lg bg-terracotta/15 p-3 text-sm text-cream">{loadError}. Rifresko faqen ose provo sërish.</p>}

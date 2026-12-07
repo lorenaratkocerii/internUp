@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<ICareerFieldUseCases, CareerFieldService>();
         services.AddScoped<IFaqUseCases, FaqService>();
         services.AddScoped<IStudentProgressUseCases, StudentProgressService>();
+        services.AddScoped<IStudentProfileCompletionUseCases, StudentProfileCompletionService>();
         return services;
     }
 }
