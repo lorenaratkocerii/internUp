@@ -25,6 +25,7 @@ import { AdminTableView } from '../components/AdminTableView';
 import { findHomeTable } from '../homeTables';
 import { CONTACT_ADMIN_VIEW, ContactMessagesPanel } from '../../contact/admin/ContactMessagesPanel';
 import { StudentManagementView } from '../components/StudentManagementView';
+import { StudentAnalyticsView } from '../components/StudentAnalyticsView';
 
 const tableIcons = {
   kompanite: Building2,
@@ -46,6 +47,7 @@ const tableIcons = {
 };
 
 const sections = [
+  { id: 'students', label: 'Studentët', tableIds: [], customItems: [{ id: 'studentet', label: 'Studentët', icon: GraduationCap }, { id: 'student-analytics', label: 'Analitika', icon: ChartColumn }] },
   { id: 'company', label: 'Kompanitë', tableIds: ['kompanite', 'teknologjite_kompanive', 'perfitimet_kompanive'] },
   {
     id: 'internship',
@@ -57,7 +59,7 @@ const sections = [
   { id: 'faq', label: 'FAQ', tableIds: ['faq'] },
   { id: 'universities', label: 'Universitetet', tableIds: ['universitetet', 'verifikimet'] },
   { id: 'home', label: 'Homepage', tableIds: ['statistikat', 'qytetet'] },
-].map((section) => ({ ...section, tables: section.tableIds.map(findHomeTable).filter(Boolean) }));
+].map((section) => ({ ...section, tables: section.customItems ?? section.tableIds.map(findHomeTable).filter(Boolean) }));
 
 const summaryTableIds = ['kompanite', 'praktikat', 'aplikimet', 'blog_stories'];
 
@@ -94,13 +96,14 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
   const activeTable = findHomeTable(searchParams.get('tabela'));
   const isContactView = searchParams.get('tabela') === CONTACT_ADMIN_VIEW;
   const isStudentsView = searchParams.get('tabela') === 'studentet';
+  const isStudentAnalyticsView = searchParams.get('tabela') === 'student-analytics';
   const activeSection = sections.find((section) => section.tableIds.includes(activeTable?.id));
-  useDocumentTitle(isStudentsView ? 'Studentët · Admin' : activeTable ? `${activeTable.label} · Admin` : 'Paneli i adminit');
+  useDocumentTitle(isStudentAnalyticsView ? 'Analitika e studentëve · Admin' : isStudentsView ? 'Studentët · Admin' : activeTable ? `${activeTable.label} · Admin` : 'Paneli i adminit');
   const actor = useCurrentActor();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSections, setOpenSections] = useState(() => new Set(sections.map((section) => section.id)));
-  const counts = useTableCounts(useCases, !activeTable && !isContactView && !isStudentsView);
+  const counts = useTableCounts(useCases, !activeTable && !isContactView && !isStudentsView && !isStudentAnalyticsView);
 
   const toggleSection = (sectionId) =>
     setOpenSections((current) => {
@@ -136,13 +139,9 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
       </div>
       <nav aria-label="Navigimi i adminit" className="flex-1 space-y-4 overflow-y-auto p-3">
         <div className="space-y-0.5">
-          <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable && !isContactView && !isStudentsView)}>
+          <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable && !isContactView && !isStudentsView && !isStudentAnalyticsView)}>
             <LayoutDashboard aria-hidden="true" className="size-4" />
             Përmbledhja
-          </button>
-          <button type="button" onClick={() => selectTable('studentet')} aria-current={isStudentsView ? 'page' : undefined} className={navItemClass(isStudentsView)}>
-            <GraduationCap aria-hidden="true" className="size-4" />
-            Studentët
           </button>
           <button
             type="button"
@@ -171,8 +170,8 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
               {isOpen && (
                 <ul id={`admin-${id}-tabelat`} className="mt-1 space-y-0.5">
                   {tables.map((table) => {
-                    const Icon = tableIcons[table.id];
-                    const isActive = activeTable?.id === table.id;
+                    const Icon = table.icon ?? tableIcons[table.id];
+                    const isActive = table.id === 'studentet' ? isStudentsView : table.id === 'student-analytics' ? isStudentAnalyticsView : activeTable?.id === table.id;
                     return (
                       <li key={table.id}>
                         <button
@@ -222,7 +221,7 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
             <Menu aria-hidden="true" className="size-5" />
           </button>
           <nav aria-label="Vendndodhja" className="flex min-w-0 items-center gap-1.5 text-sm">
-            <button type="button" onClick={() => selectTable(null)} className={activeTable || isContactView || isStudentsView ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
+            <button type="button" onClick={() => selectTable(null)} className={activeTable || isContactView || isStudentsView || isStudentAnalyticsView ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
               Paneli
             </button>
             {isContactView && (
@@ -232,6 +231,7 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
               </>
             )}
             {isStudentsView && <><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" /><span className="truncate font-semibold">Studentët</span></>}
+            {isStudentAnalyticsView && <><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" /><span className="text-cream/55">Studentët</span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" /><span className="truncate font-semibold">Analitika</span></>}
             {activeTable && (
               <>
                 <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" />
@@ -252,6 +252,8 @@ export function AdminDashboardPage({ useCases, contactUseCases, studentRepositor
             <AdminTableView key={activeTable.id} table={activeTable} useCases={useCases} />
           ) : isStudentsView ? (
             <StudentManagementView repository={studentRepository} />
+          ) : isStudentAnalyticsView ? (
+            <StudentAnalyticsView repository={studentRepository} />
           ) : isContactView ? (
             <ContactMessagesPanel useCases={contactUseCases} />
           ) : (
