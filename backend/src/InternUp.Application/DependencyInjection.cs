@@ -8,6 +8,7 @@ using InternUp.Application.Ports.Inbound;
 using InternUp.Application.Universities;
 using InternUp.Application.Verifications;
 using InternUp.Application.StoryCategories;
+using InternUp.Application.Students;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -28,6 +29,7 @@ public static class DependencyInjection
         services.AddScoped<IContactUseCases, ContactService>();
         services.AddScoped<ICareerFieldUseCases, CareerFieldService>();
         services.AddScoped<IFaqUseCases, FaqService>();
+        services.AddScoped<IStudentProgressUseCases, StudentProgressService>();
         return services;
     }
 }
