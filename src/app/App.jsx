@@ -114,7 +114,7 @@ export function App({ container }) {
       </Route>
 
       <Route element={<RequireRole role={Role.ADMIN} />}>
-        <Route path="admin" element={<AdminDashboardPage useCases={adminHomeUseCases} contactUseCases={contactUseCases} />} />
+        <Route path="admin" element={<AdminDashboardPage useCases={adminHomeUseCases} contactUseCases={contactUseCases} studentRepository={container.adminStudentRepository} />} />
       </Route>
     </Routes>
   );

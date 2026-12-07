@@ -1,4 +1,5 @@
 import { createHttpAdminHomeRepository } from '../adapters/outbound/http/HttpAdminHomeRepository';
+import { createHttpAdminStudentRepository } from '../adapters/outbound/http/HttpAdminStudentRepository';
 import { createHttpCandidateApplicationRepository } from '../adapters/outbound/http/HttpCandidateApplicationRepository';
 import { createHttpCareerFieldRepository } from '../adapters/outbound/http/HttpCareerFieldRepository';
 import { createHttpCompanyRepository } from '../adapters/outbound/http/HttpCompanyRepository';
@@ -40,6 +41,7 @@ export function createContainer() {
     adminHomeUseCases: createAdminHomeUseCases({
       adminHomeRepository: createHttpAdminHomeRepository(),
     }),
+    adminStudentRepository: createHttpAdminStudentRepository(),
     companyUseCases: createCompanyUseCases({
       internshipRepository,
       companyRepository,

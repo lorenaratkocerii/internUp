@@ -43,6 +43,7 @@ public sealed class AuthController(InternUpDbContext db, IConfiguration configur
         var user = await db.Users.SingleOrDefaultAsync(item => item.Email == email, cancellationToken);
         if (user is null || PasswordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
             return Unauthorized(new { title = "Emaili ose fjalëkalimi nuk është i saktë." });
+        if (!user.IsActive) return StatusCode(StatusCodes.Status403Forbidden, new { title = "Llogaria është pezulluar. Kontakto administratën e InternUp." });
         var (name, details) = await LoadRoleProfile(user, cancellationToken);
         return Ok(CreateResponse(user, name, details));
     }

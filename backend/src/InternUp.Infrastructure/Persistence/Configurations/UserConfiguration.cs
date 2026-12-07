@@ -15,5 +15,6 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.PasswordHash).HasMaxLength(500).IsRequired();
         builder.Property(user => user.Role).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Property(user => user.CreatedAt).IsRequired();
+        builder.Property(user => user.IsActive).HasDefaultValue(true).IsRequired();
     }
 }

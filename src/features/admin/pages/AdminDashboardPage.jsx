@@ -24,6 +24,7 @@ import { logoutUser } from '../../login/authSession';
 import { AdminTableView } from '../components/AdminTableView';
 import { findHomeTable } from '../homeTables';
 import { CONTACT_ADMIN_VIEW, ContactMessagesPanel } from '../../contact/admin/ContactMessagesPanel';
+import { StudentManagementView } from '../components/StudentManagementView';
 
 const tableIcons = {
   kompanite: Building2,
@@ -88,17 +89,18 @@ function useTableCounts(useCases, enabled) {
   return counts;
 }
 
-export function AdminDashboardPage({ useCases, contactUseCases }) {
+export function AdminDashboardPage({ useCases, contactUseCases, studentRepository }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTable = findHomeTable(searchParams.get('tabela'));
   const isContactView = searchParams.get('tabela') === CONTACT_ADMIN_VIEW;
+  const isStudentsView = searchParams.get('tabela') === 'studentet';
   const activeSection = sections.find((section) => section.tableIds.includes(activeTable?.id));
-  useDocumentTitle(activeTable ? `${activeTable.label} · Admin` : 'Paneli i adminit');
+  useDocumentTitle(isStudentsView ? 'Studentët · Admin' : activeTable ? `${activeTable.label} · Admin` : 'Paneli i adminit');
   const actor = useCurrentActor();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openSections, setOpenSections] = useState(() => new Set(sections.map((section) => section.id)));
-  const counts = useTableCounts(useCases, !activeTable && !isContactView);
+  const counts = useTableCounts(useCases, !activeTable && !isContactView && !isStudentsView);
 
   const toggleSection = (sectionId) =>
     setOpenSections((current) => {
@@ -134,9 +136,13 @@ export function AdminDashboardPage({ useCases, contactUseCases }) {
       </div>
       <nav aria-label="Navigimi i adminit" className="flex-1 space-y-4 overflow-y-auto p-3">
         <div className="space-y-0.5">
-          <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable && !isContactView)}>
+          <button type="button" onClick={() => selectTable(null)} className={navItemClass(!activeTable && !isContactView && !isStudentsView)}>
             <LayoutDashboard aria-hidden="true" className="size-4" />
             Përmbledhja
+          </button>
+          <button type="button" onClick={() => selectTable('studentet')} aria-current={isStudentsView ? 'page' : undefined} className={navItemClass(isStudentsView)}>
+            <GraduationCap aria-hidden="true" className="size-4" />
+            Studentët
           </button>
           <button
             type="button"
@@ -216,7 +222,7 @@ export function AdminDashboardPage({ useCases, contactUseCases }) {
             <Menu aria-hidden="true" className="size-5" />
           </button>
           <nav aria-label="Vendndodhja" className="flex min-w-0 items-center gap-1.5 text-sm">
-            <button type="button" onClick={() => selectTable(null)} className={activeTable || isContactView ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
+            <button type="button" onClick={() => selectTable(null)} className={activeTable || isContactView || isStudentsView ? 'text-cream/55 hover:text-cream' : 'font-semibold'}>
               Paneli
             </button>
             {isContactView && (
@@ -225,6 +231,7 @@ export function AdminDashboardPage({ useCases, contactUseCases }) {
                 <span className="truncate font-semibold">Mesazhet e kontaktit</span>
               </>
             )}
+            {isStudentsView && <><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" /><span className="truncate font-semibold">Studentët</span></>}
             {activeTable && (
               <>
                 <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-cream/30" />
@@ -243,6 +250,8 @@ export function AdminDashboardPage({ useCases, contactUseCases }) {
         <main id="permbajtja" className="mx-auto max-w-[90rem] px-4 py-6 sm:px-6 lg:py-8">
           {activeTable ? (
             <AdminTableView key={activeTable.id} table={activeTable} useCases={useCases} />
+          ) : isStudentsView ? (
+            <StudentManagementView repository={studentRepository} />
           ) : isContactView ? (
             <ContactMessagesPanel useCases={contactUseCases} />
           ) : (

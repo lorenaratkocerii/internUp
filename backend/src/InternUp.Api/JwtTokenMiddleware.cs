@@ -2,19 +2,30 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using InternUp.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace InternUp.Api;
 
 public sealed class JwtTokenMiddleware(RequestDelegate next, IConfiguration configuration)
 {
-    public async Task InvokeAsync(HttpContext context)
+    public async Task InvokeAsync(HttpContext context, InternUpDbContext db)
     {
         var header = context.Request.Headers.Authorization.ToString();
         if (header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
         {
             var token = header[7..].Trim();
             var principal = TryValidate(token);
-            if (principal is not null) context.User = principal;
+            if (principal is not null)
+            {
+                context.User = principal;
+                if (principal.IsInRole("student") && Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var studentId) &&
+                    !await db.Users.AsNoTracking().AnyAsync(user => user.Id == studentId && user.IsActive, context.RequestAborted))
+                {
+                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    return;
+                }
+            }
         }
         await next(context);
     }
