@@ -22,6 +22,7 @@ export function CompanySignup() {
         </div>
         <img
           src="/images/companies/regjistrim-ikone.png"
+          loading="lazy"
           alt=""
           className="hidden size-64 object-contain lg:block xl:size-72"
         />

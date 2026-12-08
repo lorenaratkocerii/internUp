@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { FaqPanel } from '../features/faq/components/FaqPanel';
 import { Footer } from '../features/home/components/Footer';
 import { Navbar } from '../features/home/components/Navbar';
+import { PageErrorBoundary } from './PageErrorBoundary';
+import { PageLoader } from './PageLoader';
 
 const MAX_SCROLL_ATTEMPTS = 60;
 
@@ -44,6 +46,7 @@ function useRouteScroll(mainRef) {
 
 export function AppLayout({ faqUseCases }) {
   const mainRef = useRef(null);
+  const { pathname } = useLocation();
   useRouteScroll(mainRef);
 
   return (
@@ -56,7 +59,11 @@ export function AppLayout({ faqUseCases }) {
       </a>
       <Navbar />
       <main ref={mainRef} id="permbajtja" tabIndex={-1} className="outline-none">
-        <Outlet />
+        <PageErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
+        </PageErrorBoundary>
       </main>
       <Footer />
       <FaqPanel useCases={faqUseCases} />

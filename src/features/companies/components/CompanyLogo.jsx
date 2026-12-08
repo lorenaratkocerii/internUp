@@ -52,7 +52,7 @@ export function CompanyLogo({ companyId, logo, name = '', className = 'size-12',
   if (logo) {
     return (
       <span className={`grid shrink-0 place-items-center overflow-hidden bg-white ${className}`}>
-        <img src={logo} alt={name ? `Logoja e ${name}` : ''} className="size-full object-contain" />
+        <img src={logo} alt={name ? `Logoja e ${name}` : ''} loading="lazy" className="size-full object-contain" />
       </span>
     );
   }

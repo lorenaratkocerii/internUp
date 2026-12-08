@@ -34,7 +34,7 @@ function StudentProfileDialog({ student, onClose }) {
 
 function Avatar({ student, large = false }) {
   const initials = (student.name || student.email || 'S').split(/[\s@]+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
-  return student.photo ? <img src={student.photo} alt="" className={`${large ? 'size-16' : 'size-10'} shrink-0 rounded-full border border-cream/15 object-cover`} /> : <span className={`${large ? 'size-16 text-xl' : 'size-10 text-xs'} grid shrink-0 place-items-center rounded-full border border-cream/15 bg-terracotta/25 font-semibold text-cream`}>{initials}</span>;
+  return student.photo ? <img src={student.photo} alt="" loading="lazy" className={`${large ? 'size-16' : 'size-10'} shrink-0 rounded-full border border-cream/15 object-cover`} /> : <span className={`${large ? 'size-16 text-xl' : 'size-10 text-xs'} grid shrink-0 place-items-center rounded-full border border-cream/15 bg-terracotta/25 font-semibold text-cream`}>{initials}</span>;
 }
 
 export function StudentManagementView({ repository }) {
