@@ -1,5 +1,5 @@
-import { Pencil, X } from 'lucide-react';
-import { useEffect } from 'react';
+import { ImageOff, Pencil, Trash2, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const formatValue = (value) => {
   if (value === null || value === undefined || value === '') return '—';
@@ -7,7 +7,34 @@ const formatValue = (value) => {
   return String(value);
 };
 
-export function AdminRowDetails({ table, row, onClose, onEdit }) {
+function ImagePreview({ src, kind, alt }) {
+  const [broken, setBroken] = useState(false);
+
+  if (!src) return <span className="text-sm text-cream/90">—</span>;
+
+  return (
+    <div>
+      <div className={`flex h-28 items-center justify-center overflow-hidden rounded-[10px] border border-cream/10 ${kind === 'logo' ? 'bg-cream p-3' : 'bg-cream/[0.04]'}`}>
+        {broken ? (
+          <span className="flex flex-col items-center gap-1.5 text-xs text-cream/50">
+            <ImageOff aria-hidden="true" className="size-5" />
+            Imazhi nuk u gjet
+          </span>
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            onError={() => setBroken(true)}
+            className={`h-full w-full ${kind === 'logo' ? 'object-contain' : 'object-cover'}`}
+          />
+        )}
+      </div>
+      <p className="mt-1.5 text-xs [overflow-wrap:anywhere] text-cream/45" title={src}>{src}</p>
+    </div>
+  );
+}
+
+export function AdminRowDetails({ table, row, onClose, onEdit, onDelete }) {
   useEffect(() => {
     const handleKey = (event) => {
       if (event.key === 'Escape') onClose();
@@ -41,15 +68,31 @@ export function AdminRowDetails({ table, row, onClose, onEdit }) {
           {table.details.fields.map((field) => (
             <div key={field.key} className={`min-w-0 ${field.wide ? 'sm:col-span-2' : ''}`}>
               <dt className="text-xs font-semibold tracking-wide text-cream/50 uppercase">{field.label}</dt>
-              <dd className="mt-1 text-sm [overflow-wrap:anywhere] whitespace-pre-line text-cream/90">
-                {formatValue(field.format ? field.format(row[field.key]) : row[field.key])}
-              </dd>
+              {field.image ? (
+                <dd className="mt-1.5">
+                  <ImagePreview src={row[field.key]} kind={field.image} alt={`${field.label} – ${row[table.details.titleKey ?? 'id'] ?? ''}`} />
+                </dd>
+              ) : (
+                <dd className="mt-1 text-sm [overflow-wrap:anywhere] whitespace-pre-line text-cream/90">
+                  {formatValue(field.format ? field.format(row[field.key]) : row[field.key])}
+                </dd>
+              )}
             </div>
           ))}
         </dl>
 
-        <div className="flex justify-end gap-2 border-t border-cream/10 p-4 sm:px-6">
-          <button type="button" onClick={onClose} className="min-h-10 rounded-[10px] px-4 text-sm text-cream/75 hover:bg-cream/[0.07]">
+        <div className="flex items-center gap-2 border-t border-cream/10 p-4 sm:px-6">
+          {!table.editOnly && onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="inline-flex min-h-10 items-center gap-2 rounded-[10px] px-3 text-sm text-terracotta hover:bg-terracotta/15"
+            >
+              <Trash2 aria-hidden="true" className="size-4" />
+              Fshi
+            </button>
+          )}
+          <button type="button" onClick={onClose} className="ml-auto min-h-10 rounded-[10px] px-4 text-sm text-cream/75 hover:bg-cream/[0.07]">
             Mbyll
           </button>
           {!table.deleteOnly && (

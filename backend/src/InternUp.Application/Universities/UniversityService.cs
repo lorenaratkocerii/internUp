@@ -30,11 +30,21 @@ public sealed class UniversityService(
         var items = await universities.SearchAsync(criteria, cancellationToken);
         var totalCount = await universities.CountAsync(criteria, cancellationToken);
         var totalPages = (int)Math.Ceiling(totalCount / (double)criteria.PageSize);
-        return new UniversityListDto(items.Select(ToDto).ToList(), totalCount, criteria.Page, criteria.PageSize, totalPages);
+        var verified = await verifications.CountByUniversityAsync(VerificationStatus.Verified, cancellationToken);
+        return new UniversityListDto(
+            items.Select(university => ToDto(university) with { VerifiedCount = verified.GetValueOrDefault(university.Id) }).ToList(),
+            totalCount,
+            criteria.Page,
+            criteria.PageSize,
+            totalPages);
     }
 
-    public async Task<UniversityDto> GetByIdAsync(string id, CancellationToken cancellationToken) =>
-        ToDto(await FindOrThrowAsync(id, cancellationToken));
+    public async Task<UniversityDto> GetByIdAsync(string id, CancellationToken cancellationToken)
+    {
+        var university = await FindOrThrowAsync(id, cancellationToken);
+        var verified = await verifications.CountByUniversityAsync(VerificationStatus.Verified, cancellationToken);
+        return ToDto(university) with { VerifiedCount = verified.GetValueOrDefault(university.Id) };
+    }
 
     public async Task<UniversityDto> CreateAsync(SaveUniversityRequest request, CancellationToken cancellationToken)
     {
@@ -191,16 +201,21 @@ public sealed class UniversityService(
             return false;
         }
 
+        var ownId = await FindRepresentedUniversityIdAsync(userId, email, cancellationToken);
+        return ownId != null && ownId == universityId.Trim().ToLowerInvariant();
+    }
+
+    public async Task<string?> FindRepresentedUniversityIdAsync(Guid userId, string email, CancellationToken cancellationToken)
+    {
         var account = await universities.FindAccountAsync(userId, cancellationToken);
         if (account == null || IsWaitingForApproval(account.DetailsJson))
         {
-            return false;
+            return null;
         }
 
-        var ownId = string.IsNullOrWhiteSpace(account.UniversityId)
+        return string.IsNullOrWhiteSpace(account.UniversityId)
             ? $"universitet-{Slug(email)}"
             : account.UniversityId.Trim().ToLowerInvariant();
-        return ownId == universityId.Trim().ToLowerInvariant();
     }
 
     private static bool IsWaitingForApproval(string detailsJson)

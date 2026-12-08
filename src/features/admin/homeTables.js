@@ -1,11 +1,15 @@
 import { STORY_FIELDS, StoryWorkMode } from '../../domain/blog/storyTaxonomy';
 import { formatDay } from '../company-workspace/utils/format';
 
+const formatUniversityType = (type) => (type === 'publik' ? 'Publik' : type === 'privat' ? 'Privat' : type);
+
 export const homeTables = [
   {
     id: 'blog_stories',
     section: 'blog',
     label: 'Historitë e studentëve',
+    pageSize: 10,
+    search: { placeholder: 'Kërko titullin, studentin, kompaninë ose kategorinë', keys: ['title', 'authorName', 'authorEmail', 'companyName', 'category'] },
     deleteWarning: 'Ky veprim nuk mund të zhbëhet.',
     columns: [
       { key: 'title', label: 'Titulli' },
@@ -115,12 +119,14 @@ export const homeTables = [
     id: 'universitetet',
     section: 'universities',
     label: 'Universitetet',
+    pageSize: 10,
+    search: { placeholder: 'Kërko sipas emrit, ID-së ose qytetit', keys: ['name', 'shortName', 'id', 'city', 'aliases'] },
     deleteWarning: 'Universiteti fshihet vetëm nëse nuk ka asnjë kërkesë për verifikim të studentëve. Ky veprim nuk mund të zhbëhet. Nëse do vetëm ta fshehësh, çaktivizoje te "Ndrysho".',
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'name', label: 'Emri' },
       { key: 'shortName', label: 'Emri i shkurtër' },
-      { key: 'type', label: 'Lloji' },
+      { key: 'type', label: 'Lloji', format: formatUniversityType },
       { key: 'city', label: 'Qyteti' },
       { key: 'isActive', label: 'Aktiv' },
       { key: 'verifiedCount', label: 'Të verifikuar' },
@@ -132,7 +138,7 @@ export const homeTables = [
       fields: [
         { key: 'id', label: 'ID' },
         { key: 'shortName', label: 'Emri i shkurtër' },
-        { key: 'type', label: 'Lloji', format: (type) => (type === 'publik' ? 'Publik' : type === 'privat' ? 'Privat' : type) },
+        { key: 'type', label: 'Lloji', format: formatUniversityType },
         { key: 'city', label: 'Qyteti' },
         { key: 'isActive', label: 'Aktiv' },
         { key: 'website', label: 'Website' },
@@ -145,8 +151,8 @@ export const homeTables = [
         { key: 'representativeName', label: 'Përfaqësuesi' },
         { key: 'representativeTitle', label: 'Roli i përfaqësuesit' },
         { key: 'representativeEmail', label: 'Email-i i përfaqësuesit', wide: true },
-        { key: 'logo', label: 'Logo', wide: true },
-        { key: 'photo', label: 'Fotografia', wide: true },
+        { key: 'logo', label: 'Logo', image: 'logo' },
+        { key: 'photo', label: 'Fotografia', image: 'photo' },
       ],
     },
     fields: [
@@ -173,13 +179,15 @@ export const homeTables = [
     section: 'universities',
     label: 'Kërkesat për verifikim',
     editOnly: true,
+    pageSize: 10,
+    search: { placeholder: 'Kërko studentin, email-in, indeksin ose universitetin', keys: ['studentName', 'studentEmail', 'studentNumber', 'universityName', 'program', 'statusLabel'] },
     columns: [
       { key: 'studentName', label: 'Studenti' },
+      { key: 'statusLabel', label: 'Statusi' },
       { key: 'studentEmail', label: 'Email-i' },
       { key: 'universityName', label: 'Universiteti' },
       { key: 'studentNumber', label: 'Indeksi' },
       { key: 'program', label: 'Programi' },
-      { key: 'statusLabel', label: 'Statusi' },
       { key: 'decidedBy', label: 'Vendosi' },
       { key: 'submittedAt', label: 'Dërguar', format: formatDay },
     ],
@@ -209,6 +217,8 @@ export const homeTables = [
     id: 'kompanite',
     section: 'company',
     label: 'Kompanitë',
+    pageSize: 10,
+    search: { placeholder: 'Kërko kompaninë, industrinë ose lokacionin', keys: ['name', 'id', 'industry', 'location'] },
     deleteWarning: 'Fshihen edhe praktikat, teknologjitë, përfitimet dhe aplikimet e kësaj kompanie. Ky veprim nuk mund të zhbëhet.',
     columns: [
       { key: 'id', label: 'ID' },
@@ -243,6 +253,8 @@ export const homeTables = [
     id: 'teknologjite_kompanive',
     section: 'company',
     label: 'Teknologjitë e kompanive',
+    pageSize: 10,
+    search: { placeholder: 'Kërko teknologjinë ose kompaninë', keys: ['name', 'companyName'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'companyName', label: 'Kompania' },
@@ -257,6 +269,8 @@ export const homeTables = [
     id: 'perfitimet_kompanive',
     section: 'company',
     label: 'Përfitimet e kompanive',
+    pageSize: 10,
+    search: { placeholder: 'Kërko përfitimin ose kompaninë', keys: ['name', 'companyName'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'companyName', label: 'Kompania' },
@@ -271,6 +285,8 @@ export const homeTables = [
     id: 'praktikat',
     section: 'company',
     label: 'Praktikat',
+    pageSize: 10,
+    search: { placeholder: 'Kërko praktikën, kompaninë ose lokacionin', keys: ['title', 'companyName', 'location', 'id'] },
     deleteWarning: 'Ky veprim nuk mund të zhbëhet.',
     columns: [
       { key: 'id', label: 'ID' },
@@ -316,6 +332,8 @@ export const homeTables = [
     id: 'aftesite_praktikave',
     section: 'company',
     label: 'Aftësitë e praktikave',
+    pageSize: 10,
+    search: { placeholder: 'Kërko aftësinë ose praktikën', keys: ['name', 'internshipTitle'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'internshipTitle', label: 'Praktika' },
@@ -336,6 +354,8 @@ export const homeTables = [
     id: 'kerkesat_praktikave',
     section: 'company',
     label: 'Kërkesat e praktikave',
+    pageSize: 10,
+    search: { placeholder: 'Kërko kërkesën, praktikën ose kompaninë', keys: ['text', 'internshipTitle', 'companyName'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'companyName', label: 'Kompania' },
@@ -351,6 +371,8 @@ export const homeTables = [
     id: 'pergjegjesite_praktikave',
     section: 'company',
     label: 'Përgjegjësitë e praktikave',
+    pageSize: 10,
+    search: { placeholder: 'Kërko përgjegjësinë, praktikën ose kompaninë', keys: ['text', 'internshipTitle', 'companyName'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'companyName', label: 'Kompania' },
@@ -366,6 +388,8 @@ export const homeTables = [
     id: 'aplikimet',
     section: 'company',
     label: 'Aplikimet e studentëve',
+    pageSize: 10,
+    search: { placeholder: 'Kërko studentin, praktikën ose kompaninë', keys: ['studentEmail', 'internshipTitle', 'companyName', 'status'] },
     deleteOnly: true,
     deleteWarning: 'Aplikimi fshihet përgjithmonë. Statusin e aplikimit e menaxhon kompania nga paneli i saj.',
     columns: [
@@ -381,6 +405,8 @@ export const homeTables = [
   {
     id: 'qytetet',
     label: 'Qytetet',
+    pageSize: 10,
+    search: { placeholder: 'Kërko qytetin', keys: ['name', 'id'] },
     columns: [
       { key: 'id', label: 'ID' },
       { key: 'name', label: 'Emri' },

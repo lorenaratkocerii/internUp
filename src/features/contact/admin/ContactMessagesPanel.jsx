@@ -1,5 +1,6 @@
 import { Mail, Reply, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { AdminToast } from '../../admin/components/AdminToast';
 import { useAsyncData } from '../../home/hooks/useAsyncData';
 import { audiences } from '../content';
 
@@ -105,16 +106,7 @@ export function ContactMessagesPanel({ useCases }) {
         </div>
       </div>
 
-      {notice && (
-        <p
-          role={notice.type === 'error' ? 'alert' : 'status'}
-          className={`mb-4 rounded-[10px] border p-3 text-sm ${
-            notice.type === 'error' ? 'border-terracotta/40 bg-terracotta/10' : 'border-cream/15 bg-cream/[0.05]'
-          }`}
-        >
-          {notice.text}
-        </p>
-      )}
+      <AdminToast notice={notice} onClose={() => setNotice(null)} />
 
       {status === 'loading' && !data && <p className="text-sm text-cream/60">Duke u ngarkuar…</p>}
       {status === 'error' && (

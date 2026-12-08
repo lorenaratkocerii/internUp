@@ -40,8 +40,8 @@ export function createUniversityUseCases({
 
   return Object.freeze({
     listUniversities: async () => {
-      const [all, requests] = await Promise.all([universities.findAll(), verifications.findAll()]);
-      return all.map((university) => ({ ...university, verifiedStudents: verifiedOf(requests, university.id).length }));
+      const all = await universities.findAll();
+      return all.map((university) => ({ ...university, verifiedStudents: university.verifiedCount }));
     },
 
     filterUniversities: (list, filters) => list.filter((university) => matchesUniversityFilters(university, filters)),
@@ -55,17 +55,19 @@ export function createUniversityUseCases({
       const university = await universities.findById(universityId);
       if (!university) return null;
 
-      const [requests, allStories] = await Promise.all([verifications.findAll(), stories.findAll()]);
-      const verified = verifiedOf(requests, universityId);
       const isOwnRepresentative =
         can(actor, Permission.VIEW_UNIVERSITY_STUDENTS) &&
         actor.universityId === universityId &&
         !isPendingRepresentative(actor);
-      const visible = isOwnRepresentative ? verified : [];
+      const [requests, allStories] = await Promise.all([
+        isOwnRepresentative ? verifications.findByUniversity(universityId) : [],
+        stories.findAll(),
+      ]);
+      const visible = isOwnRepresentative ? verifiedOf(requests, universityId) : [];
 
       return {
         university,
-        verifiedCount: verified.length,
+        verifiedCount: isOwnRepresentative ? visible.length : university.verifiedCount,
         canSeeStudents: isOwnRepresentative,
         students: visible.map((request) => ({
           id: request.id,

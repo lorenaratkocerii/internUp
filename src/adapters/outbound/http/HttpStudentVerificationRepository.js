@@ -27,8 +27,9 @@ const findMany = async (params) => {
 
 export function createHttpStudentVerificationRepository() {
   const findById = async (id) => {
+    const token = window.sessionStorage.getItem('internup:jwt');
     const response = await fetch(`${API_URL}${BASE_PATH}/${encodeURIComponent(id)}`, {
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`Kërkesa ${BASE_PATH}/${id} dështoi me statusin ${response.status}.`);

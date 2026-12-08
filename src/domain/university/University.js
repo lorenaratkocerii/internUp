@@ -40,6 +40,7 @@ export function createUniversity({
   description = '',
   aliases = [],
   representative = null,
+  verifiedCount = 0,
 }) {
   if (!id || !name || !city) throw new UniversityError('Një universitet duhet të ketë id, emër dhe qytet.');
   if (!Object.values(UniversityType).includes(type)) throw new UniversityError(`Lloj i panjohur universiteti: ${type}`);
@@ -63,6 +64,7 @@ export function createUniversity({
           email: representative.email ?? '',
         })
       : null,
+    verifiedCount: Number(verifiedCount) || 0,
   });
 }
 

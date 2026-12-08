@@ -15,7 +15,8 @@ public sealed record UniversityDto(
     string Description,
     IReadOnlyList<string> Aliases,
     UniversityRepresentativeDto? Representative,
-    int DisplayOrder);
+    int DisplayOrder,
+    int VerifiedCount = 0);
 
 public sealed record UniversityListDto(IReadOnlyList<UniversityDto> Items, int TotalCount, int Page, int PageSize, int TotalPages);
 
