@@ -1,6 +1,7 @@
 using System.Text.Json;
 using InternUp.Application.Companies;
 using InternUp.Application.Ports.Outbound;
+using InternUp.Application.Universities.Dtos;
 using InternUp.Domain.Entities;
 using InternUp.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,18 @@ internal sealed class EfStudentApplicationRepository(InternUpDbContext context) 
     public Task<int> CountAcceptedAsync(string internshipId, CancellationToken cancellationToken) =>
         context.StudentApplications.CountAsync(application =>
             application.InternshipId == internshipId && application.Status == CandidateStatus.Accepted, cancellationToken);
+
+    public async Task<IReadOnlyList<UniversityStudentApplicationDto>> GetForUniversityAsync(string universityId, CancellationToken cancellationToken)
+    {
+        var studentEmails = context.Set<StudentVerification>().AsNoTracking()
+            .Where(verification => verification.UniversityId == universityId)
+            .Select(verification => verification.StudentEmail);
+        return await (from application in context.StudentApplications.AsNoTracking()
+            join user in context.Users.AsNoTracking() on application.StudentUserId equals user.Id
+            where studentEmails.Contains(user.Email)
+            select new UniversityStudentApplicationDto(application.Id, user.Email, application.Status))
+            .ToListAsync(cancellationToken);
+    }
 
     private IQueryable<ApplicationRow> Rows() =>
         from application in context.StudentApplications.AsNoTracking()

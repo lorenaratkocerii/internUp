@@ -100,9 +100,22 @@ export function StudentProfilePage({ universityUseCases }) {
     if (!isEditing) return;
     const file = event.target.files?.[0];
     if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => setProfile((current) => ({ ...current, photo: String(reader.result) }));
-    reader.readAsDataURL(file);
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      const scale = Math.min(1, 256 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      setProfile((current) => ({ ...current, photo: canvas.toDataURL('image/jpeg', 0.85) }));
+    };
+    image.onerror = () => URL.revokeObjectURL(url);
+    image.src = url;
     event.target.value = '';
   };
   const save = async (event) => {

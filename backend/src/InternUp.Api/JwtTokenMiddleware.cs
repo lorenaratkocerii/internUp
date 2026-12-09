@@ -19,8 +19,8 @@ public sealed class JwtTokenMiddleware(RequestDelegate next, IConfiguration conf
             if (principal is not null)
             {
                 context.User = principal;
-                if (principal.IsInRole("student") && Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var studentId) &&
-                    !await db.Users.AsNoTracking().AnyAsync(user => user.Id == studentId && user.IsActive, context.RequestAborted))
+                if (!Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) ||
+                    !await db.Users.AsNoTracking().AnyAsync(user => user.Id == userId && user.IsActive, context.RequestAborted))
                 {
                     context.Response.StatusCode = StatusCodes.Status403Forbidden;
                     return;

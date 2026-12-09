@@ -2,6 +2,8 @@ namespace InternUp.Application.Universities.Dtos;
 
 public sealed record UniversityRepresentativeDto(string? Name, string? Title, string? Email);
 
+public sealed record UniversityStudentApplicationDto(string Id, string StudentEmail, string Status);
+
 public sealed record UniversityDto(
     string Id,
     string Name,

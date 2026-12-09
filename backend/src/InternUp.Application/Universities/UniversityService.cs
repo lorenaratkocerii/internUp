@@ -16,6 +16,7 @@ namespace InternUp.Application.Universities;
 public sealed class UniversityService(
     IUniversityRepository universities,
     IVerificationRepository verifications,
+    IStudentApplicationRepository applications,
     IUnitOfWork unitOfWork) : IUniversityUseCases
 {
     public async Task<UniversityListDto> SearchAsync(
@@ -74,6 +75,15 @@ public sealed class UniversityService(
         universities.Add(university);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ToDto(university);
+    }
+
+    public async Task<UniversityDto> CreateForRepresentativeAsync(SaveUniversityRequest request, CancellationToken cancellationToken)
+    {
+        var university = await CreateAsync(request, cancellationToken);
+        var created = await FindOrThrowAsync(university.Id, cancellationToken);
+        created.SetActive(false);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return ToDto(created);
     }
 
     public async Task<UniversityDto> UpdateAsync(string id, SaveUniversityRequest request, CancellationToken cancellationToken)
@@ -208,30 +218,41 @@ public sealed class UniversityService(
     public async Task<string?> FindRepresentedUniversityIdAsync(Guid userId, string email, CancellationToken cancellationToken)
     {
         var account = await universities.FindAccountAsync(userId, cancellationToken);
-        if (account == null || IsWaitingForApproval(account.DetailsJson))
+        if (account == null)
         {
             return null;
         }
 
-        return string.IsNullOrWhiteSpace(account.UniversityId)
-            ? $"universitet-{Slug(email)}"
-            : account.UniversityId.Trim().ToLowerInvariant();
+        if (string.IsNullOrWhiteSpace(account.UniversityId))
+        {
+            return $"universitet-{Slug(email)}";
+        }
+
+        var universityId = account.UniversityId.Trim().ToLowerInvariant();
+        var university = await universities.FindAsync(universityId, cancellationToken);
+        return university != null && HasOfficialEmail(university, email) ? universityId : null;
     }
 
-    private static bool IsWaitingForApproval(string detailsJson)
+    public async Task<IReadOnlyList<UniversityStudentApplicationDto>> GetStudentApplicationsAsync(Guid userId, string email, CancellationToken cancellationToken)
     {
-        try
-        {
-            using var details = JsonDocument.Parse(string.IsNullOrWhiteSpace(detailsJson) ? "{}" : detailsJson);
-            return details.RootElement.ValueKind == JsonValueKind.Object
-                && details.RootElement.TryGetProperty("approved", out var approved)
-                && approved.ValueKind == JsonValueKind.False;
-        }
-        catch (JsonException)
+        var universityId = await FindRepresentedUniversityIdAsync(userId, email, cancellationToken)
+            ?? throw new ForbiddenException("Llogaria e universitetit nuk është aprovuar ende.");
+        return await applications.GetForUniversityAsync(universityId, cancellationToken);
+    }
+
+    private static bool HasOfficialEmail(University university, string email)
+    {
+        var domains = university.EmailDomains.Select(domain => domain.Domain.Trim().ToLowerInvariant()).ToList();
+        if (!domains.Any(IsStudentDomain))
         {
             return false;
         }
+
+        var emailDomain = email.Trim().ToLowerInvariant().Split('@').ElementAtOrDefault(1) ?? "";
+        return domains.Any(domain => !IsStudentDomain(domain) && domain == emailDomain);
     }
+
+    private static bool IsStudentDomain(string domain) => domain.StartsWith("student.", StringComparison.Ordinal);
 
     private static string Slug(string value)
     {

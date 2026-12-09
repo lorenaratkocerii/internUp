@@ -4,13 +4,14 @@ using InternUp.Domain.Entities;
 using InternUp.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace InternUp.Api.Controllers;
 
 [ApiController]
 [Route("api/blog/stories")]
 [Produces("application/json")]
-public sealed class BlogStoriesController(InternUpDbContext db) : ControllerBase
+public sealed class BlogStoriesController(InternUpDbContext db, IMemoryCache cache) : ControllerBase
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -43,8 +44,11 @@ public sealed class BlogStoriesController(InternUpDbContext db) : ControllerBase
     {
         var story = await db.BlogStories.SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (story is null) return NotFound();
+        var viewKey = $"story-view:{story.Id}:{HttpContext.Connection.RemoteIpAddress}";
+        if (cache.TryGetValue(viewKey, out _)) return NoContent();
         story.ViewCount = checked(story.ViewCount + 1);
         await db.SaveChangesAsync(cancellationToken);
+        cache.Set(viewKey, true, TimeSpan.FromHours(1));
         return NoContent();
     }
 

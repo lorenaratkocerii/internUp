@@ -7,6 +7,7 @@ using InternUp.Domain.Enums;
 using InternUp.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace InternUp.Api.Controllers;
@@ -16,8 +17,10 @@ namespace InternUp.Api.Controllers;
 public sealed class AuthController(InternUpDbContext db, IConfiguration configuration) : ControllerBase
 {
     private static readonly PasswordHasher<User> PasswordHasher = new();
+    private static readonly string DummyPasswordHash = PasswordHasher.HashPassword(new User(), Guid.NewGuid().ToString());
 
     [HttpPost("register")]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponse>> Register( [FromBody] RegisterRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
@@ -37,10 +40,12 @@ public sealed class AuthController(InternUpDbContext db, IConfiguration configur
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponse>> Login( [FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
         var user = await db.Users.SingleOrDefaultAsync(item => item.Email == email, cancellationToken);
+        if (user is null) PasswordHasher.VerifyHashedPassword(new User(), DummyPasswordHash, request.Password);
         if (user is null || PasswordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
             return Unauthorized(new { title = "Emaili ose fjalëkalimi nuk është i saktë." });
         if (!user.IsActive) return StatusCode(StatusCodes.Status403Forbidden, new { title = "Llogaria është pezulluar. Kontakto administratën e InternUp." });

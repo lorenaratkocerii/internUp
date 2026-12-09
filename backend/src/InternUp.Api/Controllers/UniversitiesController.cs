@@ -20,6 +20,15 @@ public sealed class UniversitiesController(IUniversityUseCases universities) : C
         CancellationToken cancellationToken) =>
         Ok(await universities.SearchAsync(query, type, city, page, pageSize, cancellationToken));
 
+    [HttpGet("me/applications")]
+    public async Task<ActionResult<IReadOnlyList<UniversityStudentApplicationDto>>> MyStudentApplications(CancellationToken cancellationToken)
+    {
+        if (!User.IsInRole("universitet") || !Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return StatusCode(StatusCodes.Status403Forbidden);
+        var email = User.FindFirstValue(ClaimTypes.Email) ?? "";
+        return Ok(await universities.GetStudentApplicationsAsync(userId, email, cancellationToken));
+    }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<UniversityDto>> GetById(string id, CancellationToken cancellationToken) =>
         Ok(await universities.GetByIdAsync(id, cancellationToken));
@@ -28,7 +37,10 @@ public sealed class UniversitiesController(IUniversityUseCases universities) : C
     public async Task<ActionResult<UniversityDto>> Create(SaveUniversityRequest request, CancellationToken cancellationToken)
     {
         if (!await CanManageAsync(request.Id, cancellationToken)) return StatusCode(StatusCodes.Status403Forbidden);
-        return StatusCode(StatusCodes.Status201Created, await universities.CreateAsync(request, cancellationToken));
+        var created = User.IsInRole("admin")
+            ? await universities.CreateAsync(request, cancellationToken)
+            : await universities.CreateForRepresentativeAsync(request, cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, created);
     }
 
     [HttpPut("{id}")]

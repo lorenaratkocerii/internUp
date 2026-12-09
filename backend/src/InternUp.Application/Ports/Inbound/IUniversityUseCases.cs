@@ -13,6 +13,7 @@ public interface IUniversityUseCases
         CancellationToken cancellationToken);
     Task<UniversityDto> GetByIdAsync(string id, CancellationToken cancellationToken);
     Task<UniversityDto> CreateAsync(SaveUniversityRequest request, CancellationToken cancellationToken);
+    Task<UniversityDto> CreateForRepresentativeAsync(SaveUniversityRequest request, CancellationToken cancellationToken);
     Task<UniversityDto> UpdateAsync(string id, SaveUniversityRequest request, CancellationToken cancellationToken);
     Task DeleteAsync(string id, CancellationToken cancellationToken);
     Task<IReadOnlyList<AdminUniversityDto>> GetAllForAdminAsync(CancellationToken cancellationToken);
@@ -21,4 +22,5 @@ public interface IUniversityUseCases
     Task DeleteForAdminAsync(string id, CancellationToken cancellationToken);
     Task<bool> CanRepresentativeManageAsync(string? universityId, Guid userId, string email, CancellationToken cancellationToken);
     Task<string?> FindRepresentedUniversityIdAsync(Guid userId, string email, CancellationToken cancellationToken);
+    Task<IReadOnlyList<UniversityStudentApplicationDto>> GetStudentApplicationsAsync(Guid userId, string email, CancellationToken cancellationToken);
 }

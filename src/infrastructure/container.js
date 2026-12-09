@@ -10,6 +10,7 @@ import { createHttpInternshipRepository } from '../adapters/outbound/http/HttpIn
 import { createHttpStudentVerificationRepository } from '../adapters/outbound/http/HttpStudentVerificationRepository';
 import { createHttpStoryRepository } from '../adapters/outbound/http/HttpStoryRepository';
 import { createHttpStudentApplicationRepository } from '../adapters/outbound/http/HttpStudentApplicationRepository';
+import { createHttpUniversityApplicationRepository } from '../adapters/outbound/http/HttpUniversityApplicationRepository';
 import { createHttpUniversityRepository } from '../adapters/outbound/http/HttpUniversityRepository';
 import { createMockApplicationRepository } from '../adapters/outbound/mock/MockApplicationRepository';
 import { createMockCandidateApplicationRepository } from '../adapters/outbound/mock/MockCandidateApplicationRepository';
@@ -84,7 +85,7 @@ export function createContainer() {
     universityWorkspaceUseCases: createUniversityWorkspaceUseCases({
       universityRepository,
       studentVerificationRepository,
-      candidateApplicationRepository,
+      candidateApplicationRepository: createHttpUniversityApplicationRepository(),
     }),
   };
 }
