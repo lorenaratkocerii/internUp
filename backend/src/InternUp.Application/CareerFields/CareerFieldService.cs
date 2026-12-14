@@ -76,7 +76,7 @@ public sealed class CareerFieldService(
             Id = id,
             Name = name,
             DisplayOrder = request.DisplayOrder ?? await fields.GetNextDisplayOrderAsync(cancellationToken),
-            CreatedAt = DateTimeOffset.UtcNow,
+            CreatedAt = timeProvider.GetUtcNow(),
         };
         Apply(field, request);
         fields.Add(field);

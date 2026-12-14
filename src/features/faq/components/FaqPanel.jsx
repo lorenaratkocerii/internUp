@@ -121,7 +121,7 @@ export function FaqPanel({ useCases }) {
                     const expanded = openIndex === index;
                     const answerId = `faq-pergjigja-${index}`;
                     return (
-                      <li key={item.id}className="border-b border-cream/10 last:border-b-0">
+                      <li key={item.id} className="border-b border-cream/10 last:border-b-0">
                         <button
                           type="button"
                           onClick={() => setOpenIndex(expanded ? null : index)}
